@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520"><rect width="1180" height="520" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">The four core functional interfaces (java.util.function)</text>
+<polygon points="39.8,90.3 300.9,89.1 300.4,371.0 39.6,369.2" fill="#74c0fc" opacity="0.16"/>
+<path d="M38.6,89.8 Q180.2,90.7 299.8,89.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.6,90.8 Q145.5,90.8 300.2,90.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M299.9,86.8 Q300.3,253.4 300.0,371.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.4,90.1 Q299.8,220.1 299.5,370.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M302.5,369.6 Q147.0,370.2 38.0,369.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299.6,369.1 Q181.3,368.0 40.7,370.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.9,372.9 Q39.5,235.9 40.0,87.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.5,370.5 Q41.8,208.2 40.0,90.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="170" y="125.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">Supplier&lt;T&gt;</text>
+<text x="170" y="162.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T get()</text>
+<text x="170" y="205.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">() → T</text>
+<text x="170" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">() -&gt; Math.random()</text>
+<text x="170" y="300.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">lazy values, factories,</text>
+<text x="170" y="316.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">orElseGet</text>
+<polygon points="321.9,90.7 582.2,90.9 581.6,369.7 321.2,369.6" fill="#69db7c" opacity="0.16"/>
+<path d="M321.6,90.9 Q456.2,89.1 584.0,90.1" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322.2,90.6 Q432.4,89.0 582.9,90.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M581.8,87.3 Q579.8,211.8 582.5,370.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M581.7,89.2 Q583.2,220.2 581.7,370.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M583.8,369.9 Q475.8,368.6 322.1,370.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M581.6,370.4 Q439.2,371.8 321.3,369.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M321.3,370.3 Q324.1,238.2 321.1,87.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321.5,369.7 Q322.5,246.2 322.5,89.9" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="452" y="125.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">Consumer&lt;T&gt;</text>
+<text x="452" y="162.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">void accept(T t)</text>
+<text x="452" y="205.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">T → nothing</text>
+<text x="452" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">s -&gt; print(s)</text>
+<text x="452" y="300.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">forEach, ifPresent,</text>
+<text x="452" y="316.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">thenAccept</text>
+<polygon points="603.1,89.1 864.5,89.3 863.3,369.2 603.3,370.5" fill="#ffa94d" opacity="0.16"/>
+<path d="M601.8,89.3 Q736.7,89.9 864.8,90.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M603.4,89.5 Q759.4,90.7 864.9,90.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M863.9,89.1 Q864.1,231.2 863.3,372.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M864.0,89.3 Q865.4,203.2 864.2,370.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M866.1,370.7 Q728.5,370.5 602.5,370.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M863.4,369.1 Q725.4,369.0 603.4,370.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M603.4,369.3 Q604.5,220.5 603.8,88.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M604.2,370.4 Q604.8,223.3 604.5,90.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="734" y="125.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">Predicate&lt;T&gt;</text>
+<text x="734" y="162.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">boolean test(T t)</text>
+<text x="734" y="205.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">T → boolean</text>
+<text x="734" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">n -&gt; n % 2 == 0</text>
+<text x="734" y="300.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">filter, removeIf,</text>
+<text x="734" y="316.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">anyMatch</text>
+<polygon points="886.4,89.9 1145.7,91.0 1146.7,370.8 886.3,369.4" fill="#b197fc" opacity="0.16"/>
+<path d="M884.3,89.5 Q1031.1,90.5 1148.3,90.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886.3,90.1 Q1024.3,91.4 1145.2,90.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1146.8,90.1 Q1145.9,238.2 1146.8,369.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1145.5,89.2 Q1148.2,206.5 1145.7,370.1" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1147.8,370.4 Q1015.4,369.6 886.3,369.5" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1146.9,369.6 Q1021.4,367.9 886.4,369.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M886.0,371.3 Q884.1,226.6 885.3,89.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M886.6,369.9 Q886.6,244.5 886.9,89.2" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="1016" y="125.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">Function&lt;T,R&gt;</text>
+<text x="1016" y="162.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">R apply(T t)</text>
+<text x="1016" y="205.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">T → R</text>
+<text x="1016" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">s -&gt; s.length()</text>
+<text x="1016" y="300.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">map, computeIfAbsent,</text>
+<text x="1016" y="316.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">thenApply</text>
+<text x="590" y="410.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">two-argument versions: BiConsumer&lt;T,U&gt;, BiPredicate&lt;T,U&gt;, BiFunction&lt;T,U,R&gt;</text>
+<text x="590" y="440.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">same type in &amp; out: UnaryOperator&lt;T&gt; (T→T), BinaryOperator&lt;T&gt; ((T,T)→T)</text>
+<text x="590" y="470.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">primitive versions avoid boxing: IntPredicate, IntFunction, ToIntFunction, IntSupplier…</text></svg>

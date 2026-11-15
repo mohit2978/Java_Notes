@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" width="1180" height="470"><rect width="1180" height="470" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Pessimistic vs optimistic</text>
+<text x="40" y="105.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#ffa94d" text-anchor="start" font-weight="bold" xml:space="preserve">pessimistic: lock first, then work</text>
+<text x="60" y="153.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T1</text>
+<polygon points="109.0,125.9 490.8,124.1 489.5,166.4 110.8,167.3" fill="#69db7c" opacity="0.16"/>
+<path d="M108.5,125.6 Q323.4,125.8 492.8,124.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110.2,124.3 Q302.0,124.7 490.3,125.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M489.4,125.1 Q489.4,149.8 490.2,167.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489.8,124.3 Q490.2,143.1 490.1,167.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M490.2,167.1 Q302.8,167.9 109.7,166.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490.6,167.9 Q316.8,166.6 109.4,167.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M109.2,169.2 Q109.8,142.8 109.2,122.9" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110.7,166.1 Q110.8,145.1 109.6,124.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="300.0" y="150.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">holds lock · working</text>
+<text x="60" y="208.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T2</text>
+<polygon points="109.0,180.1 490.5,180.3 489.1,222.0 110.2,221.5" fill="#9a9aa6" opacity="0.16"/>
+<path d="M108.4,179.1 Q318.1,178.4 491.3,180.5" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M490.7,179.4 Q490.2,204.4 489.5,223.9" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M492.6,221.5 Q289.8,222.4 108.5,221.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M110.8,224.4 Q110.7,205.7 110.6,179.4" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="300.0" y="205.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">BLOCKED</text>
+<text x="60" y="263.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T3</text>
+<polygon points="109.8,234.3 489.1,234.9 490.7,277.8 110.9,276.9" fill="#9a9aa6" opacity="0.16"/>
+<path d="M107.8,235.5 Q315.4,236.7 491.0,235.4" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M490.5,234.1 Q489.5,255.5 489.3,277.7" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M492.4,277.3 Q265.9,278.2 107.4,277.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<path d="M109.6,279.7 Q109.8,253.6 109.9,233.1" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="300.0" y="260.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">BLOCKED</text>
+<text x="640" y="105.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#69db7c" text-anchor="start" font-weight="bold" xml:space="preserve">optimistic: work first, verify at the end</text>
+<text x="660" y="153.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T1</text>
+<polygon points="709.1,125.9 1140.7,124.7 1139.7,167.3 709.9,166.7" fill="#69db7c" opacity="0.16"/>
+<path d="M707.4,124.4 Q921.3,123.9 1140.3,124.1" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M709.6,125.8 Q890.5,126.4 1139.9,125.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1140.3,122.2 Q1140.6,147.4 1140.9,168.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.9,124.3 Q1139.6,147.3 1139.3,167.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1140.4,166.8 Q950.5,168.9 707.1,167.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.0,166.2 Q901.6,164.9 709.7,167.3" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M709.5,168.1 Q709.9,142.2 709.8,124.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.4,166.7 Q709.8,145.7 709.4,125.3" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="925.0" y="150.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">read → compute → CAS ✔</text>
+<text x="660" y="208.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T2</text>
+<polygon points="709.6,180.9 1139.4,180.6 1139.4,222.9 709.1,221.0" fill="#ffa94d" opacity="0.16"/>
+<path d="M708.9,179.4 Q959.4,179.9 1142.1,180.9" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.3,180.3 Q919.7,178.7 1139.5,180.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1139.6,179.7 Q1139.4,204.7 1140.5,223.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.1,180.5 Q1139.9,201.2 1140.3,222.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1140.0,222.6 Q964.2,221.3 710.4,221.5" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.4,222.0 Q892.8,222.0 710.0,222.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M709.6,223.7 Q710.4,197.2 710.5,178.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.8,222.5 Q710.2,197.9 710.8,180.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="925.0" y="205.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">read → compute → CAS ✘ → retry</text>
+<text x="660" y="263.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">T3</text>
+<polygon points="709.6,235.3 1139.6,234.1 1140.7,276.6 710.6,277.5" fill="#69db7c" opacity="0.16"/>
+<path d="M708.7,235.7 Q917.1,235.0 1140.5,234.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.1,235.6 Q902.0,234.8 1139.2,235.4" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1139.6,233.7 Q1140.6,256.0 1140.0,277.9" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.9,234.3 Q1139.7,252.4 1140.5,276.3" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1139.6,276.1 Q887.9,276.6 709.5,277.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1139.5,276.8 Q939.7,277.3 710.8,276.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M709.3,277.9 Q710.3,257.4 709.2,234.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.5,276.7 Q709.3,254.2 710.8,235.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="925.0" y="260.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">read → compute → CAS ✔</text>
+<polygon points="40.1,321.0 539.7,320.2 539.2,430.7 40.8,429.2" fill="#ffa94d" opacity="0.16"/>
+<path d="M38.9,319.2 Q241.4,317.8 543.0,319.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.5,319.5 Q243.0,321.4 540.7,320.1" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M539.3,320.3 Q540.7,378.2 540.3,431.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.6,320.3 Q539.8,365.4 539.5,430.2" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M540.7,430.8 Q299.2,431.9 36.7,429.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540.8,429.6 Q286.5,430.5 39.7,429.2" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.0,431.8 Q40.7,370.9 39.7,319.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.7,429.3 Q39.1,368.0 39.9,320.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="290.0" y="357.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">wins under HIGH contention</text>
+<text x="290.0" y="380.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">waiting threads sleep (no CPU burn)</text>
+<text x="290.0" y="396.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">needed for multi-step updates</text>
+<text x="290.0" y="411.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">risk: deadlock, context switches</text>
+<polygon points="639.0,320.5 1140.1,320.2 1139.8,430.3 639.8,430.3" fill="#69db7c" opacity="0.16"/>
+<path d="M639.7,320.0 Q842.6,319.3 1141.7,319.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.7,320.6 Q932.1,319.2 1140.3,319.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1140.3,319.9 Q1141.1,381.8 1140.9,429.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.0,319.1 Q1138.8,376.4 1139.2,429.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1141.9,430.4 Q882.3,431.4 638.0,430.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1139.7,430.4 Q841.9,432.0 640.9,430.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M639.4,431.8 Q640.0,365.7 640.4,319.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.6,429.1 Q639.1,376.9 640.9,320.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="890.0" y="357.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">wins under LOW contention</text>
+<text x="890.0" y="380.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">no blocking, no OS involvement</text>
+<text x="890.0" y="396.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">single-variable updates, counters</text>
+<text x="890.0" y="411.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">risk: retry storms, ABA</text></svg>

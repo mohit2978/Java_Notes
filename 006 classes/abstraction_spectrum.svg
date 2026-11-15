@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520"><rect width="1120" height="520" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Concrete class, abstract class, interface</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">How much is left unimplemented ("abstraction")</text>
+<path d="M80.0,140.0 Q560.9,139.3 1040.0,140.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1040.7,139.7 Q1034.7,137.3 1029.5,133.6" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1039.3,140.0 Q1035.2,142.2 1029.5,146.3" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.5,139.2 Q84.7,142.3 91.0,145.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.7,139.9 Q85.1,137.8 91.5,134.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="120.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">0%</text>
+<text x="560" y="120.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">0 – 100%</text>
+<text x="1020" y="120.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">100% (classic)</text>
+<polygon points="39.6,169.9 340.4,169.6 339.3,290.5 40.2,290.2" fill="#74c0fc" opacity="0.16"/>
+<path d="M40.6,169.8 Q219.5,171.8 340.4,170.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.4,169.7 Q183.9,169.3 340.0,169.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M340.3,168.2 Q339.6,220.1 340.1,289.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339.8,170.3 Q339.6,221.2 339.6,290.9" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M342.3,289.2 Q169.5,289.7 38.4,290.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339.5,290.4 Q197.5,291.1 39.4,290.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.3,290.2 Q39.0,241.4 39.6,169.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.5,290.4 Q39.5,241.1 40.2,169.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="190.0" y="212.5" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Concrete class</text>
+<text x="190.0" y="236.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">every method has a body</text>
+<text x="190.0" y="252.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">`new Bmw()` works</text>
+<text x="190.0" y="267.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">public or package-private</text>
+<polygon points="410.0,170.9 710.0,169.5 710.9,289.7 410.0,289.3" fill="#b197fc" opacity="0.16"/>
+<path d="M407.9,169.1 Q557.1,169.3 711.7,170.5" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410.4,169.7 Q538.1,167.9 709.4,170.4" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M710.7,169.8 Q709.8,232.6 710.7,291.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.4,170.3 Q709.3,236.1 710.5,289.2" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M710.9,289.7 Q577.6,289.4 409.7,289.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710.5,289.3 Q570.3,288.0 410.0,289.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M409.3,292.1 Q410.1,237.1 410.1,170.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410.8,290.1 Q410.9,241.0 410.9,169.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="560.0" y="212.5" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Abstract class</text>
+<text x="560.0" y="236.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">abstract + normal methods</text>
+<text x="560.0" y="252.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">constructors, fields</text>
+<text x="560.0" y="267.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">cannot `new`, only extend</text>
+<polygon points="779.9,170.4 1079.5,169.8 1079.7,289.7 780.1,290.0" fill="#69db7c" opacity="0.16"/>
+<path d="M777.5,169.3 Q918.9,167.8 1080.6,169.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780.2,169.5 Q956.5,171.3 1079.4,169.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.4,168.2 Q1080.4,231.4 1080.3,291.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.6,169.7 Q1078.7,231.9 1080.5,290.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1079.5,289.9 Q922.8,289.5 780.6,289.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.5,289.5 Q947.3,291.3 780.4,290.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M779.3,289.6 Q780.0,239.0 780.3,167.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780.5,290.4 Q778.9,235.7 780.0,169.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="930.0" y="212.5" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Interface</text>
+<text x="930.0" y="236.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">contract only (Java 8+: default</text>
+<text x="930.0" y="252.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">&amp; static methods allowed)</text>
+<text x="930.0" y="267.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">classes `implements` it</text>
+<polygon points="59.2,359.2 380.8,360.2 379.0,434.6 60.9,433.8" fill="#b197fc" opacity="0.16"/>
+<path d="M57.3,359.2 Q211.4,360.1 380.5,360.1" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.0,359.8 Q232.9,361.6 379.4,360.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M380.6,359.1 Q380.3,390.0 379.2,436.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380.3,360.1 Q379.7,398.8 379.2,434.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M380.9,433.7 Q204.2,434.1 59.2,433.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380.5,433.3 Q229.4,433.9 59.6,433.2" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M60.4,434.2 Q60.2,393.6 59.1,360.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.3,434.8 Q59.4,392.9 59.8,360.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="220.0" y="393.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">abstract class Car</text>
+<text x="220.0" y="414.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">brake(), clutch() abstract</text>
+<polygon points="409.3,359.5 729.8,359.7 730.1,433.6 409.2,433.9" fill="#b197fc" opacity="0.16"/>
+<path d="M409.5,359.2 Q584.8,358.8 731.0,360.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409.5,360.9 Q542.5,358.9 729.4,359.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M730.7,360.4 Q730.1,397.2 729.5,434.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.6,359.5 Q730.8,391.9 730.1,434.1" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M730.3,434.8 Q587.9,432.4 410.7,433.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M729.9,434.6 Q574.2,432.8 409.1,434.1" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M409.1,435.7 Q409.5,390.4 409.6,359.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409.2,433.6 Q409.8,391.4 409.6,359.1" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="570.0" y="393.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">abstract class LuxuryCar extends Car</text>
+<text x="570.0" y="414.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">adds dualBrakeSystem() abstract</text>
+<path d="M408.0,397.0 Q396.6,397.6 384.0,397.0" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.4,396.6 Q388.2,399.2 391.8,400.5" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.7,396.2 Q387.4,394.9 391.5,392.9" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="761.0,360.8 1079.4,360.3 1079.5,433.8 760.7,433.4" fill="#74c0fc" opacity="0.16"/>
+<path d="M759.1,359.5 Q909.1,360.1 1080.9,360.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759.2,360.1 Q899.2,358.6 1079.2,359.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.4,358.0 Q1080.5,399.9 1079.7,435.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.4,360.1 Q1080.7,401.2 1080.5,433.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1081.8,434.9 Q933.5,432.1 758.4,434.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.0,433.4 Q897.7,432.6 760.1,433.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M759.8,434.1 Q760.5,394.6 759.1,359.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.0,433.5 Q759.1,401.2 760.4,360.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="920.0" y="393.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">class Bmw extends LuxuryCar</text>
+<text x="920.0" y="414.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">implements all 3 methods</text>
+<path d="M758.0,397.0 Q746.0,398.0 734.0,397.0" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M733.2,397.4 Q738.7,399.7 742.1,401.8" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M734.1,396.1 Q737.9,395.7 741.5,394.0" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="480.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">Car c = new Bmw();   ✔ parent reference, child object        new Car();   ✘ abstract</text></svg>

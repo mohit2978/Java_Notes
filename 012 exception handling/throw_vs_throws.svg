@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500"><rect width="1120" height="500" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">throw vs throws, and the two ways to deal with a checked exception</text>
+<polygon points="40.8,79.7 540.6,80.9 539.6,200.5 39.7,199.3" fill="#ff8787" opacity="0.16"/>
+<path d="M39.0,79.8 Q256.6,79.3 540.3,80.7" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.9,80.2 Q262.7,81.8 540.8,80.6" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M540.6,79.9 Q539.7,131.5 540.7,203.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.8,80.1 Q538.7,145.7 540.0,200.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M542.3,200.4 Q260.8,198.0 38.0,199.9" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.3,199.3 Q313.7,200.9 40.0,200.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.7,202.1 Q39.2,152.0 40.4,79.9" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.3,199.2 Q40.2,131.6 40.2,79.7" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="56" y="106.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#ff8787" text-anchor="start" font-weight="bold" xml:space="preserve">throw: inside a method body</text>
+<text x="56" y="134.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">throw new ClassNotFoundException();</text>
+<text x="56" y="150.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">→ actually raises ONE exception object now</text>
+<polygon points="581.0,79.5 1079.5,80.8 1079.8,199.2 580.6,200.8" fill="#74c0fc" opacity="0.16"/>
+<path d="M579.5,79.5 Q784.5,78.9 1081.5,79.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M579.5,80.2 Q879.7,80.9 1079.6,80.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1079.4,78.6 Q1080.1,127.7 1080.5,201.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.6,80.6 Q1081.2,145.9 1080.5,200.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.4,199.6 Q799.2,200.7 578.8,199.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.8,199.2 Q797.5,198.8 580.3,200.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M579.9,202.3 Q580.9,142.2 580.0,78.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M579.9,199.4 Q580.8,144.7 580.1,79.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="596" y="106.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">throws: in the method signature</text>
+<text x="596" y="134.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">void method1() throws ClassNotFoundException</text>
+<text x="596" y="150.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">→ "I might throw this; caller, deal with it"</text>
+<polygon points="39.1,239.4 540.8,240.4 540.4,449.2 39.9,450.5" fill="#ffa94d" opacity="0.16"/>
+<path d="M38.3,239.7 Q328.4,242.0 540.4,240.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.1,239.3 Q325.3,239.8 540.4,240.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M539.9,239.6 Q539.3,344.2 539.6,451.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540.3,240.3 Q541.5,345.6 540.9,449.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M541.4,449.8 Q292.7,451.3 39.1,449.9" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540.6,449.1 Q307.9,450.8 39.2,450.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.7,451.2 Q39.1,347.8 39.7,239.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.1,449.9 Q38.3,324.5 39.8,239.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="56" y="266.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#ffa94d" text-anchor="start" font-weight="bold" xml:space="preserve">Option 1: declare (pass the buck)</text>
+<text x="56" y="294.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">static void main(String[] a)</text>
+<text x="56" y="310.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">        throws ClassNotFoundException {</text>
+<text x="56" y="327.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    method1();</text>
+<text x="56" y="344.7" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">}</text>
+<text x="56" y="361.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">// nobody catches → JVM prints trace, program ends</text>
+<text x="56" y="378.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">// throws is NOT handling</text>
+<polygon points="580.9,239.9 1079.4,239.7 1079.4,450.1 581.0,450.9" fill="#69db7c" opacity="0.16"/>
+<path d="M578.7,240.7 Q784.8,238.5 1080.6,239.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M579.4,240.8 Q786.1,239.8 1079.4,240.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.1,238.9 Q1080.6,346.1 1079.8,451.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.0,240.6 Q1080.2,340.0 1080.2,450.4" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1081.9,449.4 Q834.0,450.1 578.7,449.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.7,450.7 Q868.2,450.5 579.4,449.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M579.7,451.0 Q581.5,336.5 579.3,238.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M579.6,450.0 Q580.1,362.7 579.3,239.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="596" y="266.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#69db7c" text-anchor="start" font-weight="bold" xml:space="preserve">Option 2: try-catch (real handling)</text>
+<text x="596" y="294.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">try {</text>
+<text x="596" y="310.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    method1();</text>
+<text x="596" y="327.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">} catch (ClassNotFoundException e) {</text>
+<text x="596" y="344.7" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    // log / recover / show a message</text>
+<text x="596" y="361.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">}</text>
+<text x="596" y="378.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">// program continues</text>
+<text x="560" y="485.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">handle it where you can do something useful; otherwise declare it and let a caller decide</text></svg>

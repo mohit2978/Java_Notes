@@ -1,123 +1,152 @@
+# Java Collections Framework — Part 1
 
+> **Scope of this page:** `Iterable`, `Iterator`, `Collection`, `Collections`, `Queue`, `PriorityQueue`, `Comparable` / `Comparator`, `Deque`, `ArrayDeque`, `List`, `ArrayList`, `LinkedList`, `Vector`, `Stack`, `CopyOnWriteArrayList`.
+> Sets and Maps (`HashSet`, `TreeSet`, `HashMap`, …) are covered in **`016 collections 2`**.
 
-## 1. Introduction: What is Java Collections Framework (JCF)?
+### Contents
+1. [What is JCF and why it exists](#1-what-is-the-java-collections-framework-jcf)
+2. [Hierarchy](#2-jcf-hierarchy)
+3. [`Iterable`, `Iterator` & 3 ways to iterate](#3-iterable-iterator--3-ways-to-iterate)
+4. [Fail-Fast vs Fail-Safe iterators](#4-fail-fast-vs-fail-safe-iterators)
+5. [`Collection` interface methods](#5-collection-interface-methods)
+6. [`Collection` vs `Collections`](#6-collection-vs-collections)
+7. [`Queue` interface](#7-queue-interface)
+8. [`PriorityQueue`](#8-priorityqueue)
+9. [`Comparable` vs `Comparator`](#9-comparable-vs-comparator)
+10. [`Deque` & `ArrayDeque`](#10-deque--arraydeque)
+11. [`List` & `ArrayList`](#11-list--arraylist)
+12. [`LinkedList`](#12-linkedlist)
+13. [`Vector`](#13-vector-legacy)
+14. [`Stack`](#14-stack-legacy)
+15. [Master summary & complexity cheat sheet](#15-master-summary--complexity-cheat-sheet)
+16. [Deep dive: `ArrayList` vs `LinkedList`](#16-deep-dive-arraylist-vs-linkedlist)
+17. [Deep dive: `ArrayDeque` vs `LinkedList`](#17-deep-dive-arraydeque-vs-linkedlist)
+18. [Which one should I pick?](#18-which-one-should-i-pick)
+19. [Interview questions (by collection)](#19-interview-questions-by-collection)
+20. [Predict-the-output drills](#20-predict-the-output-drills)
 
-* **Added in Java 1.2:** Located in the `java.util` package.
-* **Definition:** A **Collection** represents a group of individual objects as a single unit. The framework provides a unified architecture to store, manipulate, insert, update, delete, search, and sort data structures.
-* **Why do we need JCF?**
-  * Prior to Java 1.2, Java provided legacy container classes like `Array`, `Vector`, and `Hashtable`.
-  * **Problem:** There was no common parent interface or standardized API across them. Developers had to remember completely different methods for each structure (e.g., `arr[0] = 1`, `vector.addElement(1)`, `hashtable.put(k, v)`).
-  * **Solution (JCF):** Standardized interfaces (`Collection`, `List`, `Queue`, `Set`, `Map`) where the same method names (`add()`, `remove()`, `contains()`, `size()`) work universally across all implementations.
+---
+
+## 1. What is the Java Collections Framework (JCF)?
+
+* **Added in Java 1.2**, lives in `java.util`.
+* A **collection** is a group of individual objects treated as a single unit. JCF gives one unified architecture to **store, insert, update, delete, search and sort** data.
+* **Why it exists:** before 1.2 Java only had `Array`, `Vector` and `Hashtable`, each with its own unrelated API (`arr[0] = 1`, `vector.addElement(1)`, `hashtable.put(k, v)`). There was no common parent type, so code could not be written against "any container".
+* **What JCF fixed:** standard interfaces (`Collection`, `List`, `Queue`, `Set`, `Map`) where the **same method names** (`add`, `remove`, `contains`, `size`) work on every implementation. You program to the interface and swap the implementation freely.
 
 ```java
-// Before JCF: Inconsistent methods
+// Before JCF: every container had its own API
 int[] arr = new int[4];
-arr[0] = 1;                    // Array indexing
+arr[0] = 1;
 
 Vector<Integer> vector = new Vector<>();
-vector.add(1);                 // Vector method
+vector.addElement(1);
 
-// With JCF: Uniform Interface
-Collection<Integer> col = new ArrayList<>();
-col.add(1);                    // Common method across all collections
+// With JCF: one API, implementation is swappable
+Collection<Integer> col = new ArrayList<>();   // could be ArrayDeque, HashSet, ...
+col.add(1);
+System.out.println(col.contains(1) + " " + col.size());   // true 1
 ```
 
 ---
 
-## 2. JCF Architecture & Hierarchy
+## 2. JCF Hierarchy
 
 ![Java Collections Framework Hierarchy](jcf_hierarchy.svg)
 
-### Key Hierarchy Points:
-1. **`Iterable<T>` (Added in Java 1.5):** Root interface of the collection hierarchy. Declares `iterator()`, `forEach()` (Java 8), and `spliterator()`.
-2. **`Collection<E>` (Added in Java 1.2):** Extends `Iterable`. The direct root interface for `List`, `Queue`, and `Set`.
-3. **`Map<K, V>` (Separate Hierarchy):** `Map` is **NOT** a subtype of `Collection` or `Iterable` because it works with Key-Value pairs rather than individual elements.
+**Key points**
+1. **`Iterable<T>`** (`java.lang`, Java 1.5) is the root. It gives `iterator()`, `forEach()` (Java 8) and `spliterator()`. Anything `Iterable` works in a for-each loop.
+2. **`Collection<E>`** (Java 1.2) extends `Iterable`. It is the parent of `List`, `Queue` and `Set`.
+3. **`Map<K, V>` is a separate tree.** It is **not** a `Collection` and **not** `Iterable`, because it stores key-value pairs, not single elements. You iterate a map through its views: `keySet()`, `values()`, `entrySet()`.
+4. **`LinkedList` sits in two branches**: it implements both `List` and `Deque`.
+5. Java 21 inserted `SequencedCollection` between `Collection` and `List`/`Deque` (see `032 java 21 sequencedCollection`).
 
 ---
 
-## 3. `Iterable` Interface & 3 Ways to Iterate
+## 3. `Iterable`, `Iterator` & 3 Ways to Iterate
 
-* **Package:** `java.lang.Iterable`
-* **Core Methods:**
-  * `iterator()` &rarr; Returns an `Iterator<T>` instance with `hasNext()`, `next()`, `remove()`.
-  * `forEach(Consumer<? super T> action)` *(Java 8+)* &rarr; Functional iteration via lambda expressions.
+![How an Iterator walks a List](iterator_cursor.svg)
+
+| `Iterator<E>` method | What it does |
+| :--- | :--- |
+| `boolean hasNext()` | Is there an element after the cursor? |
+| `E next()` | Moves the cursor over one element and returns it (`NoSuchElementException` if none) |
+| `void remove()` | Removes the element **last returned by `next()`**. Calling it twice in a row, or before `next()`, throws `IllegalStateException` |
+| `forEachRemaining(Consumer)` | Java 8: run an action on all remaining elements |
 
 ```java
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class Main {
+public class IterationDemo {
     public static void main(String[] args) {
-        List<Integer> values = new ArrayList<>();
-        values.add(1);
-        values.add(2);
-        values.add(3);
-        values.add(4);
+        List<Integer> values = new ArrayList<>(List.of(1, 2, 3, 4));
 
-        // 1. Using Iterator (Allows safe removal while traversing)
-        System.out.println("--- Iterating using Iterator ---");
-        Iterator<Integer> valuesIterator = values.iterator();
-        while (valuesIterator.hasNext()) {
-            int val = valuesIterator.next();
+        // 1. Iterator: the ONLY way that allows safe removal while looping
+        System.out.println("--- Iterator ---");
+        Iterator<Integer> it = values.iterator();
+        while (it.hasNext()) {
+            int val = it.next();
             System.out.println(val);
             if (val == 3) {
-                valuesIterator.remove(); // Safely removes element '3'
+                it.remove();               // removes 3 safely
             }
         }
 
-        // 2. Using Enhanced for-each loop
-        System.out.println("--- Iterating using for-each loop ---");
+        // 2. Enhanced for-each (compiler turns it into an Iterator loop)
+        System.out.println("--- for-each ---");
         for (int val : values) {
             System.out.println(val);
         }
 
-        // 3. Using forEach() method with Lambda (Java 8+)
-        System.out.println("--- Iterating using forEach method ---");
-        values.forEach((Integer val) -> System.out.println(val));
+        // 3. forEach + lambda (Java 8+)
+        System.out.println("--- forEach(lambda) ---");
+        values.forEach(val -> System.out.println(val));
+
+        // Bonus: removeIf is the modern one-liner for "remove while iterating"
+        values.removeIf(v -> v % 2 == 0);
+        System.out.println("after removeIf(even): " + values);
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
---- Iterating using Iterator ---
+--- Iterator ---
 1
 2
 3
 4
---- Iterating using for-each loop ---
+--- for-each ---
 1
 2
 4
---- Iterating using forEach method ---
+--- forEach(lambda) ---
 1
 2
 4
+after removeIf(even): [1]
 ```
 
-> **Note on `Map`:** You cannot directly write `for (var item : map)` because `Map` does not implement `Iterable`. You must iterate over `map.entrySet()`, `map.keySet()`, or `map.values()`.
+> **`Map` is not `Iterable`.** `for (var x : map)` does not compile. Use `for (Map.Entry<K, V> e : map.entrySet())`, `map.keySet()`, `map.values()` or `map.forEach((k, v) -> ...)`.
 
 ---
 
-## 3.1. Fail-Fast vs Fail-Safe Iterators (Deep Dive)
+## 4. Fail-Fast vs Fail-Safe Iterators
 
 ![Fail-Fast vs Fail-Safe Iterators](fail_fast_vs_fail_safe.svg)
 
-When traversing a collection in Java, modifying the collection concurrently (adding, removing, or updating elements) can lead to unpredictable behavior. Java categorizes iterators into two distinct types based on how they handle such modifications:
+Changing a collection while you iterate over it can corrupt the traversal. Java's iterators handle this in one of two ways.
 
----
+### 4.1 Fail-Fast (all of `java.util`: `ArrayList`, `LinkedList`, `HashMap`, `HashSet`, `TreeMap`, …)
 
-### 1. Fail-Fast Iterators
+* Works **directly on the live collection**.
+* The collection keeps an `int modCount` that increases on every **structural** change (add/remove, not `set`).
+* The iterator copies it as `expectedModCount` when created. Every `next()` checks `modCount == expectedModCount`. If they differ, it throws **`ConcurrentModificationException` (CME)**.
+* `it.remove()` is safe because it updates `expectedModCount` itself.
+* **Best-effort only.** CME is a bug detector, not a guarantee; never write logic that depends on it.
 
-* **Mechanism:** Operates **directly on the original collection's memory**.
-* **`modCount` Tracking:** The collection maintains an internal integer field called `modCount` (modification count). When an iterator is created, it caches `expectedModCount = modCount`.
-* **Behavior:** On every call to `next()` or `hasNext()`, the iterator checks if `modCount == expectedModCount`.
-  * If the collection is structurally modified (e.g., calling `list.add()`, `list.remove()`) **without using the iterator's own `iterator.remove()`**, `modCount` changes.
-  * The iterator detects the mismatch and **immediately throws `ConcurrentModificationException`**.
-* **Collections Using Fail-Fast:** `ArrayList`, `Vector`, `LinkedList`, `HashSet`, `TreeSet`, `HashMap`, `TreeMap`.
-
-#### ❌ Fail-Fast Example (Triggering Exception):
 ```java
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -125,312 +154,388 @@ import java.util.List;
 
 public class FailFastExample {
     public static void main(String[] args) {
-        List<String> list = new ArrayList<>();
-        list.add("Apple");
-        list.add("Banana");
-        list.add("Cherry");
+        List<String> list = new ArrayList<>(List.of("Apple", "Banana", "Cherry"));
 
         Iterator<String> iterator = list.iterator();
         while (iterator.hasNext()) {
             String fruit = iterator.next();
             System.out.println("Processing: " + fruit);
-
-            // ❌ Structural modification directly on the List while iterating!
             if (fruit.equals("Banana")) {
-                list.add("Dragonfruit"); // Increments modCount!
+                list.add("Dragonfruit");      // structural change, modCount 3 -> 4
             }
         }
     }
 }
 ```
 
-#### Output (Exception):
+**Output**
 ```text
 Processing: Apple
 Processing: Banana
 Exception in thread "main" java.util.ConcurrentModificationException
-    at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1013)
-    at java.base/java.util.ArrayList$Itr.next(ArrayList.java:967)
-    at FailFastExample.main(FailFastExample.java:13)
+    at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java)
+    at java.base/java.util.ArrayList$Itr.next(ArrayList.java)
+    at FailFastExample.main(FailFastExample.java:11)
 ```
 
-#### ✅ How to Safely Remove in Fail-Fast:
-Always use `iterator.remove()` instead of `list.remove()`. The iterator updates its internal `expectedModCount` automatically:
-
+**Safe ways to remove while iterating**
 ```java
+// a) Iterator.remove()
 Iterator<String> it = list.iterator();
 while (it.hasNext()) {
-    if (it.next().equals("Banana")) {
-        it.remove(); // ✅ Safe! No exception thrown.
-    }
+    if (it.next().equals("Banana")) it.remove();
+}
+
+// b) removeIf (Java 8+) - simplest
+list.removeIf(f -> f.equals("Banana"));
+
+// c) Loop backwards by index (no iterator involved)
+for (int i = list.size() - 1; i >= 0; i--) {
+    if (list.get(i).equals("Banana")) list.remove(i);
 }
 ```
 
----
+> **The famous quirk:** removing the **second-to-last** element inside a for-each does **not** throw.
+> ```java
+> List<String> l = new ArrayList<>(List.of("A", "B", "C"));
+> for (String s : l) { if (s.equals("B")) l.remove(s); }
+> System.out.println(l);   // [A, C]   no exception!
+> ```
+> After removing `B`, `size` drops to 2 and the cursor is already at 2, so `hasNext()` returns `false` and `next()` (which does the check) is never called. Removing `"A"` instead **does** throw CME.
 
-### 2. Fail-Safe / Weakly Consistent Iterators
+### 4.2 Fail-Safe / Weakly Consistent (`java.util.concurrent`)
 
-* **Mechanism:** Operates on a **cloned copy / snapshot** of the underlying collection, or relies on lock-free volatile reads (as in concurrent collections).
-* **Behavior:** Modifications made to the collection (like `list.add()`) during traversal operate on a newly allocated internal array or structure. The iterator continues traversing its original immutable snapshot.
-* **Result:** **Never throws `ConcurrentModificationException`**.
-* **Trade-offs:**
-  * **Memory Overhead:** Modifying elements allocates new internal arrays (Copy-On-Write).
-  * **Eventual Consistency:** The iterator may not reflect real-time elements added after the iterator was created.
-* **Collections Using Fail-Safe:** `CopyOnWriteArrayList`, `CopyOnWriteArraySet`, `ConcurrentHashMap`.
+* **Snapshot iterators** (`CopyOnWriteArrayList`, `CopyOnWriteArraySet`): every write copies the whole internal array. The iterator keeps reading the old array, so it never sees the change and never throws.
+* **Weakly consistent iterators** (`ConcurrentHashMap`, `ConcurrentLinkedQueue`, `ConcurrentLinkedDeque`): no copy; they traverse the live structure and **may or may not** show changes made after the iterator was created. Still no CME.
 
-#### ✅ Fail-Safe Example (CopyOnWriteArrayList):
 ```java
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class FailSafeExample {
     public static void main(String[] args) {
-        CopyOnWriteArrayList<String> list = new CopyOnWriteArrayList<>();
-        list.add("Apple");
-        list.add("Banana");
-        list.add("Cherry");
+        CopyOnWriteArrayList<String> list =
+                new CopyOnWriteArrayList<>(new String[]{"Apple", "Banana", "Cherry"});
 
         Iterator<String> iterator = list.iterator();
         while (iterator.hasNext()) {
             String fruit = iterator.next();
             System.out.println("Processing: " + fruit);
-
-            // ✅ Modifying during iteration does NOT throw exception!
             if (fruit.equals("Banana")) {
-                list.add("Dragonfruit"); // Writes to a new copy of array
+                list.add("Dragonfruit");      // goes into a NEW array
             }
         }
+        System.out.println("Final list: " + list);
 
-        System.out.println("Final List after iteration: " + list);
+        try {
+            list.iterator().remove();         // snapshot iterators are read-only
+        } catch (UnsupportedOperationException e) {
+            System.out.println("COW iterator.remove() -> UnsupportedOperationException");
+        }
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
 Processing: Apple
 Processing: Banana
 Processing: Cherry
-Final List after iteration: [Apple, Banana, Cherry, Dragonfruit]
+Final list: [Apple, Banana, Cherry, Dragonfruit]
+COW iterator.remove() -> UnsupportedOperationException
 ```
 
-> **Notice:** `"Dragonfruit"` was added successfully, but the iterator did not print `"Dragonfruit"` because it was iterating over the original snapshot.
+### 4.3 Comparison
 
----
-
-### Fail-Fast vs Fail-Safe Comparison Matrix
-
-| Feature | Fail-Fast Iterator | Fail-Safe (Weakly Consistent) Iterator |
+| Feature | Fail-Fast | Fail-Safe / Weakly Consistent |
 | :--- | :--- | :--- |
-| **Exception Thrown** | Throws `ConcurrentModificationException` | **No exception thrown** |
-| **Data Traversed** | Operates directly on the **original collection** | Operates on a **cloned snapshot / view** |
-| **Detection Mechanism**| Compares `modCount == expectedModCount` | Decoupled snapshot / volatile memory segment |
-| **Memory Overhead** | Low (Zero additional copying) | Higher (Clones internal array on write) |
-| **Performance** | Faster for read-only operations | High read throughput, slower on frequent writes |
-| **Modifications Reflected?**| N/A (Fails immediately) | May not reflect newly added elements during traversal |
-| **Package** | `java.util` (standard collections) | `java.util.concurrent` (concurrent collections) |
-| **Key Examples** | `ArrayList`, `Vector`, `HashSet`, `HashMap` | `CopyOnWriteArrayList`, `ConcurrentHashMap` |
+| Throws CME? | Yes (best-effort) | **Never** |
+| Traverses | Live collection | Snapshot (COW) or live structure without checks |
+| Detection | `modCount != expectedModCount` | None needed |
+| Memory | No extra copy | COW copies the array on **every write** |
+| Sees new elements? | N/A (fails) | COW: no · CHM: maybe |
+| `iterator.remove()` | Supported | COW: `UnsupportedOperationException` · CHM: supported |
+| Package | `java.util` | `java.util.concurrent` |
+| Examples | `ArrayList`, `HashMap`, `HashSet` | `CopyOnWriteArrayList`, `ConcurrentHashMap` |
 
 ---
 
-## 4. `Collection` Interface Methods
+## 5. `Collection` Interface Methods
 
-| S.No | Method | Available In | Description |
-| :--- | :--- | :--- | :--- |
-| 1 | `size()` | Java 1.2 | Returns total number of elements present in the collection |
-| 2 | `isEmpty()` | Java 1.2 | Returns `true` if collection has no elements, else `false` |
-| 3 | `contains(Object o)` | Java 1.2 | Returns `true` if element exists |
-| 4 | `toArray()` | Java 1.2 | Converts collection into an array (`Object[]` or `T[]`) |
-| 5 | `add(E e)` | Java 1.2 | Inserts an element into the collection |
-| 6 | `remove(Object o)` | Java 1.2 | Removes a single instance of the specified element |
-| 7 | `addAll(Collection<? extends E> c)` | Java 1.2 | Inserts all elements from another collection |
-| 8 | `removeAll(Collection<?> c)` | Java 1.2 | Removes all elements contained in specified collection |
-| 9 | `clear()` | Java 1.2 | Removes all elements from collection |
-| 10 | `equals(Object o)` | Java 1.2 | Compares two collections for equality |
-| 11 | `stream()` / `parallelStream()` | Java 1.8 | Provides functional data processing pipeline |
-| 12 | `iterator()` | Java 1.2 | Returns an iterator over elements |
+| Method | Since | Description |
+| :--- | :--- | :--- |
+| `int size()` | 1.2 | Number of elements |
+| `boolean isEmpty()` | 1.2 | `true` if size is 0 |
+| `boolean contains(Object o)` | 1.2 | Uses `equals()` (linear scan for lists) |
+| `boolean containsAll(Collection<?> c)` | 1.2 | `true` if every element of `c` is present |
+| `boolean add(E e)` | 1.2 | Adds; returns `false` if not changed (e.g. duplicate in a `Set`) |
+| `boolean addAll(Collection<? extends E> c)` | 1.2 | Adds every element of `c` |
+| `boolean remove(Object o)` | 1.2 | Removes **one** matching element |
+| `boolean removeAll(Collection<?> c)` | 1.2 | Removes every element that is in `c` |
+| `boolean retainAll(Collection<?> c)` | 1.2 | Keeps only elements that are in `c` (intersection) |
+| `boolean removeIf(Predicate<? super E> p)` | 8 | Removes elements matching the predicate |
+| `void clear()` | 1.2 | Removes everything |
+| `Object[] toArray()` / `T[] toArray(T[] a)` | 1.2 | Copy into an array |
+| `T[] toArray(IntFunction<T[]> gen)` | 11 | `list.toArray(String[]::new)` |
+| `Iterator<E> iterator()` | 1.2 | From `Iterable` |
+| `Stream<E> stream()` / `parallelStream()` | 8 | Stream pipeline |
+| `boolean equals(Object o)` / `int hashCode()` | 1.2 | Contract defined by `List` / `Set` |
 
----
-
-### Index vs Object Removal Gotcha in `List<Integer>`
+### The `remove(int)` vs `remove(Object)` trap in `List<Integer>`
 
 ```java
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-public class Main {
+public class CollectionMethodsDemo {
     public static void main(String[] args) {
-        List<Integer> values = new ArrayList<>();
-        values.add(2);
-        values.add(3);
-        values.add(4);
+        List<Integer> values = new ArrayList<>(List.of(2, 3, 4));
 
-        System.out.println("size: " + values.size());               // size: 3
-        System.out.println("isEmpty: " + values.isEmpty());         // isEmpty: false
-        System.out.println("contains 5: " + values.contains(5));    // contains: false
+        System.out.println("size: " + values.size());              // 3
+        System.out.println("isEmpty: " + values.isEmpty());        // false
+        System.out.println("contains 5: " + values.contains(5));   // false
 
-        values.add(5);
-        System.out.println("added: " + values.contains(5));         // added: true
+        values.add(5);                                             // [2, 3, 4, 5]
 
-        // ⚠️ CRITICAL GOTCHA:
-        // values.remove(3) treats primitive int as INDEX!
-        values.remove(3); // Removes element at index 3 (which is 5)
-        System.out.println("removed using index: " + values.contains(5)); // false
+        // remove(int) -> treats the argument as an INDEX
+        values.remove(3);                                          // removes index 3 (value 5)
+        System.out.println("after remove(3): " + values);          // [2, 3, 4]
 
-        // To remove by VALUE/OBJECT:
-        values.remove(Integer.valueOf(3)); // Removes value 3
-        System.out.println("removed using object: " + values.contains(3)); // false
+        // remove(Object) -> treats the argument as a VALUE
+        values.remove(Integer.valueOf(3));                         // removes value 3
+        System.out.println("after remove(Integer 3): " + values);  // [2, 4]
 
-        // addAll from Stack
-        Stack<Integer> stackValues = new Stack<>();
-        stackValues.add(6);
-        stackValues.add(7);
-        stackValues.add(8);
-        values.addAll(stackValues);
-        System.out.println("addAll test using containsAll: " + values.containsAll(stackValues)); // true
+        Stack<Integer> other = new Stack<>();
+        other.push(6); other.push(7); other.push(8);
+        values.addAll(other);
+        System.out.println("addAll: " + values);                   // [2, 4, 6, 7, 8]
+        System.out.println("containsAll: " + values.containsAll(other)); // true
 
-        // removeAll
-        values.remove(Integer.valueOf(7));
-        System.out.println("containsAll after removing 1 element: " + values.containsAll(stackValues)); // false
+        values.retainAll(List.of(4, 6, 99));
+        System.out.println("retainAll(4,6,99): " + values);        // [4, 6]
 
-        values.removeAll(stackValues);
-        System.out.println("removeAll: " + values.contains(8)); // false
+        values.removeAll(List.of(6));
+        System.out.println("removeAll(6): " + values);             // [4]
+
+        Integer[] arr = values.toArray(Integer[]::new);
+        System.out.println("toArray length: " + arr.length);       // 1
 
         values.clear();
-        System.out.println("clear: " + values.isEmpty()); // true
+        System.out.println("clear -> isEmpty: " + values.isEmpty()); // true
     }
 }
 ```
 
+> **Why?** Overload resolution prefers an exact primitive match (`remove(int)`) over boxing (`remove(Object)`). Pass `Integer.valueOf(x)` or `(Integer) x` to remove by value.
+
 ---
 
-## 5. Difference between `Collection` and `Collections`
+## 6. `Collection` vs `Collections`
 
-| Feature | `Collection` | `Collections` |
+| | `Collection` | `Collections` |
 | :--- | :--- | :--- |
-| **Type** | Interface (`java.util.Collection`) | Utility Class (`java.util.Collections`) |
-| **Purpose** | Root interface implemented by `List`, `Set`, `Queue` | Utility class containing `static` helper algorithms |
-| **Instantiation** | Cannot be instantiated directly | Cannot be instantiated (private constructor) |
-| **Key Methods** | `add()`, `remove()`, `size()`, `clear()`, `contains()` | `sort()`, `binarySearch()`, `reverse()`, `shuffle()`, `min()`, `max()`, `unmodifiableList()` |
+| What | **Interface** `java.util.Collection` | **Utility class** `java.util.Collections` |
+| Role | Parent of `List`, `Set`, `Queue` | Static helper algorithms and wrappers |
+| Instantiable? | No (interface) | No (private constructor) |
+| Typical methods | `add`, `remove`, `size`, `contains` | `sort`, `reverse`, `shuffle`, `max`, `min`, `frequency`, `binarySearch`, `unmodifiableList`, `synchronizedList`, `emptyList`, `nCopies` |
 
 ```java
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Main {
+public class CollectionsUtilDemo {
     public static void main(String[] args) {
-        List<Integer> values = new ArrayList<>();
-        values.add(1);
-        values.add(3);
-        values.add(2);
-        values.add(4);
+        List<Integer> values = new ArrayList<>(List.of(1, 3, 2, 4, 3));
 
-        System.out.println("max value: " + Collections.max(values)); // 4
-        System.out.println("min value: " + Collections.min(values)); // 1
+        System.out.println("max: " + Collections.max(values));              // 4
+        System.out.println("min: " + Collections.min(values));              // 1
+        System.out.println("frequency(3): " + Collections.frequency(values, 3)); // 2
 
-        Collections.sort(values); // In-place sorting
-        System.out.println("sorted:");
-        values.forEach(val -> System.out.println(val));
+        Collections.sort(values);
+        System.out.println("sorted: " + values);                            // [1, 2, 3, 3, 4]
+
+        // binarySearch REQUIRES a sorted list
+        System.out.println("binarySearch(4): " + Collections.binarySearch(values, 4)); // 4
+
+        Collections.reverse(values);
+        System.out.println("reversed: " + values);                          // [4, 3, 3, 2, 1]
+
+        Collections.swap(values, 0, 4);
+        System.out.println("swap(0,4): " + values);                         // [1, 3, 3, 2, 4]
+
+        System.out.println("nCopies: " + Collections.nCopies(3, "hi"));     // [hi, hi, hi]
+
+        List<Integer> readOnly = Collections.unmodifiableList(values);
+        values.add(9);                         // change the backing list...
+        System.out.println("view sees it: " + readOnly);                    // [1, 3, 3, 2, 4, 9]
+        try {
+            readOnly.add(10);
+        } catch (UnsupportedOperationException e) {
+            System.out.println("readOnly.add -> UnsupportedOperationException");
+        }
     }
 }
 ```
 
+> **Unmodifiable ≠ immutable.** `Collections.unmodifiableList(x)` is a read-only *view*; changes to `x` still show through it. `List.of(...)` / `List.copyOf(...)` are truly immutable.
+
 ---
 
-## 6. `Queue` Interface & `PriorityQueue`
+## 7. `Queue` Interface
 
-![Queue vs Deque Comparison](queue_vs_deque.svg)
+![Queue vs Deque](queue_vs_deque.svg)
 
-A **Queue** orders elements in **FIFO (First-In-First-Out)** order. Elements are inserted at the **rear (tail)** and removed from the **front (head)**.
+A `Queue` holds elements for processing, usually **FIFO**: insert at the **tail**, remove from the **head**. (`PriorityQueue` is the exception: it removes by priority.)
 
-### The 6 Core Queue Methods:
+### The 6 core methods (2 flavours × 3 operations)
 
-| Operation | Throws Exception (if failed) | Returns Special Value (`false` / `null`) |
+| Operation | Throws exception | Returns special value |
 | :--- | :--- | :--- |
-| **Insert** | `add(e)` *(Throws `IllegalStateException`/`NPE`)* | `offer(e)` *(Returns `false` if capacity full)* |
-| **Remove** | `remove()` *(Throws `NoSuchElementException`)* | `poll()` *(Returns `null` if empty)* |
-| **Examine** | `element()` *(Throws `NoSuchElementException`)* | `peek()` *(Returns `null` if empty)* |
+| **Insert** | `add(e)`: `IllegalStateException` if a bounded queue is full | `offer(e)`: returns `false` if full |
+| **Remove head** | `remove()`: `NoSuchElementException` if empty | `poll()`: returns `null` if empty |
+| **Examine head** | `element()`: `NoSuchElementException` if empty | `peek()`: returns `null` if empty |
+
+```java
+import java.util.ArrayDeque;
+import java.util.NoSuchElementException;
+import java.util.Queue;
+import java.util.concurrent.ArrayBlockingQueue;
+
+public class QueueDemo {
+    public static void main(String[] args) {
+        Queue<String> q = new ArrayDeque<>();
+        q.offer("A");
+        q.offer("B");
+        q.offer("C");
+        System.out.println(q);            // [A, B, C]
+        System.out.println(q.peek());     // A   (not removed)
+        System.out.println(q.poll());     // A   (removed)
+        System.out.println(q);            // [B, C]
+
+        q.clear();
+        System.out.println(q.poll());     // null
+        System.out.println(q.peek());     // null
+        try {
+            q.remove();
+        } catch (NoSuchElementException e) {
+            System.out.println("remove() on empty -> NoSuchElementException");
+        }
+
+        // add vs offer only differ on a BOUNDED queue
+        Queue<Integer> bounded = new ArrayBlockingQueue<>(2);
+        bounded.offer(1);
+        bounded.offer(2);
+        System.out.println("offer(3): " + bounded.offer(3));   // false
+        try {
+            bounded.add(3);
+        } catch (IllegalStateException e) {
+            System.out.println("add(3) -> " + e.getMessage());  // Queue full
+        }
+    }
+}
+```
+
+**Implementations at a glance:** `ArrayDeque` (default choice), `LinkedList`, `PriorityQueue`, and in `java.util.concurrent`: `ArrayBlockingQueue`, `LinkedBlockingQueue`, `PriorityBlockingQueue`, `ConcurrentLinkedQueue`, `DelayQueue`.
 
 ---
 
-### `PriorityQueue`
+## 8. `PriorityQueue`
 
-* **Internal Structure:** Implemented as a **Binary Heap** (Min-Heap by default).
-* **Ordering:** Elements are ordered according to their **Natural Ordering** (e.g., numbers ascending, strings lexicographically) or via a custom **`Comparator`** provided at construction.
-* **Null Values:** Null elements are **not allowed** (throws `NullPointerException`).
+![PriorityQueue as a binary min-heap](priority_queue_heap.svg)
 
-#### 1. Min Priority Queue (Default):
+* **Structure:** a **binary min-heap** stored in an `Object[]`. The smallest element (by natural order or a `Comparator`) is always at index 0.
+* **Order guarantee:** only the **head** is guaranteed. `toString()` and iteration show **heap order, not sorted order**.
+* **`null` not allowed** (`NullPointerException`).
+* Elements must be `Comparable` **or** you pass a `Comparator`. Otherwise you get `ClassCastException` on insertion.
+* **Not stable:** equal-priority elements come out in no guaranteed order.
+* **Not thread-safe:** use `PriorityBlockingQueue`.
+
+| Operation | Time |
+| :--- | :--- |
+| `offer` / `add` | O(log n) (sift up) |
+| `poll` / `remove()` | O(log n) (sift down) |
+| `peek` / `element` | O(1) |
+| `remove(Object)` / `contains` | O(n) |
+| `new PriorityQueue<>(collection)` | O(n) (heapify) |
+
+### 8.1 Min-heap (default) and why printing is not sorted
+
 ```java
 import java.util.PriorityQueue;
 
-public class MinPriorityQueueExample {
+public class MinHeapDemo {
     public static void main(String[] args) {
-        // Min Priority Queue (lowest element has highest priority)
         PriorityQueue<Integer> minPQ = new PriorityQueue<>();
         minPQ.add(5);
         minPQ.add(2);
         minPQ.add(8);
         minPQ.add(1);
 
-        // Removal order: 1, 2, 5, 8
+        System.out.println("toString: " + minPQ);     // [1, 2, 8, 5]  heap order!
+        System.out.println("peek: " + minPQ.peek());  // 1
+
+        StringBuilder sb = new StringBuilder("poll order:");
         while (!minPQ.isEmpty()) {
-            System.out.println("remove from top: " + minPQ.poll());
+            sb.append(' ').append(minPQ.poll());
         }
+        System.out.println(sb);                       // poll order: 1 2 5 8
     }
 }
 ```
 
-#### 2. Max Priority Queue (Using Comparator):
+### 8.2 Max-heap and the overflow trap
+
 ```java
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.PriorityQueue;
 
-public class MaxPriorityQueueExample {
+public class MaxHeapDemo {
     public static void main(String[] args) {
-        // Max Priority Queue: (b - a) or (a, b) -> b.compareTo(a)
-        PriorityQueue<Integer> maxPQ = new PriorityQueue<>((Integer a, Integer b) -> b - a);
-        maxPQ.add(5);
-        maxPQ.add(2);
-        maxPQ.add(8);
-        maxPQ.add(1);
+        // Correct ways
+        PriorityQueue<Integer> maxPQ = new PriorityQueue<>(Comparator.reverseOrder());
+        // also fine: new PriorityQueue<>(Collections.reverseOrder());
+        // also fine: new PriorityQueue<>((a, b) -> Integer.compare(b, a));
+        maxPQ.add(5); maxPQ.add(2); maxPQ.add(8); maxPQ.add(1);
 
-        // Removal order: 8, 5, 2, 1
-        while (!maxPQ.isEmpty()) {
-            System.out.println("remove from top: " + maxPQ.poll());
-        }
+        StringBuilder sb = new StringBuilder("max poll order:");
+        while (!maxPQ.isEmpty()) sb.append(' ').append(maxPQ.poll());
+        System.out.println(sb);                                  // max poll order: 8 5 2 1
+
+        // Broken: subtraction overflows for extreme values
+        PriorityQueue<Integer> bad = new PriorityQueue<>((a, b) -> b - a);
+        bad.add(Integer.MIN_VALUE);
+        bad.add(1);
+        System.out.println("bad.peek(): " + bad.peek());          // -2147483648  (should be 1!)
     }
 }
 ```
 
-#### 3. Custom Class with `Comparable` (Natural String Ordering):
-When adding custom objects to a `PriorityQueue` without passing a `Comparator`, the class **must implement `Comparable`**, otherwise a `ClassCastException` is thrown at runtime upon insertion.
+> `1 - Integer.MIN_VALUE` overflows to a **positive** number, so the comparator wrongly says `MIN_VALUE` is "bigger". Always use `Integer.compare` / `Comparator.reverseOrder()` in real code.
+
+### 8.3 Custom objects with `Comparable`
 
 ```java
 import java.util.PriorityQueue;
 
 class Student implements Comparable<Student> {
-    String name;
-    int rank;
+    final String name;
+    final int rank;
 
-    public Student(String name, int rank) {
-        this.name = name;
-        this.rank = rank;
-    }
+    Student(String name, int rank) { this.name = name; this.rank = rank; }
 
-    // Natural Ordering: Lexicographical / Alphabetical order of String 'name'
     @Override
-    public int compareTo(Student other) {
+    public int compareTo(Student other) {          // natural order: by name A-Z
         return this.name.compareTo(other.name);
     }
 
     @Override
-    public String toString() {
-        return "Student{name='" + name + "', rank=" + rank + "}";
-    }
+    public String toString() { return name + "(" + rank + ")"; }
 }
 
-public class PriorityQueueComparableExample {
+public class PQComparableDemo {
     public static void main(String[] args) {
         PriorityQueue<Student> pq = new PriorityQueue<>();
         pq.add(new Student("Charlie", 3));
@@ -438,136 +543,135 @@ public class PriorityQueueComparableExample {
         pq.add(new Student("Bob", 2));
         pq.add(new Student("Daniel", 4));
 
-        System.out.println("--- Polling by Natural Name Order (Alphabetical A-Z) ---");
-        while (!pq.isEmpty()) {
-            System.out.println(pq.poll());
-        }
+        while (!pq.isEmpty()) System.out.print(pq.poll() + " ");
+        // Alice(1) Bob(2) Charlie(3) Daniel(4)
     }
 }
 ```
 
-#### Output:
-```text
---- Polling by Natural Name Order (Alphabetical A-Z) ---
-Student{name='Alice', rank=1}
-Student{name='Bob', rank=2}
-Student{name='Charlie', rank=3}
-Student{name='Daniel', rank=4}
-```
-
----
-
-#### 4. Custom Class with `Comparator` (Custom String Ordering Strategies):
-If the class does **not** implement `Comparable`, or if you need **multiple different sorting behaviors** (e.g., Reverse Alphabetical Z-A, String Length, or Multi-Field tie-breaking), pass a `Comparator` directly to the `PriorityQueue` constructor:
+### 8.4 Custom objects with a `Comparator` (several strategies)
 
 ```java
 import java.util.Comparator;
 import java.util.PriorityQueue;
 
 class Employee {
-    String empName;
-    String department;
+    final String name;
+    final String dept;
 
-    public Employee(String empName, String department) {
-        this.empName = empName;
-        this.department = department;
-    }
+    Employee(String name, String dept) { this.name = name; this.dept = dept; }
 
     @Override
-    public String toString() {
-        return "Employee{name='" + empName + "', dept='" + department + "'}";
-    }
+    public String toString() { return name + "/" + dept; }
 }
 
-public class PriorityQueueComparatorExample {
+public class PQComparatorDemo {
     public static void main(String[] args) {
-        // Strategy 1: Reverse Alphabetical (Z to A) on String 'empName'
-        Comparator<Employee> reverseNameComparator = (e1, e2) -> e2.empName.compareTo(e1.empName);
+        // Strategy 1: name Z -> A
+        PriorityQueue<Employee> byNameDesc =
+                new PriorityQueue<>(Comparator.comparing((Employee e) -> e.name).reversed());
+        byNameDesc.add(new Employee("Zara", "IT"));
+        byNameDesc.add(new Employee("John", "HR"));
+        byNameDesc.add(new Employee("Alex", "Finance"));
+        byNameDesc.add(new Employee("Mohit", "Engineering"));
+        while (!byNameDesc.isEmpty()) System.out.print(byNameDesc.poll() + "  ");
+        System.out.println();
+        // Zara/IT  Mohit/Engineering  John/HR  Alex/Finance
 
-        PriorityQueue<Employee> reversePQ = new PriorityQueue<>(reverseNameComparator);
-        reversePQ.add(new Employee("Zara", "IT"));
-        reversePQ.add(new Employee("John", "HR"));
-        reversePQ.add(new Employee("Alex", "Finance"));
-        reversePQ.add(new Employee("Mohit", "Engineering"));
-
-        System.out.println("--- Polling by Reverse Name Order (Z to A) ---");
-        while (!reversePQ.isEmpty()) {
-            System.out.println(reversePQ.poll());
-        }
-
-        // Strategy 2: Multi-Field Sorting (Department Alphabetical, then Name Length)
-        Comparator<Employee> multiFieldComparator = Comparator
-                .comparing((Employee e) -> e.department)
-                .thenComparingInt(e -> e.empName.length());
-
-        PriorityQueue<Employee> multiPQ = new PriorityQueue<>(multiFieldComparator);
-        multiPQ.add(new Employee("Alexander", "IT"));
-        multiPQ.add(new Employee("Bob", "IT"));
-        multiPQ.add(new Employee("Charlie", "Finance"));
-
-        System.out.println("\n--- Polling by Dept then Name Length ---");
-        while (!multiPQ.isEmpty()) {
-            System.out.println(multiPQ.poll());
-        }
+        // Strategy 2: dept A -> Z, then shorter name first
+        PriorityQueue<Employee> byDeptThenLen = new PriorityQueue<>(
+                Comparator.comparing((Employee e) -> e.dept)
+                          .thenComparingInt(e -> e.name.length()));
+        byDeptThenLen.add(new Employee("Alexander", "IT"));
+        byDeptThenLen.add(new Employee("Bob", "IT"));
+        byDeptThenLen.add(new Employee("Charlie", "Finance"));
+        while (!byDeptThenLen.isEmpty()) System.out.print(byDeptThenLen.poll() + "  ");
+        // Charlie/Finance  Bob/IT  Alexander/IT
     }
 }
 ```
 
-#### Output:
-```text
---- Polling by Reverse Name Order (Z to A) ---
-Employee{name='Zara', dept='IT'}
-Employee{name='Mohit', dept='Engineering'}
-Employee{name='John', dept='HR'}
-Employee{name='Alex', dept='Finance'}
+### 8.5 Real use case: Top-K largest elements (classic interview problem)
 
---- Polling by Dept then Name Length ---
-Employee{name='Charlie', dept='Finance'}
-Employee{name='Bob', dept='IT'}
-Employee{name='Alexander', dept='IT'}
+Keep a **min-heap of size k**. The head is the smallest of the k largest seen so far, so anything smaller than it can be thrown away. Time **O(n log k)**, space **O(k)**.
+
+```java
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.PriorityQueue;
+
+public class TopK {
+    public static void main(String[] args) {
+        int[] nums = {7, 2, 9, 4, 11, 5};
+        int k = 3;
+
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for (int n : nums) {
+            minHeap.offer(n);
+            if (minHeap.size() > k) minHeap.poll();   // drop the smallest
+        }
+
+        System.out.println("k-th largest: " + minHeap.peek());   // 7
+        List<Integer> top = new ArrayList<>(minHeap);
+        top.sort(Comparator.reverseOrder());
+        System.out.println("top " + k + ": " + top);             // top 3: [11, 9, 7]
+    }
+}
+```
+
+### 8.6 Real use case: task scheduler with a stable tie-break
+
+```java
+import java.util.Comparator;
+import java.util.PriorityQueue;
+
+public class TaskScheduler {
+    record Task(String name, int priority, long seq) {}
+
+    public static void main(String[] args) {
+        long[] counter = {0};
+        PriorityQueue<Task> tasks = new PriorityQueue<>(
+                Comparator.comparingInt(Task::priority)      // 1 = most urgent
+                          .thenComparingLong(Task::seq));    // FIFO among equals
+
+        tasks.add(new Task("send-email", 2, counter[0]++));
+        tasks.add(new Task("charge-card", 1, counter[0]++));
+        tasks.add(new Task("write-log", 2, counter[0]++));
+        tasks.add(new Task("fraud-check", 1, counter[0]++));
+
+        while (!tasks.isEmpty()) System.out.println(tasks.poll().name());
+        // charge-card
+        // fraud-check
+        // send-email
+        // write-log
+    }
+}
 ```
 
 ---
 
-#### Time & Space Complexity of `PriorityQueue`:
-* **`offer()` / `add()`:** $O(\log n)$
-* **`poll()` / `remove()`:** $O(\log n)$
-* **`peek()` / `element()`:** $O(1)$
-* **`remove(arbitraryObject)`:** $O(n)$
-* **Space Complexity:** $O(n)$
+## 9. `Comparable` vs `Comparator`
 
----
+![Comparable vs Comparator](comparable_vs_comparator.svg)
 
-## 7. `Comparable` vs `Comparator` (Deep Dive)
+### 9.1 How Java sorts
+* `Arrays.sort(int[])` (primitives): **Dual-Pivot Quicksort**, O(n log n) average, not stable (stability is meaningless for primitives).
+* `Arrays.sort(Object[])`, `Collections.sort(list)`, `list.sort(cmp)`: **TimSort** (merge sort + insertion sort), **stable**, O(n log n).
+* Sorting objects that are neither `Comparable` nor given a `Comparator` throws `ClassCastException: X cannot be cast to java.lang.Comparable`.
 
-![Comparable vs Comparator in Java](comparable_vs_comparator.svg)
+### 9.2 The contract
 
-### Sorting Primitives vs Sorting Custom Objects:
-* **Primitive Arrays:** `Arrays.sort(primitiveArray)` uses **Dual-Pivot Quicksort** ($O(n \log n)$).
-* **Object Arrays & Lists:** `Arrays.sort(objectArray)` and `Collections.sort(list)` use **TimSort** (Hybrid MergeSort + InsertionSort).
-* **The Problem with Custom Objects:** If custom objects do not define a comparison strategy, calling `Arrays.sort(carArray)` throws `ClassCastException: Car cannot be cast to java.lang.Comparable`.
-
----
-
-### Understanding the Comparison Contract:
-
-Both `compareTo(o)` and `compare(o1, o2)` follow the universal 3-way comparison rule:
-
-| Returned Value | Meaning | Action in Sorting Algorithm |
+| `compare(a, b)` returns | Meaning | Result |
 | :--- | :--- | :--- |
-| **Negative (`< 0`)** | $v_1 < v_2$ | $v_1$ comes **before** $v_2$ (No swap) |
-| **Zero (`== 0`)** | $v_1 == v_2$ | Both are equal in order |
-| **Positive (`> 0`)** | $v_1 > v_2$ | $v_1$ comes **after** $v_2$ (Swap occurs) |
+| negative | a < b | `a` placed **before** `b` |
+| zero | a == b | order kept (stable sort) |
+| positive | a > b | `a` placed **after** `b` |
 
-* **Ascending Order:** `(a, b) -> a - b` (or `v1 - v2`): If $v_1 > v_2$, result is positive $\implies$ swap $v_2$ before $v_1$.
-* **Descending Order:** `(a, b) -> b - a` (or `v2 - v1`): If $v_2 > v_1$, result is positive $\implies$ swap $v_2$ before $v_1$.
+* Ascending: `(a, b) -> Integer.compare(a, b)`. Descending: `(a, b) -> Integer.compare(b, a)`.
+* Must be **consistent**: `sgn(compare(a,b)) == -sgn(compare(b,a))` and transitive. Breaking this can make TimSort throw `IllegalArgumentException: Comparison method violates its general contract!`.
 
----
-
-### 1. `Comparable<T>` (Natural / Self Sorting)
-* **Package:** `java.lang.Comparable`
-* **Method:** `public int compareTo(T other)`
-* **Location:** Written **inside** the domain class.
+### 9.3 `Comparable<T>`: one natural order, inside the class
 
 ```java
 import java.util.ArrayList;
@@ -575,221 +679,307 @@ import java.util.Collections;
 import java.util.List;
 
 class Car implements Comparable<Car> {
-    String carName;
-    String carType;
+    final String carName;
+    final String carType;
 
-    public Car(String carName, String carType) {
-        this.carName = carName;
-        this.carType = carType;
-    }
+    Car(String carName, String carType) { this.carName = carName; this.carType = carType; }
 
-    // Single natural ordering: sort by carName ascending
     @Override
-    public int compareTo(Car other) {
+    public int compareTo(Car other) {               // natural order: name A-Z
         return this.carName.compareTo(other.carName);
     }
+
+    @Override
+    public String toString() { return carName + ".." + carType; }
 }
 
-public class Main {
+public class ComparableDemo {
     public static void main(String[] args) {
-        List<Car> cars = new ArrayList<>();
-        cars.add(new Car("suv", "petrol"));
-        cars.add(new Car("sedan", "diesel"));
-        cars.add(new Car("hatchback", "cng"));
+        List<Car> cars = new ArrayList<>(List.of(
+                new Car("suv", "petrol"),
+                new Car("sedan", "diesel"),
+                new Car("hatchback", "cng")));
 
-        Collections.sort(cars); // Uses compareTo automatically
-
-        for (Car c : cars) {
-            System.out.println(c.carName + ".." + c.carType);
-        }
+        Collections.sort(cars);                     // uses compareTo
+        System.out.println(cars);                   // [hatchback..cng, sedan..diesel, suv..petrol]
     }
 }
 ```
 
-#### Output:
-```text
-hatchback..cng
-sedan..diesel
-suv..petrol
-```
-
----
-
-### 2. `Comparator<T>` (Custom / Multiple Sort Strategies)
-* **Package:** `java.util.Comparator`
-* **Method:** `public int compare(T o1, T o2)`
-* **Functional Interface:** Can be written via Lambdas or separate classes without touching the original class.
+### 9.4 `Comparator<T>`: many orders, outside the class
 
 ```java
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-public class Main {
+public class ComparatorDemo {
     public static void main(String[] args) {
-        List<Car> cars = new ArrayList<>();
-        cars.add(new Car("suv", "petrol"));
-        cars.add(new Car("sedan", "diesel"));
-        cars.add(new Car("hatchback", "cng"));
+        List<Car> cars = new ArrayList<>(List.of(
+                new Car("suv", "petrol"),
+                new Car("sedan", "diesel"),
+                new Car("hatchback", "cng")));
 
-        // Strategy 1: Sort by Car Name Descending (Lambda)
-        Collections.sort(cars, (Car o1, Car o2) -> o2.carName.compareTo(o1.carName));
+        cars.sort((a, b) -> b.carName.compareTo(a.carName));          // name Z-A
+        System.out.println(cars);  // [suv..petrol, sedan..diesel, hatchback..cng]
 
-        // Strategy 2: Sort by Car Type Ascending (Lambda)
-        Collections.sort(cars, (Car o1, Car o2) -> o1.carType.compareTo(o2.carType));
+        cars.sort(Comparator.comparing(c -> c.carType));               // type A-Z
+        System.out.println(cars);  // [hatchback..cng, sedan..diesel, suv..petrol]
+
+        cars.sort(Comparator.comparingInt((Car c) -> c.carName.length())
+                            .reversed());                              // longest name first
+        System.out.println(cars);  // [hatchback..cng, sedan..diesel, suv..petrol]
     }
 }
 ```
 
----
+### 9.5 Comparator building blocks (Java 8+)
 
-### Multi-Field Pair Comparison Example (First Name & Last Name):
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+public class ComparatorChaining {
+    record Emp(String name, String dept, int salary) {}
+
+    public static void main(String[] args) {
+        List<Emp> emps = new ArrayList<>(List.of(
+                new Emp("Riya", "IT", 90_000),
+                new Emp("Aman", "HR", 60_000),
+                new Emp("Kabir", "IT", 120_000),
+                new Emp("Zoya", "HR", 60_000)));
+
+        // dept A-Z, then salary high-low, then name A-Z
+        emps.sort(Comparator.comparing(Emp::dept)
+                .thenComparing(Comparator.comparingInt(Emp::salary).reversed())
+                .thenComparing(Emp::name));
+        emps.forEach(System.out::println);
+        // Emp[name=Aman, dept=HR, salary=60000]
+        // Emp[name=Zoya, dept=HR, salary=60000]
+        // Emp[name=Kabir, dept=IT, salary=120000]
+        // Emp[name=Riya, dept=IT, salary=90000]
+
+        // Handling nulls
+        List<String> names = new ArrayList<>(Arrays.asList("bob", null, "amy"));
+        names.sort(Comparator.nullsFirst(Comparator.naturalOrder()));
+        System.out.println(names);   // [null, amy, bob]
+    }
+}
+```
+
+### 9.6 Multi-field `compareTo` written by hand
 
 ```java
 import java.util.Arrays;
 
 class Pair implements Comparable<Pair> {
-    String firstName;
-    String lastName;
+    final String firstName;
+    final String lastName;
 
-    public Pair(String x, String y) {
-        this.firstName = x;
-        this.lastName = y;
-    }
-
-    @Override
-    public String toString() {
-        return "( " + firstName + " , " + lastName + " )";
-    }
+    Pair(String f, String l) { this.firstName = f; this.lastName = l; }
 
     @Override
     public int compareTo(Pair other) {
-        // Compare by firstName first; if equal, tie-break with lastName
-        if (this.firstName.compareTo(other.firstName) != 0) {
-            return this.firstName.compareTo(other.firstName);
-        } else {
-            return this.lastName.compareTo(other.lastName);
-        }
+        int byFirst = this.firstName.compareTo(other.firstName);
+        return byFirst != 0 ? byFirst : this.lastName.compareTo(other.lastName);
     }
+
+    @Override
+    public String toString() { return "(" + firstName + ", " + lastName + ")"; }
 }
 
-public class Main {
+public class PairDemo {
     public static void main(String[] args) {
-        Pair[] arr = new Pair[4];
-        arr[0] = new Pair("raj", "kashup");
-        arr[1] = new Pair("rahul", "singh");
-        arr[2] = new Pair("reshmi", "dubey");
-        arr[3] = new Pair("rahul", "jetli");
-
+        Pair[] arr = {
+            new Pair("raj", "kashup"), new Pair("rahul", "singh"),
+            new Pair("reshmi", "dubey"), new Pair("rahul", "jetli")
+        };
         Arrays.sort(arr);
-
-        for (Pair p : arr) {
-            System.out.println(p);
-        }
+        System.out.println(Arrays.toString(arr));
+        // [(rahul, jetli), (rahul, singh), (raj, kashup), (reshmi, dubey)]
     }
 }
 ```
 
-#### Output:
-```text
-( rahul , jetli )
-( rahul , singh )
-( raj , kashup )
-( reshmi , dubey )
-```
+### 9.7 Differences
 
----
-
-### Key Differences: `Comparable` vs `Comparator`
-
-| Feature | `Comparable` | `Comparator` |
+| | `Comparable` | `Comparator` |
 | :--- | :--- | :--- |
-| **Package** | `java.lang` | `java.util` |
-| **Method** | `compareTo(T o)` | `compare(T o1, T o2)` |
-| **Implementation** | Inside the domain class itself | Outside the class (separate class or Lambda) |
-| **Sort Strategies**| Only **one** (Natural Order) | **Multiple** custom strategies |
-| **Modifies Class?**| Yes (Requires source code access) | No (Works with closed/library classes) |
-| **Usage** | `Collections.sort(list)` | `Collections.sort(list, comparator)` |
+| Package | `java.lang` | `java.util` |
+| Method | `int compareTo(T o)` | `int compare(T o1, T o2)` |
+| Where | Inside the class | Outside (lambda / separate class) |
+| How many orders | One (natural order) | As many as you like |
+| Need source access? | Yes | No (works on library classes) |
+| Used by | `Collections.sort(list)`, `TreeSet`, `PriorityQueue()` | `list.sort(cmp)`, `new TreeSet<>(cmp)`, `new PriorityQueue<>(cmp)` |
+| Examples in JDK | `String`, `Integer`, `LocalDate` | `String.CASE_INSENSITIVE_ORDER`, `Comparator.reverseOrder()` |
 
 ---
 
-## 8. `Deque` Interface & `ArrayDeque`
+## 10. `Deque` & `ArrayDeque`
 
-* **Definition:** **D**ouble-**E**nded **Que**ue. Allows insertion, retrieval, and deletion at **both Front and Rear**.
-* **Versatility:** Can be used as a **FIFO Queue** or a **LIFO Stack** (faster than `java.util.Stack` and `LinkedList`).
+![ArrayDeque circular array](arraydeque_circular.svg)
 
-### Methods in `Deque`:
+* **Deque** = **D**ouble-**E**nded **Que**ue: insert, remove and examine at **both** ends.
+* One interface, three roles: **Queue** (FIFO), **Stack** (LIFO) and Deque.
+* **`ArrayDeque`** is a **circular resizable array** with `head` and `tail` indices. No node objects, no shifting.
+  * Default capacity 16. When full it grows (**doubles while small**, **+50% once large** in Java 9+; Java 8 always doubled and kept power-of-two sizes).
+  * **No `null` elements** (`NullPointerException`), because `poll()`/`peek()` use `null` to mean "empty".
+  * Not thread-safe (use `ConcurrentLinkedDeque` / `LinkedBlockingDeque`).
+  * No index access (`get(i)` does not exist).
 
-| Operation | Front (Head) - Throws Exception | Front (Head) - Special Value | Rear (Tail) - Throws Exception | Rear (Tail) - Special Value |
+### 10.1 Method table
+
+| Operation | Head: throws | Head: special value | Tail: throws | Tail: special value |
 | :--- | :--- | :--- | :--- | :--- |
-| **Insert** | `addFirst(e)` | `offerFirst(e)` | `addLast(e)` | `offerLast(e)` |
-| **Remove** | `removeFirst()` | `pollFirst()` | `removeLast()` | `pollLast()` |
-| **Examine** | `getFirst()` | `peekFirst()` | `getLast()` | `peekLast()` |
+| Insert | `addFirst(e)` | `offerFirst(e)` | `addLast(e)` | `offerLast(e)` |
+| Remove | `removeFirst()` | `pollFirst()` | `removeLast()` | `pollLast()` |
+| Examine | `getFirst()` | `peekFirst()` | `getLast()` | `peekLast()` |
 
----
+| Queue method | Deque equivalent | | Stack method | Deque equivalent |
+| :--- | :--- | :--- | :--- | :--- |
+| `offer(e)` / `add(e)` | `offerLast` / `addLast` | | `push(e)` | `addFirst(e)` |
+| `poll()` / `remove()` | `pollFirst` / `removeFirst` | | `pop()` | `removeFirst()` |
+| `peek()` / `element()` | `peekFirst` / `getFirst` | | `peek()` | `peekFirst()` |
 
-### `ArrayDeque` Usage as Queue and Stack:
+### 10.2 Using both ends
 
 ```java
 import java.util.ArrayDeque;
+import java.util.Deque;
 
-public class Main {
+public class ArrayDequeDemo {
     public static void main(String[] args) {
-        // 1. Used as FIFO Queue
-        ArrayDeque<Integer> queue = new ArrayDeque<>();
-        queue.addLast(1);
-        queue.addLast(5);
-        queue.addLast(10);
-        System.out.println("Removed from Queue (FIFO): " + queue.removeFirst()); // 1
+        Deque<Integer> dq = new ArrayDeque<>();
+        dq.offerLast(10);
+        dq.offerLast(20);
+        dq.offerFirst(5);
+        System.out.println(dq);               // [5, 10, 20]
+        System.out.println(dq.peekFirst());   // 5
+        System.out.println(dq.peekLast());    // 20
+        System.out.println(dq.pollLast());    // 20
+        System.out.println(dq);               // [5, 10]
 
-        // 2. Used as LIFO Stack
-        ArrayDeque<Integer> stack = new ArrayDeque<>();
-        stack.addFirst(1);
-        stack.addFirst(5);
-        stack.addFirst(10);
-        System.out.println("Removed from Stack (LIFO): " + stack.removeFirst()); // 10
+        dq.push(1);                           // same as addFirst
+        System.out.println(dq);               // [1, 5, 10]
+        System.out.println(dq.pop());         // 1
+
+        // As a FIFO queue
+        Deque<String> queue = new ArrayDeque<>();
+        queue.offer("first"); queue.offer("second"); queue.offer("third");
+        System.out.println(queue.poll());     // first
+
+        // As a LIFO stack
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push("first"); stack.push("second"); stack.push("third");
+        System.out.println(stack.pop());      // third
+        System.out.println(stack);            // [second, first]   top is printed FIRST
+
+        try {
+            stack.push(null);
+        } catch (NullPointerException e) {
+            System.out.println("ArrayDeque rejects null");
+        }
     }
 }
 ```
 
-#### Time Complexity of `ArrayDeque`:
-* **Insertion (`addFirst`/`addLast`):** $O(1)$ amortized (resizes when array capacity exceeded).
-* **Deletion (`removeFirst`/`removeLast`):** $O(1)$
-* **Search / Contains:** $O(n)$
-* **Space Complexity:** $O(n)$
+### 10.3 Real use case: balanced brackets (stack)
+
+```java
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class BalancedBrackets {
+    static boolean isBalanced(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        for (char c : s.toCharArray()) {
+            switch (c) {
+                case '(', '[', '{' -> stack.push(c);
+                case ')' -> { if (stack.isEmpty() || stack.pop() != '(') return false; }
+                case ']' -> { if (stack.isEmpty() || stack.pop() != '[') return false; }
+                case '}' -> { if (stack.isEmpty() || stack.pop() != '{') return false; }
+                default -> { }
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isBalanced("{[()]}"));   // true
+        System.out.println(isBalanced("([)]"));     // false
+        System.out.println(isBalanced("(("));       // false
+    }
+}
+```
+
+### 10.4 Real use case: sliding-window maximum (monotonic deque)
+
+For every window of size `k`, print its max in **O(n)** total. The deque stores **indices** whose values are in decreasing order; the front is always the max of the current window.
+
+```java
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Deque;
+
+public class SlidingWindowMax {
+    static int[] maxSlidingWindow(int[] nums, int k) {
+        int[] result = new int[nums.length - k + 1];
+        Deque<Integer> dq = new ArrayDeque<>();          // holds indices
+        for (int i = 0; i < nums.length; i++) {
+            if (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();     // out of window
+            while (!dq.isEmpty() && nums[dq.peekLast()] < nums[i]) dq.pollLast(); // smaller = useless
+            dq.offerLast(i);
+            if (i >= k - 1) result[i - k + 1] = nums[dq.peekFirst()];
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int[] nums = {1, 3, -1, -3, 5, 3, 6, 7};
+        System.out.println(Arrays.toString(maxSlidingWindow(nums, 3)));
+        // [3, 3, 5, 5, 6, 7]
+    }
+}
+```
+
+### 10.5 Complexity
+
+| Operation | `ArrayDeque` |
+| :--- | :--- |
+| add / remove / peek at either end | O(1) amortized |
+| `contains`, `remove(Object)` | O(n) |
+| Space | O(n) |
 
 ---
 
-## 9. `List` Interface & `ArrayList`
+## 11. `List` & `ArrayList`
 
-A `List` is an **ordered collection** allowing duplicate elements and **random index-based access** ($0$ to $n-1$).
+A `List` is an **ordered** collection with **index access** (0 to n-1) that **allows duplicates and nulls**.
+Unlike a `Queue`, you can insert, read, replace and delete **anywhere** by index: `add(i, e)`, `get(i)`, `set(i, e)`, `remove(i)`, `indexOf(o)`, `lastIndexOf(o)`, `subList(a, b)`, `listIterator()`, `sort(cmp)`, `replaceAll(op)`.
 
-### How `List` Differs from `Queue`:
-* In a `Queue`, elements are strictly added at ends and removed at ends.
-* In a `List`, elements can be inserted, updated, and accessed **anywhere in between** using integer indices (`add(index, e)`, `get(index)`, `remove(index)`).
+### 11.1 How `ArrayList` grows
 
----
+![ArrayList growth](arraylist_growth.svg)
 
-### `add()` vs `set()` in `ArrayList` (Deep Dive)
+* Backed by `Object[] elementData`. **Size** = elements stored; **capacity** = array length.
+* `new ArrayList<>()` starts with an **empty shared array**. The first `add()` allocates capacity **10** (lazy, since Java 8).
+* When full: `newCapacity = old + (old >> 1)` (about **1.5×**), then `Arrays.copyOf` (O(n)). So `add()` is **amortized O(1)**.
+* `new ArrayList<>(n)` pre-sizes the array; `ensureCapacity(n)` grows it ahead of time; `trimToSize()` shrinks it to `size`.
+* Implements `RandomAccess` (O(1) `get`).
 
-While both methods mutate an `ArrayList`, they serve fundamentally different operations: **`add()` inserts / appends** elements (increasing list size), whereas **`set()` replaces / overwrites** an existing element (keeping size unchanged).
+### 11.2 `add()` vs `set()`
 
-#### Comparison Matrix:
+![add vs set](arraylist_add_vs_set.svg)
 
-| Feature | `add(E e)` | `add(int index, E element)` | `set(int index, E element)` |
+| | `add(e)` | `add(i, e)` | `set(i, e)` |
 | :--- | :--- | :--- | :--- |
-| **Operation** | **Appends** to the end | **Inserts** at specified position | **Replaces / Overwrites** at specified position |
-| **Size Impact** | Increases by `1` (`size++`) | Increases by `1` (`size++`) | **Unchanged** (replaces existing item) |
-| **Element Shifting?** | No shifting (amortized $O(1)$) | **Yes**, shifts elements at index and rightwards by $+1$ position ($O(n)$) | **No shifting** (direct array cell replacement) |
-| **Return Value** | `boolean` (always `true`) | `void` | Returns the **previous element** that was replaced (`E`) |
-| **Time Complexity**| Amortized $O(1)$ (resizes when full) | $O(n)$ (due to array copying/shifting) | $O(1)$ (direct random access by index) |
-| **Valid Indices** | N/A | `0 <= index <= size()` | `0 <= index < size()` |
-| **Exception Thrown**| N/A | `IndexOutOfBoundsException` (if `index < 0 \|\| index > size()`) | `IndexOutOfBoundsException` (if `index < 0 \|\| index >= size()`) |
-
----
-
-#### Comprehensive Code Example:
+| Does | Appends at end | Inserts at `i`, shifts right | Overwrites at `i` |
+| Size | +1 | +1 | unchanged |
+| Returns | `true` | `void` | the **old** element |
+| Time | amortized O(1) | O(n) | O(1) |
+| Valid index | n/a | `0 <= i <= size` | `0 <= i < size` |
 
 ```java
 import java.util.ArrayList;
@@ -798,586 +988,745 @@ import java.util.List;
 public class AddVsSetExample {
     public static void main(String[] args) {
         List<String> list = new ArrayList<>();
+        list.add("Apple");
+        list.add("Banana");
+        list.add("Cherry");
+        System.out.println(list + " size=" + list.size());   // [Apple, Banana, Cherry] size=3
 
-        // 1. add(E e) - Appends elements to the end
-        list.add("Apple");   // returns true, size becomes 1
-        list.add("Banana");  // returns true, size becomes 2
-        list.add("Cherry");  // returns true, size becomes 3
-        System.out.println("Initial List: " + list);
-        System.out.println("Size after appends: " + list.size()); // 3
+        list.add(1, "Blueberry");                             // shifts Banana, Cherry right
+        System.out.println(list + " size=" + list.size());   // [Apple, Blueberry, Banana, Cherry] size=4
 
-        // 2. add(int index, E element) - Inserts at index and shifts existing elements right
-        // "Banana" and "Cherry" get shifted from indices 1, 2 to indices 2, 3
-        list.add(1, "Blueberry");
-        System.out.println("\nAfter add(1, 'Blueberry'): " + list);
-        System.out.println("Size after insertion: " + list.size()); // 4 (size increased!)
+        String old = list.set(2, "Blackberry");               // overwrite, no shift
+        System.out.println("replaced: " + old);               // replaced: Banana
+        System.out.println(list + " size=" + list.size());   // [Apple, Blueberry, Blackberry, Cherry] size=4
 
-        // 3. set(int index, E element) - Overwrites element at index and returns old element
-        String replacedElement = list.set(2, "Blackberry");
-        System.out.println("\nOld element replaced: " + replacedElement); // Banana
-        System.out.println("After set(2, 'Blackberry'): " + list);
-        System.out.println("Size after set: " + list.size()); // 4 (size unchanged!)
-
-        // 4. ⚠️ CRITICAL GOTCHA: Initial Capacity vs Size with set()
-        List<String> preSizedList = new ArrayList<>(10); // Capacity = 10, but size = 0!
-        System.out.println("\npreSizedList capacity: 10, actual size: " + preSizedList.size()); // 0
-
+        // Capacity is NOT size
+        List<String> preSized = new ArrayList<>(10);           // capacity 10, size 0
         try {
-            // ❌ Throws IndexOutOfBoundsException: Index 0 out of bounds for length 0
-            // Because set requires 0 <= index < size()!
-            preSizedList.set(0, "Mango");
+            preSized.set(0, "Mango");                         // needs 0 <= i < size (0)
         } catch (IndexOutOfBoundsException e) {
-            System.out.println("Caught Exception on set(0): " + e.getMessage());
+            System.out.println("set(0) -> " + e.getMessage()); // Index 0 out of bounds for length 0
         }
-
-        // ✅ add(0, element) works because add requires 0 <= index <= size()
-        preSizedList.add(0, "Mango");
-        System.out.println("preSizedList after add(0, 'Mango'): " + preSizedList);
+        preSized.add(0, "Mango");                             // allowed: 0 <= i <= size
+        System.out.println(preSized);                         // [Mango]
     }
 }
 ```
 
-#### Output:
-```text
-Initial List: [Apple, Banana, Cherry]
-Size after appends: 3
+### 11.3 Other everyday `List` operations
 
-After add(1, 'Blueberry'): [Apple, Blueberry, Banana, Cherry]
-Size after insertion: 4
+```java
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
-Old element replaced: Banana
-After set(2, 'Blackberry'): [Apple, Blueberry, Blackberry, Cherry]
-Size after set: 4
+public class ListOpsDemo {
+    public static void main(String[] args) {
+        List<String> langs = new ArrayList<>(List.of("java", "go", "rust", "go", "kotlin"));
 
-preSizedList capacity: 10, actual size: 0
-Caught Exception on set(0): Index 0 out of bounds for length 0
-preSizedList after add(0, 'Mango'): [Mango]
+        System.out.println(langs.get(2));               // rust
+        System.out.println(langs.indexOf("go"));        // 1
+        System.out.println(langs.lastIndexOf("go"));    // 3
+        System.out.println(langs.remove(0));            // java  (remove by index returns element)
+        System.out.println(langs.remove("go"));         // true  (removes FIRST "go" only)
+        System.out.println(langs);                      // [rust, go, kotlin]
+
+        langs.replaceAll(String::toUpperCase);
+        System.out.println(langs);                      // [RUST, GO, KOTLIN]
+
+        langs.sort(Comparator.naturalOrder());
+        System.out.println(langs);                      // [GO, KOTLIN, RUST]
+
+        List<String> copy = new ArrayList<>(langs);     // independent shallow copy
+        copy.add("SCALA");
+        System.out.println(langs.size() + " vs " + copy.size()); // 3 vs 4
+    }
+}
 ```
 
----
+### 11.4 Ways to create a list (and their traps)
 
-### `ListIterator` & Bidirectional Traversal
+| Created with | Size changeable? | `set()` allowed? | `null`? | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| `new ArrayList<>(...)` | yes | yes | yes | Normal mutable list |
+| `Arrays.asList(a, b)` | **no** | yes | yes | Fixed size, **writes through** to the array |
+| `List.of(a, b)` (Java 9) | no | no | **no** (NPE, even `contains(null)`) | Truly immutable |
+| `List.copyOf(c)` (Java 10) | no | no | no | Immutable copy |
+| `Collections.unmodifiableList(l)` | no | no | yes | Read-only **view**, reflects changes to `l` |
+| `stream().toList()` (Java 16) | no | no | yes | Unmodifiable |
+
+```java
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class ListCreationTraps {
+    public static void main(String[] args) {
+        String[] arr = {"a", "b", "c"};
+        List<String> fixed = Arrays.asList(arr);
+        fixed.set(0, "z");
+        System.out.println(arr[0]);                     // z  (write-through!)
+        try {
+            fixed.add("d");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Arrays.asList: cannot add/remove");
+        }
+
+        List<String> imm = List.of("a", "b");
+        try {
+            imm.set(0, "z");
+        } catch (UnsupportedOperationException e) {
+            System.out.println("List.of: immutable");
+        }
+        try {
+            List.of("a", null);
+        } catch (NullPointerException e) {
+            System.out.println("List.of: no nulls");
+        }
+
+        // Primitive array trap
+        int[] nums = {1, 2, 3};
+        System.out.println(Arrays.asList(nums).size());        // 1  (a List<int[]>!)
+        Integer[] boxed = {1, 2, 3};
+        System.out.println(Arrays.asList(boxed).size());       // 3
+
+        // Mutable copy - the usual fix
+        List<String> mutable = new ArrayList<>(List.of("x", "y"));
+        mutable.add("z");
+        System.out.println(mutable);                           // [x, y, z]
+    }
+}
+```
+
+### 11.5 `ListIterator` and `subList`
 
 ![ListIterator and subList](list_iterator_traversal.svg)
 
-`ListIterator<E>` extends `Iterator<E>` and supports:
-* **Backward Traversal:** `hasPrevious()`, `previous()`.
-* **Index Queries:** `nextIndex()`, `previousIndex()`.
-* **In-place Modifications:** `set(E e)`, `add(E e)`.
+`ListIterator<E>` extends `Iterator<E>` and adds:
+* **backward traversal**: `hasPrevious()`, `previous()`
+* **positions**: `nextIndex()`, `previousIndex()`
+* **in-place edits**: `set(e)` (replace last returned), `add(e)` (insert at cursor)
 
 ```java
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
-public class Main {
+public class ListIteratorDemo {
     public static void main(String[] args) {
-        List<Integer> list = new ArrayList<>();
-        list.add(100);
-        list.add(200);
-        list.add(300);
+        List<Integer> list = new ArrayList<>(List.of(100, 200, 300));
 
-        // Backward Traversal from list end
-        ListIterator<Integer> listIterator = list.listIterator(list.size());
-        while (listIterator.hasPrevious()) {
-            int val = listIterator.previous();
-            System.out.println("backward: " + val);
-            if (val == 200) {
-                listIterator.set(-200); // Modifies element in place
-            }
+        ListIterator<Integer> it = list.listIterator(list.size());  // cursor after last
+        while (it.hasPrevious()) {
+            int idx = it.previousIndex();
+            int val = it.previous();
+            System.out.println("index " + idx + " -> " + val);
+            if (val == 200) it.set(-200);
         }
+        System.out.println(list);
+
+        ListIterator<Integer> fwd = list.listIterator();
+        fwd.next();                 // 100
+        fwd.add(150);               // inserted at cursor
+        System.out.println(list);
+    }
+}
+```
+
+**Output**
+```text
+index 2 -> 300
+index 1 -> 200
+index 0 -> 100
+[100, -200, 300]
+[100, 150, -200, 300]
+```
+
+**`subList(from, to)` is a view of `[from, to)`, not a copy**
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class SubListDemo {
+    public static void main(String[] args) {
+        List<Integer> master = new ArrayList<>(List.of(10, 20, 30, 40, 50));
+        List<Integer> sub = master.subList(1, 4);    // [20, 30, 40]
+
+        sub.set(0, 999);
+        System.out.println(master);                 // [10, 999, 30, 40, 50]
+
+        sub.clear();                                // handy: delete a range from master
+        System.out.println(master);                 // [10, 50]
+
+        List<Integer> sub2 = master.subList(0, 1);
+        master.add(60);                             // structural change on the parent
+        try {
+            System.out.println(sub2);
+        } catch (java.util.ConcurrentModificationException e) {
+            System.out.println("sub2 is invalid after master changed -> CME");
+        }
+
+        List<Integer> safeCopy = new ArrayList<>(master.subList(0, 2));  // detach it
+        System.out.println(safeCopy);               // [10, 50]
     }
 }
 ```
 
 ---
 
-### `subList(fromIndex, toIndex)` Shallow View Behavior:
-* `list.subList(fromIndex, toIndex)` returns a **view** (range `[fromIndex, toIndex)`).
-* It does **NOT** allocate a new list; changes in `subList` reflect directly in the master list!
+## 12. `LinkedList`
 
-```java
-List<Integer> master = new ArrayList<>(List.of(10, 20, 30, 40, 50));
-List<Integer> sub = master.subList(1, 4); // [20, 30, 40]
+![LinkedList nodes](linkedlist_nodes.svg)
 
-sub.set(0, 999);
-System.out.println(master); // Outputs: [10, 999, 30, 40, 50] ✅
-```
+* **Doubly linked list** of `Node<E>` objects (`prev`, `item`, `next`). The list keeps `first`, `last` and `size`.
+* Implements **`List` and `Deque`**, so it is a list, queue and stack at once.
+* **Fast:** add/remove at either end, O(1). Insert/remove **through an iterator that is already positioned**, O(1).
+* **Slow:** `get(i)` / `set(i)` / `add(i, e)` are O(n) (walks from whichever end is closer).
+* Allows `null`. Not thread-safe. Does **not** implement `RandomAccess`.
 
----
+| Category | Methods |
+| :--- | :--- |
+| List | `add(e)`, `add(i, e)`, `get(i)`, `set(i, e)`, `remove(i)`, `remove(o)`, `indexOf`, `lastIndexOf` |
+| Deque: head | `addFirst`, `offerFirst`, `getFirst`, `peekFirst`, `removeFirst`, `pollFirst` |
+| Deque: tail | `addLast`, `offerLast`, `getLast`, `peekLast`, `removeLast`, `pollLast` |
+| Queue | `offer`, `poll`, `peek`, `element`, `remove()` |
+| Stack | `push(e)` = `addFirst`, `pop()` = `removeFirst` |
+| Extras | `removeFirstOccurrence(o)`, `removeLastOccurrence(o)`, `descendingIterator()` |
 
-## 10. `LinkedList`, `Vector`, and `Stack`
-
-### 1. `LinkedList` (Deep Dive)
-
-* **Internal Structure:** Implemented as a **Doubly Linked List** where each node maintains pointers to both `prev` and `next` nodes.
-* **Dual Nature:** Implements both **`List<E>`** and **`Deque<E>`** (and by extension `Queue<E>`).
-* **Pros:** Insertions and deletions at ends (`addFirst`, `addLast`, `removeFirst`, `removeLast`) are strictly $O(1)$ without any memory shifting.
-* **Cons:** Random index-based access `get(index)` is $O(n)$ because it must traverse node-by-node from the nearest end.
-
-#### All Key Methods of `LinkedList`:
-
-| Category | Method | Description |
-| :--- | :--- | :--- |
-| **List Operations** | `add(e)`, `add(index, e)` | Inserts element at end or specific index |
-| | `get(index)` | Returns element at specified index ($O(n)$) |
-| | `set(index, e)` | Replaces element at specified index |
-| | `remove(index)`, `remove(Object o)` | Removes element by index or value |
-| | `indexOf(o)`, `lastIndexOf(o)` | Returns index of first/last occurrence |
-| **Deque / End Operations** | `addFirst(e)`, `addLast(e)` | Inserts element at beginning or end ($O(1)$) |
-| | `offerFirst(e)`, `offerLast(e)` | Inserts at front/tail (returns `false` if capacity full) |
-| | `getFirst()`, `getLast()` | Retrieves front/tail (throws `NoSuchElementException` if empty) |
-| | `peek()`, `peekFirst()`, `peekLast()`| Retrieves front/tail without removing (returns `null` if empty) |
-| | `removeFirst()`, `removeLast()` | Removes and returns front/tail (throws exception if empty) |
-| | `poll()`, `pollFirst()`, `pollLast()` | Removes and returns front/tail (returns `null` if empty) |
-| | `removeFirstOccurrence(o)` | Removes first occurrence of object |
-| | `removeLastOccurrence(o)` | Removes last occurrence of object |
-| **Stack Operations (LIFO)** | `push(e)` | Pushes element at the top (internally calls `addFirst(e)`) |
-| | `pop()` | Pops element from top (internally calls `removeFirst()`) |
-| **Utilities** | `descendingIterator()` | Returns reverse iterator from tail to head |
-| | `size()`, `isEmpty()`, `clear()` | General collection utilities |
-
----
-
-#### Comprehensive `LinkedList` Code Example:
+> On an unbounded `LinkedList`, `offerFirst`/`offerLast` always return `true`. The `false` return only matters for capacity-bounded deques.
 
 ```java
 import java.util.Iterator;
 import java.util.LinkedList;
 
-public class LinkedListAllMethodsExample {
+public class LinkedListDemo {
     public static void main(String[] args) {
         LinkedList<String> list = new LinkedList<>();
-
-        // 1. Basic List Additions
         list.add("Java");
         list.add("Python");
         list.add("C++");
-        list.add(1, "Go"); // Insert at index 1
-        System.out.println("Initial List: " + list);
+        list.add(1, "Go");
+        System.out.println("initial: " + list);                    // [Java, Go, Python, C++]
 
-        // 2. Deque Operations (Front & Tail)
-        list.addFirst("Rust");   // Add at front
-        list.addLast("Kotlin");  // Add at rear
-        System.out.println("After addFirst & addLast: " + list);
+        list.addFirst("Rust");
+        list.addLast("Kotlin");
+        System.out.println("ends added: " + list);                 // [Rust, Java, Go, Python, C++, Kotlin]
+        System.out.println(list.getFirst() + " " + list.getLast()); // Rust Kotlin
 
-        System.out.println("getFirst(): " + list.getFirst()); // Rust
-        System.out.println("getLast(): " + list.getLast());   // Kotlin
-        System.out.println("peekFirst(): " + list.peekFirst()); // Rust
-        System.out.println("peekLast(): " + list.peekLast());   // Kotlin
+        System.out.println("removeFirst: " + list.removeFirst());  // Rust
+        System.out.println("removeLast: " + list.removeLast());    // Kotlin
 
-        // 3. Deque Removals
-        System.out.println("removeFirst(): " + list.removeFirst()); // Rust
-        System.out.println("removeLast(): " + list.removeLast());   // Kotlin
-        System.out.println("After removals: " + list);
+        System.out.println("get(2): " + list.get(2));              // Python  (O(n) walk)
+        list.set(2, "TypeScript");
+        System.out.println(list);                                  // [Java, Go, TypeScript, C++]
 
-        // 4. Index-based Operations
-        System.out.println("get(2): " + list.get(2)); // Python
-        list.set(2, "TypeScript"); // Replace at index 2
-        System.out.println("After set(2, 'TypeScript'): " + list);
+        list.push("Swift");                                        // stack push = addFirst
+        System.out.println("pop: " + list.pop());                  // Swift
 
-        // 5. Stack (LIFO) Operations via LinkedList
-        list.push("Swift"); // Pushes to front
-        System.out.println("After push('Swift'): " + list);
-        System.out.println("pop(): " + list.pop()); // Removes front (Swift)
-
-        // 6. Occurrence-based Removal
-        list.add("Java"); // Duplicate
-        System.out.println("With duplicate: " + list);
+        list.add("Java");
         list.removeFirstOccurrence("Java");
-        System.out.println("After removeFirstOccurrence('Java'): " + list);
+        System.out.println(list);                                  // [Go, TypeScript, C++, Java]
 
-        // 7. Descending Iterator (Reverse Traversal)
-        System.out.print("Reverse Traversal: ");
-        Iterator<String> descIt = list.descendingIterator();
-        while (descIt.hasNext()) {
-            System.out.print(descIt.next() + " -> ");
-        }
-        System.out.println("null");
+        StringBuilder rev = new StringBuilder();
+        Iterator<String> desc = list.descendingIterator();
+        while (desc.hasNext()) rev.append(desc.next()).append(' ');
+        System.out.println("reverse: " + rev.toString().trim());   // reverse: Java C++ TypeScript Go
+
+        list.add(null);                                            // nulls are fine
+        System.out.println(list.peekLast());                       // null  (ambiguous! value or empty?)
     }
 }
 ```
 
-#### Output:
-```text
-Initial List: [Java, Go, Python, C++]
-After addFirst & addLast: [Rust, Java, Go, Python, C++, Kotlin]
-getFirst(): Rust
-getLast(): Kotlin
-peekFirst(): Rust
-peekLast(): Kotlin
-removeFirst(): Rust
-removeLast(): Kotlin
-After removals: [Java, Go, Python, C++]
-get(2): Python
-After set(2, 'TypeScript'): [Java, Go, TypeScript, C++]
-After push('Swift'): [Swift, Java, Go, TypeScript, C++]
-pop(): Swift
-With duplicate: [Java, Go, TypeScript, C++, Java]
-After removeFirstOccurrence('Java'): [Go, TypeScript, C++, Java]
-Reverse Traversal: Java -> C++ -> TypeScript -> Go -> null
+**Where `LinkedList` actually shines: editing while iterating**
+
+```java
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+public class LinkedListIteratorEdit {
+    public static void main(String[] args) {
+        LinkedList<Integer> nums = new LinkedList<>(java.util.List.of(1, 2, 3, 4, 5));
+        ListIterator<Integer> it = nums.listIterator();
+        while (it.hasNext()) {
+            int n = it.next();
+            if (n % 2 == 0) it.remove();       // O(1): just relinks neighbours
+            else it.add(n * 10);               // O(1): inserts after n
+        }
+        System.out.println(nums);              // [1, 10, 3, 30, 5, 50]
+    }
+}
 ```
 
 ---
 
-### 2. `Vector` (Legacy Synchronized List)
-* Same resizable array concept as `ArrayList`.
-* **Thread-Safe:** All methods are marked `synchronized` (acquires object lock on every operation).
-* **Performance:** Slower due to locking overhead. Replaced in modern Java by `ArrayList` or `CopyOnWriteArrayList`.
+## 13. `Vector` (legacy)
+
+* Same resizable-array idea as `ArrayList`, but **every method is `synchronized`**.
+* Grows by **2×** by default, or by a fixed `capacityIncrement` if you pass one.
+* Has a `capacity()` method (`ArrayList` does not) and legacy methods like `addElement`, `elementAt`, `elements()` (an `Enumeration`).
+* Synchronizing each call does **not** make compound actions safe ("check then act" still races). Prefer `ArrayList`, or `CopyOnWriteArrayList` / `Collections.synchronizedList` when you need thread safety.
+
+```java
+import java.util.Enumeration;
+import java.util.Vector;
+
+public class VectorDemo {
+    public static void main(String[] args) {
+        Vector<Integer> v = new Vector<>();            // capacity 10
+        for (int i = 0; i < 11; i++) v.add(i);
+        System.out.println("capacity: " + v.capacity()); // 20  (doubled)
+
+        Vector<Integer> stepped = new Vector<>(4, 3);  // initial 4, grow by 3
+        for (int i = 0; i < 5; i++) stepped.add(i);
+        System.out.println("capacity: " + stepped.capacity()); // 7
+
+        Enumeration<Integer> e = stepped.elements();   // legacy iterator (no remove)
+        StringBuilder sb = new StringBuilder();
+        while (e.hasMoreElements()) sb.append(e.nextElement()).append(' ');
+        System.out.println(sb.toString().trim());      // 0 1 2 3 4
+    }
+}
+```
 
 ---
 
-### 3. `Stack` (Deep Dive)
+## 14. `Stack` (legacy)
 
-* **Definition:** Represents a **LIFO (Last-In-First-Out)** stack of objects.
-* **Inheritance:** Directly extends **`Vector<E>`**, meaning `Stack` inherits all dynamic array capabilities and thread synchronization from `Vector`.
-* **Modern Alternative:** The Java documentation explicitly recommends using **`ArrayDeque`** for single-threaded stacks and **`ConcurrentLinkedDeque`** for concurrent stacks because `Stack` has unnecessary synchronization overhead.
+![Stack LIFO](stack_lifo.svg)
 
-#### All 5 Core Methods of `Stack`:
+* **LIFO**. `Stack extends Vector`, so it is synchronized **and** exposes index methods (`get(i)`, `insertElementAt`, `remove(i)`) that break the LIFO idea.
+* The JDK docs recommend **`Deque<T> stack = new ArrayDeque<>()`** instead.
 
-| Method | Return Type | Description |
+| Method | Returns | Notes |
 | :--- | :--- | :--- |
-| **`push(E item)`** | `E` | Pushes an item onto the top of this stack |
-| **`pop()`** | `E` | Removes and returns the object at the top (throws `EmptyStackException` if empty) |
-| **`peek()`** | `E` | Looks at the object at the top without removing it (throws `EmptyStackException` if empty) |
-| **`empty()`** | `boolean` | Tests if this stack is empty (returns `true` if empty, `false` otherwise) |
-| **`search(Object o)`** | `int` | Returns the **1-based position** of object from the top of the stack (returns `-1` if not found) |
-
----
-
-#### Comprehensive `Stack` Code Example:
+| `push(E item)` | `E` | Adds on top |
+| `pop()` | `E` | Removes top; `EmptyStackException` if empty |
+| `peek()` | `E` | Reads top; `EmptyStackException` if empty |
+| `empty()` | `boolean` | `true` if no elements (also `isEmpty()` from `Vector`) |
+| `search(Object o)` | `int` | **1-based** distance from the top; `-1` if absent |
 
 ```java
 import java.util.EmptyStackException;
 import java.util.Stack;
 
-public class StackAllMethodsExample {
+public class StackDemo {
     public static void main(String[] args) {
         Stack<String> stack = new Stack<>();
+        System.out.println("empty? " + stack.empty());          // true
 
-        // 1. empty() on newly created stack
-        System.out.println("is stack empty initially? " + stack.empty()); // true
-
-        // 2. push(E item)
         stack.push("Bottom Plate (1)");
         stack.push("Middle Plate (2)");
         stack.push("Top Plate (3)");
-        System.out.println("Stack after pushes: " + stack);
-        System.out.println("is stack empty now? " + stack.empty()); // false
+        System.out.println(stack);  // [Bottom Plate (1), Middle Plate (2), Top Plate (3)]  bottom printed first
+        System.out.println("peek: " + stack.peek());            // Top Plate (3)
 
-        // 3. peek() - View top element without removing
-        System.out.println("peek() top element: " + stack.peek()); // Top Plate (3)
+        System.out.println(stack.search("Top Plate (3)"));      // 1
+        System.out.println(stack.search("Bottom Plate (1)"));   // 3
+        System.out.println(stack.search("Unknown"));            // -1
 
-        // 4. search(Object o) - 1-based index from the TOP of the stack
-        // Top Plate (3) is at position 1
-        // Middle Plate (2) is at position 2
-        // Bottom Plate (1) is at position 3
-        System.out.println("search('Top Plate (3)'): " + stack.search("Top Plate (3)"));       // 1
-        System.out.println("search('Middle Plate (2)'): " + stack.search("Middle Plate (2)")); // 2
-        System.out.println("search('Bottom Plate (1)'): " + stack.search("Bottom Plate (1)")); // 3
-        System.out.println("search('Unknown Plate'): " + stack.search("Unknown Plate"));       // -1
+        System.out.println("get(0): " + stack.get(0));          // Bottom Plate (1)  (Vector index)
 
-        // 5. pop() - Remove from top (LIFO)
-        System.out.println("\nPopping elements:");
-        while (!stack.empty()) {
-            System.out.println("popped: " + stack.pop());
-        }
+        while (!stack.empty()) System.out.println("popped: " + stack.pop());
+        // popped: Top Plate (3)
+        // popped: Middle Plate (2)
+        // popped: Bottom Plate (1)
 
-        // 6. Exception handling on empty stack pop/peek
         try {
-            stack.pop(); // Throws EmptyStackException
+            stack.pop();
         } catch (EmptyStackException e) {
-            System.out.println("\nCaught EmptyStackException: Cannot pop from an empty stack!");
+            System.out.println("pop on empty -> EmptyStackException");
         }
-
-        // 7. Inherited Vector Methods on Stack
-        stack.push("A");
-        stack.push("B");
-        stack.push("C");
-        System.out.println("\nUsing inherited Vector methods on Stack:");
-        System.out.println("size(): " + stack.size());        // 3
-        System.out.println("get(0) [by array index]: " + stack.get(0)); // A
     }
 }
 ```
 
-#### Output:
-```text
-is stack empty initially? true
-Stack after pushes: [Bottom Plate (1), Middle Plate (2), Top Plate (3)]
-is stack empty now? false
-peek() top element: Top Plate (3)
-search('Top Plate (3)'): 1
-search('Middle Plate (2)'): 2
-search('Bottom Plate (1)'): 3
-search('Unknown Plate'): -1
+**Modern replacement**
 
-Popping elements:
-popped: Top Plate (3)
-popped: Middle Plate (2)
-popped: Bottom Plate (1)
-
-Caught EmptyStackException: Cannot pop from an empty stack!
-
-Using inherited Vector methods on Stack:
-size(): 3
-get(0) [by array index]: A
-```
+| `Stack` | `ArrayDeque` |
+| :--- | :--- |
+| `push(x)` | `push(x)` |
+| `pop()` (throws `EmptyStackException`) | `pop()` (throws `NoSuchElementException`) |
+| `peek()` (throws when empty) | `peek()` (returns `null` when empty) |
+| `empty()` | `isEmpty()` |
+| `toString()` prints bottom to top | `toString()` prints **top to bottom** |
+| synchronized | not synchronized (faster) |
 
 ---
 
-## 11. Master Summary & Comparison Matrix
+## 15. Master Summary & Complexity Cheat Sheet
 
-| Collection | Underlying Data Structure | Ordered? | Allows Null? | Allows Duplicates? | Thread-Safe? | Thread-Safe Version |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`ArrayList`** | Resizable Array | Yes (Insertion order) | Yes | Yes | No | `CopyOnWriteArrayList` / `Collections.synchronizedList()` |
-| **`LinkedList`** | Doubly Linked List | Yes (Insertion order) | Yes | Yes | No | `ConcurrentLinkedDeque` |
-| **`Vector`** | Resizable Array | Yes (Insertion order) | Yes | Yes | **Yes** | Built-in |
-| **`Stack`** | Resizable Array | Yes (LIFO) | Yes | Yes | **Yes** | Built-in |
-| **`PriorityQueue`**| Min-Heap (Array) | No (Priority order) | **No** | Yes | No | `PriorityBlockingQueue` |
-| **`ArrayDeque`** | Circular Resizable Array | Yes (Insertion order) | **No** | Yes | No | `ConcurrentLinkedDeque` |
-| **`HashSet`** | Hash Table (`HashMap`) | No | Yes (1 max) | **No** | No | `ConcurrentHashMap.newKeySet()` |
-| **`TreeSet`** | Red-Black Tree | Yes (Sorted order) | **No** | **No** | No | `Collections.synchronizedSortedSet()` |
+| Collection | Backing structure | Order | `null`? | Duplicates? | Thread-safe? | Concurrent alternative |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| `ArrayList` | Resizable array | Insertion | Yes | Yes | No | `CopyOnWriteArrayList`, `Collections.synchronizedList` |
+| `LinkedList` | Doubly linked list | Insertion | Yes | Yes | No | `ConcurrentLinkedDeque` |
+| `Vector` | Resizable array | Insertion | Yes | Yes | **Yes** | (is itself synchronized) |
+| `Stack` | Resizable array (`Vector`) | LIFO | Yes | Yes | **Yes** | `ConcurrentLinkedDeque` |
+| `ArrayDeque` | Circular array | Insertion (both ends) | **No** | Yes | No | `ConcurrentLinkedDeque`, `LinkedBlockingDeque` |
+| `PriorityQueue` | Binary heap (array) | Priority (head only) | **No** | Yes | No | `PriorityBlockingQueue` |
+| `CopyOnWriteArrayList` | Array copied on write | Insertion | Yes | Yes | **Yes** | (is itself concurrent) |
 
----
+| Operation | `ArrayList` | `LinkedList` | `ArrayDeque` | `PriorityQueue` |
+| :--- | :---: | :---: | :---: | :---: |
+| `get(i)` | O(1) | O(n) | n/a | n/a |
+| add at end | O(1)* | O(1) | O(1)* | O(log n) |
+| add at front | O(n) | O(1) | O(1)* | n/a |
+| add / remove in middle by index | O(n) | O(n) | n/a | n/a |
+| remove head | O(n) | O(1) | O(1) | O(log n) |
+| peek head | O(1) | O(1) | O(1) | O(1) |
+| `contains` | O(n) | O(n) | O(n) | O(n) |
 
-## 12. Interview Deep Dive: `ArrayList` vs. `LinkedList`
-
-The comparison between `ArrayList` and `LinkedList` is one of the most frequently asked Core Java interview topics. Interviewers look beyond basic textbook definitions to see if you understand **memory layout**, **CPU cache architecture**, and **real-world performance tradeoffs**.
-
----
-
-### 1. Architectural & Memory Layout Differences
-
-```text
-ArrayList (Contiguous Memory Block):
-┌───────────┬───────────┬───────────┬───────────┬───────────┐
-│ Element 0 │ Element 1 │ Element 2 │ Element 3 │  (Empty)  │  ◄── Single Object[] array
-└───────────┴───────────┴───────────┴───────────┴───────────┘
- 0x100       0x108       0x110       0x118       0x120      (Cache-line friendly!)
-
-LinkedList (Scattered Heap Nodes):
-┌──────────────┐       ┌──────────────┐       ┌──────────────┐
-│ Node A       │ ────► │ Node B       │ ────► │ Node C       │
-│ prev | next  │ ◄──── │ prev | next  │ ◄──── │ prev | next  │  ◄── Distinct Node objects
-│ item: "Data" │       │ item: "Data" │       │ item: "Data" │
-└──────────────┘       └──────────────┘       └──────────────┘
-  Heap 0x2A40            Heap 0x5F10            Heap 0x1B80     (Cache misses / pointer chasing)
-```
-
-* **`ArrayList`:** Backed by a contiguous `Object[] elementData` array. Because memory addresses are sequential, it takes full advantage of **CPU cache prefetching** (spatial locality).
-* **`LinkedList`:** Backed by a doubly linked list. Each item is wrapped inside a separate `Node<E>` object allocated at random heap addresses. Traversing it involves **pointer chasing**, causing frequent **CPU L1/L2 cache misses**.
+\* amortized (an occasional resize costs O(n)).
 
 ---
 
-### 2. Time Complexity Comparison Table
+## 16. Deep Dive: `ArrayList` vs `LinkedList`
 
-| Operation | `ArrayList` | `LinkedList` | Interview Notes & Explanation |
+### 16.1 Memory layout
+
+![ArrayList vs LinkedList memory](arraylist_vs_linkedlist_memory.svg)
+
+* **`ArrayList`:** one contiguous `Object[]`. Sequential addresses mean the CPU prefetches the next cache line, so iteration is very fast.
+* **`LinkedList`:** every element lives in its own `Node` at an arbitrary heap address. Walking the list is **pointer chasing** with frequent cache misses.
+
+### 16.2 Time complexity
+
+| Operation | `ArrayList` | `LinkedList` | Why |
 | :--- | :---: | :---: | :--- |
-| **Random Access by Index (`get(i)`)** | **$O(1)$** | **$O(n)$** | `ArrayList` calculates address via `baseAddress + index * elementSize`. `LinkedList` must traverse nodes one by one. |
-| **Add / Remove at End** | **Amortized $O(1)$** | **$O(1)$** | `ArrayList` is $O(1)$ on average, but $O(n)$ when resizing occurs (1.5x array growth). `LinkedList` updates `last` node pointer in $O(1)$. |
-| **Add / Remove at Beginning (`index = 0`)** | **$O(n)$** | **$O(1)$** | `ArrayList` must shift every existing element to the right via `System.arraycopy()`. `LinkedList` merely updates `first` node pointer. |
-| **Add / Remove in Middle (`index = k`)** | **$O(n)$** | **$O(n)$** | **Major Interview Trap!** See explanation below. |
-| **Search by Value (`contains(val)`)** | **$O(n)$** | **$O(n)$** | Both require linear scan of elements until match is found. |
-| **Iteration (`Iterator` / `for-each`)** | **$O(n)$ (Fast)** | **$O(n)$ (Slow)** | `ArrayList` iterates significantly faster in wall-clock time due to sequential memory access and CPU cache line hits. |
+| `get(i)` | **O(1)** | O(n) | address = base + i × refSize vs node-by-node walk |
+| add / remove at end | O(1) amortized | O(1) | resize is rare (1.5× growth) |
+| add / remove at index 0 | O(n) | **O(1)** | `System.arraycopy` shift vs pointer update |
+| add / remove at index k | O(n) | O(n) | **trap:** LinkedList must first walk to k |
+| `contains` | O(n) | O(n) | linear scan in both |
+| iterate all | O(n), fast | O(n), slow | cache locality |
+
+### 16.3 The myth: "LinkedList is faster for middle inserts"
+
+1. **Finding the spot costs O(n).** Total = O(n) walk + O(1) relink = **O(n)**, the same big-O as `ArrayList`.
+2. **Constants matter.** `ArrayList` jumps to `k` instantly and shifts with `System.arraycopy`, a bulk memory move the CPU is very good at. `LinkedList` takes a cache miss on almost every hop.
+3. **Verdict:** in real benchmarks `ArrayList` usually wins even for middle inserts. `LinkedList` only wins when you are **already positioned** with a `ListIterator` and do many inserts/removes there (see section 12).
+
+### 16.4 Memory footprint and GC
+
+* **`ArrayList`:** overhead = unused slots × 4 or 8 bytes. One array object for the GC to track.
+* **`LinkedList`:** each `Node` = object header (12–16 B) + 3 references (`item`, `prev`, `next`) = about **24–40 bytes extra per element**. A million elements means a million extra objects for the GC.
+
+### 16.5 Interfaces
+
+| | `ArrayList` | `LinkedList` |
+| :--- | :---: | :---: |
+| `RandomAccess` | Yes | No |
+| `Deque` / `Queue` | No | Yes |
+| `Cloneable`, `Serializable` | Yes | Yes |
 
 ---
 
-### 3. The #1 Interview Myth: "LinkedList is faster for insertions in the middle"
+## 17. Deep Dive: `ArrayDeque` vs `LinkedList`
 
-> **Myth:** *"LinkedList is always better than ArrayList if you have frequent insertions and deletions in the middle of the list because linked list insertion is $O(1)$."*
+> *"Both implement `Deque`. Why do the JDK docs say `ArrayDeque` is likely faster than `Stack` as a stack and faster than `LinkedList` as a queue?"*
 
-#### The Reality Check (Why this is FALSE in practice):
-1. **Finding the node takes $O(n)$ time:** To insert at index `k` in a `LinkedList`, you must first traverse $k$ nodes from head or tail:
-   $$\text{Total Time} = \underbrace{O(n)}_{\text{Search for position}} + \underbrace{O(1)}_{\text{Pointer rewiring}} = \mathbf{O(n)}$$
-2. **Hardware & CPU Cache Reality:**
-   * In `ArrayList`, jumping to index `k` is instantaneous ($O(1)$).
-   * Shifting elements is handled by `System.arraycopy()`, which uses **low-level CPU vector instructions (SIMD/memmove)** to copy contiguous bytes in bulk.
-   * In `LinkedList`, finding the node involves hopping across scattered memory locations, incurring CPU cache misses on nearly every hop.
-3. **Verdict:** In real-world benchmarks, **`ArrayList` beats `LinkedList` even for middle insertions** unless the list contains millions of large objects or you are inserting via an already-positioned `ListIterator.add()`.
+| | `ArrayDeque` | `LinkedList` |
+| :--- | :---: | :---: |
+| Backing structure | Circular array | Doubly linked nodes |
+| Allocation per insert | **None** (except on resize) | **1 `Node`** per element |
+| Cache locality | Excellent | Poor |
+| Memory overhead | Empty slots only | ~24–40 B per element |
+| `null` elements | **Rejected (NPE)** | Allowed |
+| Implements `List` (`get(i)`) | No | Yes |
+| End operations | O(1) amortized | O(1) |
+| Typical speed | Faster | Slower (allocation + GC churn) |
+| Thread-safe | No | No |
 
----
-
-### 4. Memory Footprint & GC Impact
-
-* **`ArrayList` Memory Overhead:**
-  * Only the unused buffer slots in the internal array:
-    $$\text{Overhead} = (\text{capacity} - \text{size}) \times \text{referenceSize (4 or 8 bytes)}$$
-  * Minimal GC pressure (only one contiguous array object to track).
-* **`LinkedList` Memory Overhead:**
-  * Every single element is wrapped in a private `Node<E>` object:
-    * Object header: **12–16 bytes**
-    * Three references (`item`, `next`, `prev`): **$3 \times 4$ to $3 \times 8$ bytes**
-    * Total: **~24 to 48 bytes of pure overhead PER ELEMENT!**
-  * Storing 1 million integers in a `LinkedList` creates **1 million heap Node objects**, causing immense GC overhead and heap fragmentation.
-
----
-
-### 5. Interfaces & Structural Capabilities
-
-| Interface / Feature | `ArrayList` | `LinkedList` | Impact |
-| :--- | :---: | :---: | :--- |
-| **`RandomAccess`** | **Yes** | **No** | Marker interface indicating fast $O(1)$ random access. Used by algorithms like `Collections.binarySearch()` to choose index lookup over iterator traversal. |
-| **`Deque` & `Queue`** | **No** | **Yes** | `LinkedList` can act as a FIFO Queue (`poll()`, `offer()`) or Double-Ended Queue (`addFirst()`, `pollLast()`). |
-| **`Cloneable` & `Serializable`** | Yes | Yes | Both implement standard cloning and serialization. |
-
----
-
-### 6. When to Choose Which? (The Senior Engineer Decision Rule)
-
-```text
-Do you need a general-purpose List?
-  │
-  ├─► YES ──► ALWAYS default to ArrayList (99% of production use cases).
-  │
-  └─► NO (You need a Queue, Deque, or Stack behavior)
-        │
-        ├─► Do you think about LinkedList?
-        │     │
-        │     └─► STOP! Prefer ArrayDeque instead!
-        │         (ArrayDeque is faster, has lower memory overhead, and no Node allocations).
-        │
-        └─► Only use LinkedList if:
-              - You strictly need to insert/delete while actively iterating using ListIterator.
-              - You need a List that also allows nulls and implements Deque simultaneously.
-```
-
----
-
-### 7. Rapid-Fire Interview Questions & Answers
-
-#### Q1: Why does `ArrayList` implement `RandomAccess` but `LinkedList` does not?
-* **Answer:** `RandomAccess` is a marker interface. It flags that the collection supports constant-time ($O(1)$) random element access. If `Collections.binarySearch()` receives a list implementing `RandomAccess`, it uses index-based binary search ($O(\log n)$). If it does not (like `LinkedList`), it falls back to iterator traversal, degrading binary search to $O(n)$ time!
-
-#### Q2: How does `ArrayList` grow when its capacity is exhausted?
-* **Answer:** When full, `ArrayList` creates a new array with **$1.5\times$ (50% increase)** the previous capacity:
-  ```java
-  int newCapacity = oldCapacity + (oldCapacity >> 1);
-  ```
-  It then copies elements across using `Arrays.copyOf()` / `System.arraycopy()`.
-
-#### Q3: Why is `LinkedList` almost never recommended in modern Java development?
-* **Answer:**
-  1. For indexed lookup, `ArrayList` is infinitely faster ($O(1)$ vs $O(n)$).
-  2. For cache locality and CPU branch prediction, `ArrayList` is vastly superior.
-  3. For Queue and Deque operations, **`ArrayDeque` is significantly faster** than `LinkedList` because it uses a circular resizable array without allocating node objects.
-
-#### Q4: What is the initial capacity of `ArrayList`?
-* **Answer:** In Java 8+, `new ArrayList<>()` initializes with an empty array (`{}`). It assigns the default capacity of **10** lazily upon the very first `add()` call to avoid unnecessary memory allocation for empty lists.
-
----
-
-## 13. Interview Deep Dive: `ArrayDeque` vs. `LinkedList`
-
-Both `ArrayDeque` and `LinkedList` implement the `java.util.Deque` (Double-Ended Queue) and `Queue` interfaces. A classic interview question is:
-> *"If both implement `Deque`, why does the official Java documentation explicitly state that `ArrayDeque` is likely faster than `Stack` when used as a stack, and faster than `LinkedList` when used as a queue?"*
-
----
-
-### 1. Architectural & Memory Layout Comparison
-
-```text
-ArrayDeque (Circular Contiguous Array with Head/Tail Pointers):
-            head = 6              tail = 2
-               │                     │
-               ▼                     ▼
-┌───┬───┬──────┬──────┬──────┬──────┬───┬───┐
-│ E │ F │ Empty│ Empty│ Empty│ Empty│ A │ B │  ◄── Circular Object[] array
-└───┴───┴──────┴──────┴──────┴──────┴───┴───┘
-  0   1    2      3      4      5     6   7
- (Zero object allocations on add/remove! High CPU cache locality!)
-
-LinkedList (Scattered Nodes with Forward/Backward References):
-┌──────────────┐       ┌──────────────┐       ┌──────────────┐
-│ Node A       │ ────► │ Node B       │ ────► │ Node C       │
-│ prev | next  │ ◄──── │ prev | next  │ ◄──── │ prev | next  │  ◄── Distinct Node objects
-│ item: "Data" │       │ item: "Data" │       │ item: "Data" │
-└──────────────┘       └──────────────┘       └──────────────┘
-  Heap 0x3010            Heap 0x7B20            Heap 0x1A40
- (Heap allocation + GC churn on every single push/pop/poll!)
-```
-
-* **`ArrayDeque`:**
-  * Uses a single **circular dynamic array** (`Object[] elements`) with two integer cursor pointers: `head` and `tail`.
-  * Wrapping around array boundaries is lightning-fast: it uses bitwise masking `(head - 1) & (elements.length - 1)` because capacity is always maintained as a power of 2 ($2^k$).
-  * Adding or removing from either end requires **zero memory allocations** (it simply writes into an existing array slot and shifts the pointer).
-* **`LinkedList`:**
-  * Uses a doubly linked list with heap-allocated `Node<E>` objects.
-  * Every insertion (`addFirst()`, `addLast()`) allocates a brand-new `Node` object on the heap.
-  * Every deletion (`pollFirst()`, `pollLast()`) discards a `Node`, sending it to garbage collection.
-
----
-
-### 2. Side-by-Side Comparison Matrix
-
-| Feature | `ArrayDeque` | `LinkedList` | Interview Notes |
-| :--- | :---: | :---: | :--- |
-| **Backing Structure** | Circular Resizable Array | Doubly Linked List | Array vs scattered node pointers |
-| **CPU Cache Locality** | **Excellent (Contiguous)** | **Poor (Scattered)** | `ArrayDeque` fits neatly into CPU cache lines. |
-| **Object Allocation per Insert** | **Zero (0)** (unless resizing) | **1 `Node` object per item** | `LinkedList` puts heavy churn on Java GC. |
-| **Memory Overhead** | Minimal (empty array slots only) | High (~24–48 bytes per node) | `LinkedList` wastes considerable RAM on pointers. |
-| **Null Elements Allowed?** | **NO (`NullPointerException`)** | **YES** | **Critical Interview Trap!** See explanation below. |
-| **Implements `List`?** | **No** (No indexed `get(i)`) | **Yes** (Supports indexed `get(i)`) | `ArrayDeque` only implements `Deque` + `Queue`. |
-| **Add / Remove at Ends** | Amortized $O(1)$ | $O(1)$ | `ArrayDeque` is amortized due to $2\times$ array resizing. |
-| **Wall-Clock Speed** | **Fastest (2× to 3× faster)** | Slower | Cache locality & no GC overhead make `ArrayDeque` the winner. |
-| **Thread Safety** | Not Thread-Safe | Not Thread-Safe | Both are unsynchronized (use `ConcurrentLinkedDeque` for concurrency). |
-
----
-
-### 3. The Null Value Interview Trap
-
-> **Question:** *"Why does `ArrayDeque` strictly forbid `null` elements while `LinkedList` allows them?"*
-
-* In the `Queue` / `Deque` interface, methods like `poll()`, `peek()`, `pollFirst()`, and `peekLast()` use `null` as a **special sentinel return value** to indicate that the queue is **empty**.
-* If `null` were allowed as a valid element (as in `LinkedList`), calling `deque.poll()` returning `null` becomes ambiguous:
-  * Did the queue contain a `null` element?
-  * OR is the queue completely empty?
-* `ArrayDeque` eliminates this ambiguity by throwing a `NullPointerException` on any attempt to insert `null`.
+**Why `ArrayDeque` forbids `null`:** `poll()`, `peek()`, `pollFirst()`, `peekLast()` return `null` to mean **"empty"**. If `null` could also be an element, a `null` result would be ambiguous. `LinkedList` allows it and inherits that ambiguity.
 
 ```java
-Deque<String> arrayDeque = new ArrayDeque<>();
-arrayDeque.add(null); // Throws NullPointerException!
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.LinkedList;
 
-Deque<String> linkedList = new LinkedList<>();
-linkedList.add(null); // Compiles and succeeds!
+public class NullInDeques {
+    public static void main(String[] args) {
+        Deque<String> ll = new LinkedList<>();
+        ll.add(null);
+        System.out.println(ll.poll() + ", size now " + ll.size());   // null, size now 0
+        System.out.println(ll.poll() + ", size now " + ll.size());   // null, size now 0  <- which null was "empty"?
+
+        Deque<String> ad = new ArrayDeque<>();
+        try {
+            ad.add(null);
+        } catch (NullPointerException e) {
+            System.out.println("ArrayDeque: NullPointerException");
+        }
+    }
+}
 ```
 
 ---
 
-### 4. Which One to Use in Production? (The Rule of Thumb)
+## 18. Which One Should I Pick?
 
-```text
-Do you need a Queue, Deque, or LIFO Stack?
-  │
-  ├─► Do you strictly need null elements?
-  │     ├─► YES ──► Use LinkedList (or redesign to avoid nulls).
-  │     └─► NO  ──► Use ArrayDeque (Fastest, best memory profile).
-  │
-  ├─► Do you need index-based random access (List.get(i))?
-  │     ├─► YES ──► Use ArrayList (Never LinkedList!).
-  │     └─► NO  ──► Use ArrayDeque.
-  │
-  └─► For general Queue / Stack workloads ──► ALWAYS prefer ArrayDeque over both Stack and LinkedList!
-```
+![Which collection to choose](choose_collection.svg)
+
+**Rules of thumb**
+* General list: **`ArrayList`**.
+* Queue, stack or deque: **`ArrayDeque`**.
+* "Always give me the smallest / most urgent": **`PriorityQueue`**.
+* `LinkedList` only when you need nulls in a deque, one object that is both `List` and `Deque`, or heavy edits through a positioned `ListIterator`.
+* Never `Vector` or `Stack` in new code.
+* Shared between threads: `CopyOnWriteArrayList` (many reads, few writes), `ConcurrentLinkedDeque`, `ArrayBlockingQueue` / `LinkedBlockingQueue` (producer–consumer), `PriorityBlockingQueue`.
 
 ---
 
-### 5. Rapid-Fire Interview Questions & Answers
+## 19. Interview Questions (by collection)
 
-#### Q1: Why is `ArrayDeque` preferred over `java.util.Stack`?
-* **Answer:**
-  1. `Stack` extends legacy `Vector`, meaning every method (`push`, `pop`, `peek`) is `synchronized`, causing massive lock contention in single-threaded or modern applications.
-  2. `Stack` inherits `Vector`'s indexed methods (e.g., `stack.get(4)` or `stack.insertElementAt()`), violating the strict LIFO contract.
-  3. `ArrayDeque` is unsynchronized, faster, and correctly represents stack operations.
+### 19.1 Framework, `Iterable` & `Iterator`
 
-#### Q2: How does `ArrayDeque` resize its circular array when full?
-* **Answer:** When `head == tail`, the array is completely full. `ArrayDeque` doubles its capacity ($2\times$):
-  ```java
-  int newCapacity = elements.length << 1;
-  ```
-  It copies elements from `head` to the end of the array first, and then wraps elements from `0` to `head`, resetting `head = 0` and `tail = oldLength`.
+**Q1. Why doesn't `Map` extend `Collection`?**
+`Collection` is about single elements (`add(E)`), while a map stores pairs (`put(K, V)`). Methods like `add(E)` or `iterator()` have no single obvious meaning for a map, so it gets its own interface and exposes `keySet()`, `values()` and `entrySet()` as collection views.
 
-#### Q3: When would you ever pick `LinkedList` over `ArrayDeque`?
-* **Answer:** Almost never for queue/stack use cases. The only niche exceptions are:
-  1. When you must store `null` elements inside a deque (which `ArrayDeque` prohibits).
-  2. When you require a single object instance to implement **both** the `List` and `Deque` interfaces simultaneously.
+**Q2. How does the enhanced for-loop work internally?**
+For an `Iterable`, the compiler rewrites it as `for (Iterator<T> it = x.iterator(); it.hasNext(); ) { T v = it.next(); ... }`. For arrays it becomes a plain index loop. That is why `list.remove()` inside a for-each causes CME: the hidden iterator detects it.
+
+**Q3. `Iterator` vs `ListIterator` vs `Enumeration`?**
+
+| | `Enumeration` | `Iterator` | `ListIterator` |
+| :--- | :--- | :--- | :--- |
+| Since | 1.0 (legacy) | 1.2 | 1.2 |
+| Works on | `Vector`, `Hashtable` | any `Collection` | `List` only |
+| Direction | forward | forward | forward **and** backward |
+| Remove | no | `remove()` | `remove()`, `set()`, `add()` |
+| Fail-fast | no | yes | yes |
+
+**Q4. What is the difference between `Iterator.remove()` and `Collection.remove()` during iteration?**
+`Iterator.remove()` removes the last returned element **and updates `expectedModCount`**, so iteration continues safely. `Collection.remove()` changes `modCount` behind the iterator's back, and the next `next()` throws CME.
+
+**Q5. Can CME happen in a single-threaded program?**
+Yes, and that is the most common case: modifying a list inside its own for-each loop. CME means "modified during iteration", not "modified by another thread".
+
+**Q6. Is fail-fast behaviour guaranteed?**
+No. The docs call it best-effort (the second-to-last removal quirk in section 4.1 is an example). Use it to find bugs, never as program logic.
+
+**Q7. Fail-fast vs fail-safe in one line each?**
+Fail-fast: iterates the live collection and throws CME on structural change (`ArrayList`, `HashMap`). Fail-safe: iterates a snapshot or tolerates change, never throws (`CopyOnWriteArrayList`, `ConcurrentHashMap`), at the cost of extra memory or possibly stale data.
+
+### 19.2 `Collection` / `Collections`
+
+**Q8. `Collection` vs `Collections`?**
+`Collection` is the root interface for lists, sets and queues. `Collections` is a final utility class of static methods (`sort`, `reverse`, `max`, `unmodifiableList`, `synchronizedList`).
+
+**Q9. Unmodifiable vs immutable?**
+`Collections.unmodifiableList(list)` is a read-only **view**: you cannot change it through the view, but changes to the original list still show. `List.of()` / `List.copyOf()` are **immutable**: nobody can change them.
+
+**Q10. Why does `list.remove(1)` on a `List<Integer>` remove the element at index 1 and not the value 1?**
+Overload resolution picks `remove(int index)` (exact primitive match) before `remove(Object)` (needs boxing). Use `list.remove(Integer.valueOf(1))`.
+
+**Q11. How do you make an `ArrayList` thread-safe?**
+* `Collections.synchronizedList(list)`: one lock on every call. You must still wrap iteration in `synchronized (list) { ... }`.
+* `CopyOnWriteArrayList`: lock-free reads and snapshot iteration; every write copies the array. Best for many reads and few writes (listeners, config).
+* `Vector`: legacy, avoid.
+
+### 19.3 `Queue` & `PriorityQueue`
+
+**Q12. `add` vs `offer`, `remove` vs `poll`, `element` vs `peek`?**
+Same operation; the first of each pair **throws** on failure (full / empty), the second returns a **special value** (`false` / `null`). `add` vs `offer` only differs on capacity-bounded queues.
+
+**Q13. What data structure is a `PriorityQueue`, and what are its complexities?**
+A binary min-heap in an array. `offer`/`poll` O(log n), `peek` O(1), `remove(Object)`/`contains` O(n), building from a collection O(n).
+
+**Q14. Why does printing a `PriorityQueue` not show sorted output?**
+`toString()` and the iterator walk the internal heap array in index order. A heap only guarantees `parent <= children`, not a fully sorted array. Only repeated `poll()` gives sorted order.
+
+**Q15. How do you create a max-heap?**
+`new PriorityQueue<>(Comparator.reverseOrder())` or `(a, b) -> Integer.compare(b, a)`. Avoid `(a, b) -> b - a`: it overflows for large negative or positive values.
+
+**Q16. Can a `PriorityQueue` hold `null`? Custom objects without `Comparable`?**
+No `null` (NPE). Custom objects need either `Comparable` or a `Comparator` passed to the constructor; otherwise the first comparison throws `ClassCastException`.
+
+**Q17. Is `PriorityQueue` stable (FIFO among equal priorities)?**
+No. Add a sequence number as a tie-breaker (section 8.6).
+
+**Q18. How do you find the k largest elements of a huge stream?**
+Min-heap of size k: offer each element; if size exceeds k, poll. O(n log k) time, O(k) memory (section 8.5). For the k smallest, use a max-heap of size k.
+
+**Q19. Is `PriorityQueue` thread-safe?**
+No. Use `PriorityBlockingQueue` (unbounded, blocking `take()`).
+
+### 19.4 `Comparable` & `Comparator`
+
+**Q20. `Comparable` vs `Comparator`?**
+`Comparable.compareTo` lives inside the class and defines one natural order. `Comparator.compare` lives outside and you can have as many as you want, even for classes you cannot edit.
+
+**Q21. If a class is `Comparable` and you also pass a `Comparator`, which wins?**
+The `Comparator`. Natural order is only used when no comparator is supplied.
+
+**Q22. What does "consistent with equals" mean, and why should you care?**
+`compareTo(a, b) == 0` should hold exactly when `a.equals(b)`. Sorted collections (`TreeSet`, `TreeMap`) use the comparator **instead of** `equals()` to detect duplicates:
+```java
+Set<String> set = new TreeSet<>(Comparator.comparingInt(String::length));
+set.add("cat");
+set.add("dog");             // same length -> treated as a duplicate
+System.out.println(set);    // [cat]
+```
+
+**Q23. What does "Comparison method violates its general contract!" mean?**
+TimSort detected an inconsistent comparator (not antisymmetric or not transitive), for example one that uses random values or an overflowing subtraction.
+
+**Q24. Which sort algorithm does Java use?**
+Primitives: Dual-Pivot Quicksort (not stable). Objects: TimSort (stable, O(n log n), very fast on partly sorted data).
+
+### 19.5 `Deque` & `ArrayDeque`
+
+**Q25. Why is `ArrayDeque` preferred over `Stack`?**
+`Stack` extends `Vector`: every call is synchronized (needless cost) and it exposes index methods (`get`, `insertElementAt`) that break LIFO. `ArrayDeque` is unsynchronized, faster and has a clean stack API.
+
+**Q26. Why is `ArrayDeque` usually faster than `LinkedList` as a queue?**
+No node allocation per insert, no GC churn, contiguous memory with good cache locality.
+
+**Q27. Why can't `ArrayDeque` store `null`?**
+`poll()`/`peek()` return `null` to signal "empty"; allowing `null` elements would make that ambiguous.
+
+**Q28. How does `ArrayDeque` grow?**
+When `head` meets `tail` after an insert, the array is full. Java 9+ grows it (doubling while small, +50% once large) and copies elements so they are contiguous again. Java 8 always doubled and kept the length a power of two so it could wrap with a bit mask.
+
+**Q29. How do you iterate a deque from the tail?**
+`deque.descendingIterator()`.
+
+### 19.6 `ArrayList`
+
+**Q30. Default capacity and growth?**
+`new ArrayList<>()` starts with an empty array; the first `add` allocates **10**. When full, new capacity = `old + old/2` (1.5×), copied with `Arrays.copyOf`.
+
+**Q31. Size vs capacity?**
+Size is the number of elements; capacity is the backing array length. `new ArrayList<>(100)` has capacity 100 but size 0, so `set(0, x)` throws `IndexOutOfBoundsException`.
+
+**Q32. What is `RandomAccess` and who uses it?**
+A marker interface (no methods) meaning `get(i)` is fast. Algorithms like `Collections.binarySearch`, `shuffle` and `reverse` check `list instanceof RandomAccess` and choose an index loop or an iterator walk accordingly.
+
+**Q33. `Arrays.asList` vs `List.of`?**
+`Arrays.asList`: fixed size, `set` allowed, writes through to the array, allows nulls. `List.of`: fully immutable, rejects nulls (even `contains(null)` throws NPE).
+
+**Q34. What does `Arrays.asList(new int[]{1, 2, 3}).size()` return?**
+`1`. Generics cannot hold primitives, so `T` becomes `int[]` and you get a `List<int[]>` with one element. Use `Integer[]` or `IntStream.of(arr).boxed().toList()`.
+
+**Q35. Is `subList` a copy?**
+No, it is a view. Writes go to the parent. Structurally changing the parent afterwards makes the sublist throw CME. Wrap it in `new ArrayList<>(...)` to detach.
+
+**Q36. Array vs `ArrayList`?**
+Arrays have fixed length, can hold primitives, and are covariant (`Object[] o = new String[1]` compiles, then fails at runtime with `ArrayStoreException`). `ArrayList` resizes, holds only objects (boxing cost), is type-safe through generics, and has a rich API.
+
+### 19.7 `LinkedList`
+
+**Q37. Time complexity of `LinkedList.get(i)`?**
+O(n). It walks from `first` if `i < size/2`, otherwise from `last`, so at most n/2 hops.
+
+**Q38. When would you actually choose `LinkedList`?**
+Many inserts/removes **through a `ListIterator`** that is already positioned; needing `null` in a deque; or one object that must be both `List` and `Deque`. Otherwise use `ArrayList` or `ArrayDeque`.
+
+**Q39. Why is `LinkedList` memory-heavy?**
+Every element is wrapped in a `Node` with a header and three references, so roughly 24–40 extra bytes per element plus extra GC work.
+
+### 19.8 `Vector` & `Stack`
+
+**Q40. `ArrayList` vs `Vector`?**
+`Vector` is synchronized on every method, grows 2× (vs 1.5×), has `capacity()` and legacy `Enumeration`. `ArrayList` is unsynchronized and faster. Both are fail-fast.
+
+**Q41. Does `Vector`'s synchronization make it thread-safe for real use?**
+Only per call. `if (!v.contains(x)) v.add(x);` is two calls and can still race. You need external locking for compound actions, just like with `synchronizedList`.
+
+**Q42. What does `Stack.search()` return?**
+The 1-based distance from the top (top = 1), or `-1` if the element is absent.
+
+**Q43. A `Stack` and an `ArrayDeque` both get `push(1), push(2), push(3)`. What does each print?**
+`Stack`: `[1, 2, 3]` (bottom first, `Vector` order). `ArrayDeque`: `[3, 2, 1]` (head = top first).
+
+---
+
+## 20. Predict-the-Output Drills
+
+Try each one before reading the answer.
+
+**Drill 1**
+```java
+List<Integer> list = new ArrayList<>(List.of(10, 20, 30));
+list.remove(1);
+list.remove(Integer.valueOf(10));
+System.out.println(list);
+```
+**Answer:** `[30]`. `remove(1)` removes index 1 (20); `remove(Integer.valueOf(10))` removes the value 10.
+
+**Drill 2**
+```java
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+pq.add(3); pq.add(1); pq.add(2);
+System.out.println(pq + " " + pq.poll() + " " + pq);
+```
+**Answer:** `[1, 3, 2] 1 [2, 3]`. The heap array is `[1, 3, 2]`; after `poll()` the last element (2) moves to the root and sifts down, leaving `[2, 3]`.
+
+**Drill 3**
+```java
+List<String> l = new ArrayList<>(List.of("A", "B", "C"));
+for (String s : l) {
+    if (s.equals("A")) l.remove(s);
+}
+```
+**Answer:** `ConcurrentModificationException`. After removing `A`, `hasNext()` is still true (cursor 1, size 2), and the next `next()` sees the changed `modCount`. (Removing `"B"` would not throw; see section 4.1.)
+
+**Drill 4**
+```java
+Stack<Integer> s = new Stack<>();
+Deque<Integer> d = new ArrayDeque<>();
+for (int i = 1; i <= 3; i++) { s.push(i); d.push(i); }
+System.out.println(s + " " + d + " " + s.peek() + " " + d.peek());
+```
+**Answer:** `[1, 2, 3] [3, 2, 1] 3 3`. Both have 3 on top; they only print in different orders.
+
+**Drill 5**
+```java
+System.out.println(Arrays.asList(new int[]{1, 2, 3}).size());
+System.out.println(Arrays.asList(1, 2, 3).size());
+```
+**Answer:** `1` then `3`. The first is a `List<int[]>`.
+
+**Drill 6**
+```java
+List<Integer> master = new ArrayList<>(List.of(1, 2, 3, 4));
+List<Integer> sub = master.subList(0, 2);
+sub.add(99);
+System.out.println(master);
+master.add(5);
+System.out.println(sub);
+```
+**Answer:** `[1, 2, 99, 3, 4]`, then `ConcurrentModificationException`. Adding through the view is fine and inserts into the parent; changing the parent directly invalidates the view.
+
+**Drill 7**
+```java
+List<String> imm = List.of("a", "b");
+System.out.println(imm.contains(null));
+```
+**Answer:** `NullPointerException`. Immutable `List.of` lists reject `null` even in queries.
+
+**Drill 8**
+```java
+Deque<Integer> dq = new ArrayDeque<>();
+dq.offerFirst(1); dq.offerLast(2); dq.offerFirst(3); dq.offerLast(4);
+System.out.println(dq.pollLast() + " " + dq.pop() + " " + dq);
+```
+**Answer:** `4 3 [1, 2]`. The deque is `[3, 1, 2, 4]`; `pollLast()` takes 4, `pop()` takes the head 3.
+
+**Drill 9**
+```java
+PriorityQueue<Integer> bad = new PriorityQueue<>((a, b) -> b - a);
+bad.add(Integer.MIN_VALUE);
+bad.add(1);
+System.out.println(bad.peek());
+```
+**Answer:** `-2147483648`. `1 - Integer.MIN_VALUE` overflows to a positive number, so the "max-heap" thinks `MIN_VALUE` is bigger.
+
+**Drill 10**
+```java
+Set<String> set = new TreeSet<>(Comparator.comparingInt(String::length));
+set.addAll(List.of("cat", "dog", "horse", "cow"));
+System.out.println(set);
+```
+**Answer:** `[cat, horse]`. The comparator says all 3-letter words are equal, so `dog` and `cow` are dropped as duplicates.

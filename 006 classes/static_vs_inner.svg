@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500"><defs><pattern id="h0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="9" stroke="#ff8787" stroke-width="1.3" opacity="0.45"/></pattern></defs><rect width="1120" height="500" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Static nested vs inner: what the object holds</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">An inner object secretly keeps a reference to its outer object (Outer.this)</text>
+<text x="60" y="120.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">static nested</text>
+<polygon points="59.8,139.6 360.7,139.9 360.1,220.1 59.7,220.3" fill="#74c0fc" opacity="0.16"/>
+<path d="M56.9,139.3 Q217.1,140.7 361.5,140.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.3,139.7 Q229.4,141.3 360.1,139.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M360.5,138.2 Q360.1,182.7 359.7,221.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359.4,139.9 Q359.4,176.3 359.6,220.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M360.9,219.9 Q231.9,220.3 60.5,219.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359.5,220.1 Q206.7,221.2 60.4,220.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M59.3,220.9 Q60.8,174.2 60.5,138.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.9,220.6 Q60.4,177.7 60.9,140.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="210.0" y="177.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Outer.Nested obj</text>
+<text x="210.0" y="199.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">no link to any Outer object</text>
+<text x="60" y="255.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#ffd43b" text-anchor="start" font-weight="normal" xml:space="preserve">new Outer.Nested()</text>
+<text x="60" y="285.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#69db7c" text-anchor="start" font-weight="normal" xml:space="preserve">can read: static var2</text>
+<text x="60" y="312.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ff8787" text-anchor="start" font-weight="normal" xml:space="preserve">cannot read: variable (instance)</text>
+<text x="560" y="120.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#b197fc" text-anchor="start" font-weight="bold" xml:space="preserve">inner (member)</text>
+<polygon points="560.1,139.8 789.3,140.7 790.0,260.0 559.6,259.7" fill="#ffa94d" opacity="0.16"/>
+<path d="M558.8,140.9 Q695.4,140.4 790.2,140.5" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.4,140.4 Q653.5,140.2 790.6,139.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M790.5,138.5 Q790.9,190.9 790.4,262.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.2,140.8 Q789.6,201.5 790.0,259.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M790.9,259.1 Q690.1,260.9 557.8,259.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.3,259.3 Q664.0,259.1 559.6,259.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M560.1,262.1 Q559.8,198.3 559.5,137.8" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.4,260.6 Q559.4,208.2 559.4,140.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="675.0" y="188.3" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Outer o</text>
+<text x="675.0" y="211.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">variable = 10</text>
+<text x="675.0" y="228.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">var2 (static) = 20</text>
+<polygon points="860.5,139.7 1080.5,140.0 1080.3,260.5 860.8,260.2" fill="#b197fc" opacity="0.16"/>
+<path d="M860.3,140.5 Q992.6,139.5 1081.6,140.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.5,140.2 Q950.3,138.8 1080.8,140.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.5,139.0 Q1080.8,201.5 1080.5,260.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.8,140.6 Q1079.6,201.7 1079.2,260.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.8,259.4 Q948.6,261.4 857.1,260.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.5,260.2 Q964.8,261.3 859.9,260.6" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M860.8,261.7 Q860.2,193.1 860.8,139.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.8,260.1 Q861.1,211.4 860.4,140.6" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="970.0" y="188.3" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Outer.Inner i</text>
+<text x="970.0" y="211.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">hidden field:</text>
+<text x="970.0" y="228.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Outer.this → o</text>
+<path d="M860.0,225.0 Q819.4,239.0 795.0,205.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795.7,204.9 Q795.9,209.9 797.6,217.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795.0,205.4 Q800.1,208.4 805.2,212.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="300.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#ffd43b" text-anchor="start" font-weight="normal" xml:space="preserve">Outer.Inner i = o.new Inner();</text>
+<text x="560" y="330.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#69db7c" text-anchor="start" font-weight="normal" xml:space="preserve">can read: variable AND var2</text>
+<path d="M520.2,100.4 Q522.0,207.0 520.4,359.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<polygon points="59.4,394.5 1060.7,395.2 1059.5,474.5 60.3,474.7" fill="#ff8787" opacity="0.16"/>
+<polygon points="60.0,395.0 1060.0,395.0 1060.0,475.0 60.0,475.0" fill="url(#h0)"/>
+<path d="M59.7,394.3 Q517.5,393.6 1060.2,394.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.7,394.7 Q540.9,394.8 1060.7,394.8" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1060.2,394.8 Q1059.0,442.4 1059.2,476.6" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1060.8,395.2 Q1059.8,431.7 1059.3,475.2" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1061.0,475.6 Q583.9,476.7 59.2,475.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1060.0,475.2 Q652.4,473.9 60.4,475.3" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M60.0,476.3 Q59.1,435.2 60.4,393.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.0,475.4 Q59.9,438.1 60.2,394.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="560.0" y="432.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Memory-leak trap</text>
+<text x="560.0" y="456.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">an inner object keeps its outer object alive; prefer static nested unless you need outer state</text></svg>

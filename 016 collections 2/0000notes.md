@@ -1,546 +1,634 @@
+# Java Collections Framework — Part 2 (Maps & Sets)
 
+> **Scope of this page:** `Map`, `Map.Entry`, `HashMap` internals, `equals()`/`hashCode()`, `LinkedHashMap` & LRU cache, `TreeMap` / `NavigableMap`, `Hashtable`, `ConcurrentHashMap`, `EnumMap`, `IdentityHashMap`, `WeakHashMap`, `Set`, `HashSet`, `LinkedHashSet`, `TreeSet`, `EnumSet`.
+> Lists, queues, iterators and `Comparable`/`Comparator` are covered in **`015 colllections1`**.
 
-## 1. Why is `Map` NOT Part of the `Collection` Hierarchy?
-
-> **🔥 Frequently Asked Interview Question:** *Why does `Map` not extend `Collection` or `Iterable` in Java?*
-
-* **Different Core Contracts:**
-  * **`Collection<E>`** represents a group of **individual elements** (single objects: `add(E e)`, `contains(Object o)`).
-  * **`Map<K, V>`** represents a mapping of **Key-Value pairs** (`put(K key, V value)`, `get(Object key)`).
-* **Incompatible Method Signatures:** Methods in `Collection` like `add(e)` or `remove(e)` make no sense for key-value mappings where both key and value must be supplied.
-* **Key Uniqueness vs Value Duplication:** In a Map, keys must be unique, while values can be duplicate. `Collection` methods deal with only values.
-* **Iteration Mechanism:** Since `Map` does not implement `Iterable`, you cannot directly iterate a Map using `for (var item : map)`. You must access views via:
-  1. `map.keySet()` &rarr; Returns `Set<K>` (Iterable)
-  2. `map.values()` &rarr; Returns `Collection<V>` (Iterable)
-  3. `map.entrySet()` &rarr; Returns `Set<Map.Entry<K, V>>` (Iterable)
+### Contents
+1. [Why `Map` is not a `Collection`](#1-why-map-is-not-a-collection)
+2. [Hierarchy](#2-map--set-hierarchy)
+3. [`Map` methods, views & iteration](#3-map-methods-views--iteration)
+4. [`HashMap` internals](#4-hashmap-internals)
+5. [The `equals()` / `hashCode()` contract](#5-the-equals--hashcode-contract)
+6. [`LinkedHashMap` & LRU cache](#6-linkedhashmap--lru-cache)
+7. [`TreeMap`, `SortedMap`, `NavigableMap`](#7-treemap-sortedmap-navigablemap)
+8. [Other maps: `Hashtable`, `EnumMap`, `IdentityHashMap`, `WeakHashMap`](#8-other-maps)
+9. [`ConcurrentHashMap` & thread safety](#9-concurrenthashmap--thread-safety)
+10. [`Set` & `HashSet` internals](#10-set--hashset-internals)
+11. [`LinkedHashSet`, `TreeSet`, `EnumSet`](#11-linkedhashset-treeset-enumset)
+12. [How `HashSet` guarantees uniqueness (interview walkthrough)](#12-how-hashset-guarantees-uniqueness)
+13. [Coding question: implement your own `HashSet`](#13-coding-question-implement-your-own-hashset)
+14. [Master summary & complexity cheat sheet](#14-master-summary--complexity-cheat-sheet)
+15. [Which one should I pick?](#15-which-one-should-i-pick)
+16. [Interview questions (by collection)](#16-interview-questions-by-collection)
+17. [Predict-the-output drills](#17-predict-the-output-drills)
 
 ---
 
-## 2. `Map` Architecture & Implementations
+## 1. Why `Map` is NOT a `Collection`
 
+> **Classic interview question:** *Why doesn't `Map` extend `Collection` or `Iterable`?*
+
+* **Different contracts.** A `Collection<E>` is a bag of **single elements** (`add(E)`, `contains(Object)`). A `Map<K, V>` is a set of **key → value pairs** (`put(K, V)`, `get(Object key)`).
+* **Methods don't fit.** What would `add(e)` mean for a map: add a key, a value, or a pair? Keys are unique, values may repeat; `Collection` has no way to express that.
+* **Iteration is ambiguous.** Iterate keys, values, or pairs? Instead of picking one, `Map` exposes three **views** that *are* collections:
+  1. `keySet()` gives a `Set<K>`
+  2. `values()` gives a `Collection<V>`
+  3. `entrySet()` gives a `Set<Map.Entry<K, V>>`
+
+So `for (var x : map)` does not compile, but `for (var e : map.entrySet())` does.
+
+---
+
+## 2. Map & Set Hierarchy
+
+![Map and Set hierarchy](map_set_hierarchy.svg)
+
+| Implementation | Backed by | Order | `null` key / value | Thread-safe |
+| :--- | :--- | :--- | :--- | :--- |
+| `HashMap` | Bucket array + list/tree | None | 1 null key, many null values | No |
+| `LinkedHashMap` | `HashMap` + doubly linked list | Insertion or access | Yes / Yes | No |
+| `TreeMap` | Red-black tree | Sorted by key | **No** / Yes | No |
+| `Hashtable` (legacy) | Synchronized bucket array | None | **No / No** | Yes (one lock) |
+| `ConcurrentHashMap` | Bucket array + CAS / per-bucket locks | None | **No / No** | Yes (fine-grained) |
+| `EnumMap` | Array indexed by `ordinal()` | Enum declaration order | No / Yes | No |
+
+Every `Set` is a thin wrapper around a `Map`: `HashSet` uses a `HashMap`, `LinkedHashSet` uses a `LinkedHashMap`, `TreeSet` uses a `TreeMap`. Learn the maps and you know the sets.
+
+---
+
+## 3. `Map` Methods, Views & Iteration
+
+### 3.1 Core methods
+
+| Method | Returns | Notes |
+| :--- | :--- | :--- |
+| `put(K, V)` | `V` | Returns the **previous** value, or `null` if the key was new |
+| `get(Object key)` | `V` | `null` if absent **or** if the value is `null` |
+| `getOrDefault(key, def)` | `V` | `def` only if the key is **absent** (a key mapped to `null` returns `null`) |
+| `containsKey(key)` / `containsValue(v)` | `boolean` | `containsValue` is O(n) |
+| `remove(key)` | `V` | Removed value or `null` |
+| `remove(key, value)` | `boolean` | Removes only if currently mapped to `value` |
+| `replace(key, value)` / `replace(key, old, new)` | `V` / `boolean` | Only if the key exists (and matches `old`) |
+| `putAll(map)`, `clear()`, `size()`, `isEmpty()` | | |
+| `keySet()`, `values()`, `entrySet()` | views | Live; removing through a view removes from the map |
+
+### 3.2 Java 8+ methods (frequently asked)
+
+| Method | Behaviour |
+| :--- | :--- |
+| `putIfAbsent(k, v)` | Put only if absent (or mapped to `null`); returns the existing value |
+| `computeIfAbsent(k, fn)` | If absent, compute a value, store it, return it. Ideal for "map of lists" |
+| `computeIfPresent(k, fn)` | If present, recompute; returning `null` **removes** the key |
+| `compute(k, fn)` | Always recompute (`fn` gets `null` if absent) |
+| `merge(k, v, fn)` | Absent: store `v`. Present: store `fn(old, v)`. `null` result removes. Ideal for counters |
+| `forEach((k, v) -> ...)` | Iterate pairs |
+| `replaceAll((k, v) -> newV)` | Transform every value |
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Java8MapMethods {
+    public static void main(String[] args) {
+        Map<String, Integer> stock = new HashMap<>();
+        stock.put("apple", 10);
+
+        System.out.println(stock.putIfAbsent("apple", 99));          // 10   (kept, returns existing)
+        stock.putIfAbsent("banana", 5);                              // added
+        System.out.println(stock.computeIfAbsent("cherry", k -> k.length())); // 6
+        stock.computeIfPresent("banana", (k, v) -> v + 1);           // 5 -> 6
+        stock.computeIfPresent("mango", (k, v) -> v + 1);            // absent: no-op
+        stock.compute("apple", (k, v) -> v == null ? 1 : v * 2);     // 10 -> 20
+        stock.merge("apple", 5, Integer::sum);                       // 20 + 5 = 25
+        stock.merge("kiwi", 1, Integer::sum);                        // absent: kiwi=1
+        System.out.println(new TreeMap<>(stock));                    // sorted print
+
+        stock.computeIfPresent("kiwi", (k, v) -> null);              // null result removes the key
+        System.out.println(stock.containsKey("kiwi"));               // false
+        System.out.println(stock.remove("banana", 999));             // false (value doesn't match)
+        System.out.println(stock.replace("cherry", 6, 7));           // true
+        stock.replaceAll((k, v) -> v * 10);
+        System.out.println(new TreeMap<>(stock));
+        System.out.println(stock.getOrDefault("grape", 0));          // 0
+    }
+}
 ```
-                     ┌──────────────────┐
-                     │   Map (Java 1.2) │
-                     └─────────┬────────┘
-           ┌───────────────────┼───────────────────┐
-           ▼                   ▼                   ▼
-    ┌─────────────┐     ┌──────────────┐    ┌──────────────┐
-    │  SortedMap  │     │   HashMap    │    │  Hashtable   │
-    └──────┬──────┘     └──────┬───────┘    └──────────────┘
-           ▼                   ▼
-    ┌──────────────┐    ┌──────────────┐
-    │ NavigableMap │    │LinkedHashMap │
-    └──────┬───────┘    └──────────────┘
-           ▼
-    ┌──────────────┐
-    │   TreeMap    │
-    └──────────────┘
+
+**Output**
+```text
+10
+6
+{apple=25, banana=6, cherry=6, kiwi=1}
+false
+false
+true
+{apple=250, banana=60, cherry=70}
+0
 ```
 
-### Core Implementations Overview:
-1. **`HashMap`:** Hash table-based. No ordering guaranteed. Allows **one `null` key** and multiple `null` values. Unsynchronized (not thread-safe).
-2. **`LinkedHashMap`:** Extends `HashMap`. Maintains **Insertion Order** or **Access Order** (used for LRU Caches).
-3. **`TreeMap`:** Red-Black Tree-based. Maintains elements in **Natural Sorted Order** or custom `Comparator` order. Keys cannot be `null`.
-4. **`Hashtable`:** Legacy thread-safe synchronized Map. **Does NOT allow `null` keys or `null` values**. Slower due to method-level locking.
+**Two patterns you will write constantly**
 
----
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
-## 3. Methods in `Map` Interface & `Map.Entry` Sub-Interface
+public class MapPatterns {
+    public static void main(String[] args) {
+        // 1. Counting with merge
+        String text = "the cat and the hat and the bat";
+        Map<String, Integer> freq = new TreeMap<>();
+        for (String w : text.split(" ")) {
+            freq.merge(w, 1, Integer::sum);
+        }
+        System.out.println(freq);     // {and=2, bat=1, cat=1, hat=1, the=3}
 
-| S.No | Method | Return Type | Description |
-| :--- | :--- | :--- | :--- |
-| 1 | `size()` | `int` | Returns number of key-value mappings present |
-| 2 | `isEmpty()` | `boolean` | Returns `true` if map contains no mappings |
-| 3 | `containsKey(Object key)` | `boolean` | Returns `true` if map contains specified key |
-| 4 | `containsValue(Object value)` | `boolean` | Returns `true` if one or more keys map to specified value |
-| 5 | `get(Object key)` | `V` | Returns value mapped to key, or `null` if key not found |
-| 6 | `put(K key, V value)` | `V` | Inserts mapping. Overwrites previous value if key already exists |
-| 7 | `remove(Object key)` | `V` | Removes mapping for specified key |
-| 8 | `putAll(Map<? extends K, ? extends V> m)` | `void` | Copies all mappings from specified map |
-| 9 | `clear()` | `void` | Removes all mappings from map |
-| 10 | `keySet()` | `Set<K>` | Returns a `Set` view of all keys (changes reflect in map) |
-| 11 | `values()` | `Collection<V>` | Returns a `Collection` view of all values |
-| 12 | `entrySet()` | `Set<Map.Entry<K, V>>` | Returns a `Set` view of all key-value entries |
-| 13 | `putIfAbsent(K key, V value)` | `V` | Inserts mapping only if key is not already present |
-| 14 | `getOrDefault(Object key, V defaultValue)`| `V` | Returns mapped value, or default value if key is absent |
+        // 2. Grouping with computeIfAbsent ("multimap")
+        Map<Integer, List<String>> byLength = new TreeMap<>();
+        for (String w : List.of("go", "java", "c", "rust", "kotlin", "js")) {
+            byLength.computeIfAbsent(w.length(), k -> new ArrayList<>()).add(w);
+        }
+        System.out.println(byLength); // {1=[c], 2=[go, js], 4=[java, rust], 6=[kotlin]}
+    }
+}
+```
 
----
+> With a `HashMap` instead of `TreeMap` the same counts print as `{the=3, bat=1, and=2, cat=1, hat=1}`: same data, bucket order.
 
-### The `Map.Entry<K, V>` Sub-Interface:
-Represents a single key-value pair container inside the map:
-* `getKey()` &rarr; Returns the key of this entry.
-* `getValue()` &rarr; Returns the value of this entry.
-* `setValue(V value)` &rarr; Replaces the value in this entry.
-* `hashCode()` & `equals(Object o)` &rarr; Standard entry equality.
+### 3.3 Immutable maps (Java 9+)
 
----
+```java
+import java.util.Map;
 
-### Iterating Over a Map: `entrySet()` vs `keySet()` (With Complete Examples)
+public class ImmutableMaps {
+    public static void main(String[] args) {
+        Map<String, Integer> codes = Map.of("IN", 91, "US", 1);     // up to 10 pairs
+        System.out.println(codes.get("IN"));                         // 91
+        try { codes.put("UK", 44); }
+        catch (UnsupportedOperationException e) { System.out.println("UOE"); }
+        try { Map.of("A", 1, "A", 2); }
+        catch (IllegalArgumentException e) { System.out.println("IAE " + e.getMessage()); }
+        try { Map.of("A", null); }
+        catch (NullPointerException e) { System.out.println("NPE"); }
 
-> **💡 Best Practice / Interview Tip:**
-> * Always prefer **`map.entrySet()`** when you need both Keys and Values. It retrieves both in a single iteration step without redundant hash lookup overhead.
-> * Using **`map.keySet()`** and calling `map.get(key)` in a loop causes an unnecessary second hash lookup for each key ($O(1)$ per key, but double the operations).
+        Map<String, Integer> many = Map.ofEntries(Map.entry("x", 1), Map.entry("y", 2)); // any size
+        System.out.println(many.size());                             // 2
+    }
+}
+```
+
+**Output**
+```text
+91
+UOE
+IAE duplicate key: A
+NPE
+2
+```
+
+`Map.of` iteration order is deliberately **unspecified** (it changes between JVM runs), so never rely on it.
+
+### 3.4 `Map.Entry<K, V>` and the three views
+
+![Map views](map_views.svg)
+
+`Map.Entry` is one key/value pair: `getKey()`, `getValue()`, `setValue(v)` (writes through to the map), plus helpers `Map.Entry.comparingByKey()` / `comparingByValue()` for sorting.
 
 ```java
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
 
 public class MapIterationExample {
     public static void main(String[] args) {
-        Map<Integer, String> studentMap = new HashMap<>();
-        studentMap.put(101, "Alice");
-        studentMap.put(102, "Bob");
-        studentMap.put(103, "Charlie");
-        studentMap.put(104, "Daniel");
+        Map<Integer, String> students = new HashMap<>();
+        students.put(101, "Alice");
+        students.put(102, "Bob");
+        students.put(103, "Charlie");
+        students.put(104, "Daniel");
 
-        // ==========================================
-        // 1. Iterating using entrySet() [RECOMMENDED]
-        // ==========================================
-        System.out.println("=== 1. entrySet() with Enhanced for-each ===");
-        for (Map.Entry<Integer, String> entry : studentMap.entrySet()) {
-            Integer rollNo = entry.getKey();
-            String name = entry.getValue();
-            System.out.println("Roll No: " + rollNo + " -> Name: " + name);
+        // 1. entrySet(): key and value in one step (preferred)
+        for (Map.Entry<Integer, String> e : students.entrySet()) {
+            System.out.println(e.getKey() + " -> " + e.getValue());
         }
 
-        System.out.println("\n=== 2. entrySet() with Iterator (Safe Removal/Modification) ===");
-        Iterator<Map.Entry<Integer, String>> entryIterator = studentMap.entrySet().iterator();
-        while (entryIterator.hasNext()) {
-            Map.Entry<Integer, String> entry = entryIterator.next();
-            if (entry.getKey() == 102) {
-                entry.setValue("Robert"); // Modify value in-place!
-            }
-            System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
+        // 2. entrySet() iterator: modify or remove safely
+        Iterator<Map.Entry<Integer, String>> it = students.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<Integer, String> e = it.next();
+            if (e.getKey() == 102) e.setValue("Robert");   // write-through
         }
 
-        // ==========================================
-        // 2. Iterating using keySet()
-        // ==========================================
-        System.out.println("\n=== 3. keySet() with Enhanced for-each ===");
-        Set<Integer> keys = studentMap.keySet();
-        for (Integer key : keys) {
-            // Note: map.get(key) performs an additional hash lookup
-            String value = studentMap.get(key);
-            System.out.println("Key: " + key + " | Value: " + value);
+        // 3. forEach (Java 8)
+        students.forEach((k, v) -> System.out.println(k + " : " + v));
+
+        // 4. keySet() + get(): works, but does a second lookup per key
+        for (Integer k : students.keySet()) {
+            System.out.println("key " + k + " value " + students.get(k));
         }
 
-        System.out.println("\n=== 4. keySet() with Iterator ===");
-        Iterator<Integer> keyIterator = studentMap.keySet().iterator();
-        while (keyIterator.hasNext()) {
-            Integer key = keyIterator.next();
-            System.out.println("Processing key: " + key + " (Value = " + studentMap.get(key) + ")");
-        }
+        // Views are live
+        students.entrySet().removeIf(e -> e.getValue().startsWith("C"));
+        students.keySet().remove(104);
+        students.values().remove("Robert");
+        System.out.println(students);
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
-=== 1. entrySet() with Enhanced for-each ===
-Roll No: 101 -> Name: Alice
-Roll No: 102 -> Name: Bob
-Roll No: 103 -> Name: Charlie
-Roll No: 104 -> Name: Daniel
-
-=== 2. entrySet() with Iterator (Safe Removal/Modification) ===
-Key: 101, Value: Alice
-Key: 102, Value: Robert
-Key: 103, Value: Charlie
-Key: 104, Value: Daniel
-
-=== 3. keySet() with Enhanced for-each ===
-Key: 101 | Value: Alice
-Key: 102 | Value: Robert
-Key: 103 | Value: Charlie
-Key: 104 | Value: Daniel
-
-=== 4. keySet() with Iterator ===
-Processing key: 101 (Value = Alice)
-Processing key: 102 (Value = Robert)
-Processing key: 103 (Value = Charlie)
-Processing key: 104 (Value = Daniel)
+101 -> Alice
+102 -> Bob
+103 -> Charlie
+104 -> Daniel
+101 : Alice
+102 : Robert
+103 : Charlie
+104 : Daniel
+key 101 value Alice
+key 102 value Robert
+key 103 value Charlie
+key 104 value Daniel
+{101=Alice}
 ```
+
+> **Why prefer `entrySet()`?** `keySet()` + `get(k)` hashes every key twice. `entrySet()` hands you the node directly.
+> **Removing while looping:** `map.remove(k)` inside a `keySet()` for-each throws `ConcurrentModificationException`. Use `iterator.remove()` or `entrySet().removeIf(...)`.
 
 ---
 
-## 4. Internal Working and Design of `HashMap`
+## 4. `HashMap` Internals
 
-![HashMap Internal Architecture](hashmap_internal_architecture.svg)
+### 4.1 Structure
 
-### 1. Internal Data Structure (`Node<K, V>[] table`)
-`HashMap` stores data in an internal array of nodes:
+![HashMap internal architecture](hashmap_internal_architecture.svg)
+
 ```java
-transient Node<K,V>[] table; // Bucket array
-```
+transient Node<K,V>[] table;              // the bucket array
 
-Each `Node<K, V>` is a singly linked list node implementing `Map.Entry<K, V>`:
-```java
 static class Node<K,V> implements Map.Entry<K,V> {
-    final int hash;     // Computed 32-bit hash code
-    final K key;        // The Key
-    V value;            // The Value
-    Node<K,V> next;     // Pointer to next collided node (Separate Chaining)
+    final int hash;                       // cached, spread hash of the key
+    final K key;
+    V value;
+    Node<K,V> next;                       // next node in the same bucket
 }
 ```
 
----
-
-### 2. Core Constants & Default Parameters:
-
-| Constant | Value | Description |
+| Constant | Value | Meaning |
 | :--- | :--- | :--- |
-| `DEFAULT_INITIAL_CAPACITY` | `1 << 4` ($16$) | Initial number of buckets in the table array ($0$ to $15$) |
-| `MAXIMUM_CAPACITY` | `1 << 30` ($2^{30}$) | Maximum capacity of the hash table |
-| `DEFAULT_LOAD_FACTOR` | `0.75f` | Ratio threshold determining when capacity will expand |
-| `TREEIFY_THRESHOLD` | `8` | Bucket linked list length at which it converts to Red-Black Tree |
-| `UNTREEIFY_THRESHOLD` | `6` | Tree size at which it converts back to Linked List upon shrinkage |
-| `MIN_TREEIFY_CAPACITY` | `64` | Minimum table capacity before treeifying (resizes table if $< 64$) |
+| `DEFAULT_INITIAL_CAPACITY` | 16 | Buckets in a new table (allocated lazily on the first `put`) |
+| `MAXIMUM_CAPACITY` | 2^30 | Upper bound |
+| `DEFAULT_LOAD_FACTOR` | 0.75 | Resize when `size > capacity × 0.75` |
+| `TREEIFY_THRESHOLD` | 8 | Chain length that turns a bucket into a red-black tree |
+| `UNTREEIFY_THRESHOLD` | 6 | Tree size at which it turns back into a list |
+| `MIN_TREEIFY_CAPACITY` | 64 | Below this table size, a long chain triggers a **resize** instead of a tree |
 
----
+* Capacity is **always a power of two**. `new HashMap<>(10)` actually gets 16 buckets, `new HashMap<>(17)` gets 32 (`tableSizeFor` rounds up).
+* `null` key is allowed once and always lives in bucket 0 (its hash is 0).
 
-### 3. Step-by-Step Hashing & Index Calculation:
-When you execute `map.put(key, value)`:
+### 4.2 From key to bucket
 
-1. **Hash Calculation (`hash(key)`):**
-   ```java
-   static final int hash(Object key) {
-       int h;
-       return (key == null) ? 0 : (h = key.hashCode()) ^ (h >>> 16);
-   }
-   ```
-   *(XORs higher 16 bits with lower 16 bits to reduce collisions).*
-2. **Bucket Index Computation:**
-   $$\text{Index} = (n - 1) \ \& \ \text{hash}$$
-   *(Bitwise AND with $n - 1$ where $n = \text{table.length}$, equivalent to $\text{hash} \pmod n$).*
-
----
-
-### 4. Collision Resolution (Separate Chaining & Java 8 Treeification):
-* **Collision:** Occurs when two distinct keys yield the exact same bucket index.
-* **Before Java 8:** Collisions were chained purely as a Singly Linked List ($O(n)$ search time).
-* **In Java 8+:** 
-  * If bucket linked list length reaches **`TREEIFY_THRESHOLD = 8`** and table capacity is at least **$64$**, the bucket converts from a Linked List into a **Red-Black Tree (`TreeNode<K, V>`)**.
-  * Search complexity in a heavy collision bucket drops from **$O(n)$ to $O(\log n)$**!
-
----
-
-### 5. Load Factor & Rehashing:
-* **Threshold Formula:**
-  $$\text{Threshold} = \text{Capacity} \times \text{Load Factor} = 16 \times 0.75 = 12$$
-* When the total number of entries in the map exceeds $12$:
-  1. A new array of double capacity ($32$) is allocated.
-  2. **Rehashing:** All existing entries are re-indexed into the new array.
-
----
-
-### 6. Comprehensive `HashMap` Code Example:
+![Hash to index](hash_index_calc.svg)
 
 ```java
-import java.util.Collection;
+static final int hash(Object key) {
+    int h;
+    return (key == null) ? 0 : (h = key.hashCode()) ^ (h >>> 16);   // spread high bits down
+}
+int index = (n - 1) & hash;                                          // same as hash % n when n is 2^k
+```
+
+* The index only uses the **low bits** (4 bits when n = 16). XOR-ing in the high 16 bits means keys that differ only in high bits still spread out.
+* **Collisions are normal**: `"FB"` and `"Ea"` both have `hashCode() == 2236`, so they share bucket 12. `equals()` then tells them apart.
+
+```java
+Map<String, Integer> m = new HashMap<>();
+System.out.println("FB".hashCode() + " " + "Ea".hashCode());   // 2236 2236
+m.put("FB", 1);
+m.put("Ea", 2);
+System.out.println(m.size() + " " + m.get("FB") + " " + m.get("Ea")); // 2 1 2
+```
+
+### 4.3 What `put()` does, step by step
+
+![HashMap put flow](hashmap_put_flow.svg)
+
+1. Compute `hash(key)` and `index = (n - 1) & hash`. (Allocate the table on the first put.)
+2. **Empty bucket:** place a new `Node` there.
+3. **Non-empty bucket:** walk the chain (or tree). For each node check
+   `p.hash == hash && (p.key == key || (key != null && key.equals(p.key)))`.
+   * Match: **replace the value and return the old one**.
+   * No match: append a new node at the tail; if the chain reaches 8, treeify (or resize if the table is under 64).
+4. `++size > threshold`? **resize**. Return `null`.
+
+`get(key)` follows the same path: compute the index, check the first node, then walk the list or search the tree. Average **O(1)**; worst case O(log n) with treeified buckets (O(n) before Java 8).
+
+### 4.4 Resizing
+
+![HashMap resize](hashmap_resize.svg)
+
+* Triggered when `size > capacity × loadFactor` (16 × 0.75 = 12, so the **13th** entry triggers it).
+* The table doubles. Since Java 8, nodes are **not re-hashed**: each node checks one bit, `hash & oldCap`. If it is 0 the node stays at index `i`; otherwise it moves to `i + oldCap`. Relative order inside each half is preserved.
+* Resizing is O(n), so `put` is **amortized O(1)**. If you know the size up front, pre-size: `new HashMap<>((int) (expected / 0.75f) + 1)` (or `HashMap.newHashMap(expected)` in Java 19+).
+
+### 4.5 Putting it together
+
+```java
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 public class HashMapCompleteExample {
     public static void main(String[] args) {
-        Map<Integer, String> rollNumberVsNameMap = new HashMap<>();
+        Map<Integer, String> roll = new HashMap<>();
 
-        // 1. put(K, V) - Allows null key and null value
-        rollNumberVsNameMap.put(null, "TEST");
-        rollNumberVsNameMap.put(0, null);
-        rollNumberVsNameMap.put(1, "A");
-        rollNumberVsNameMap.put(2, "B");
+        roll.put(null, "TEST");          // null key allowed (bucket 0)
+        roll.put(0, null);               // null value allowed
+        roll.put(1, "A");
+        roll.put(2, "B");
 
-        // 2. putIfAbsent(K, V)
-        rollNumberVsNameMap.putIfAbsent(null, "test"); // Not added (null key exists)
-        rollNumberVsNameMap.putIfAbsent(0, "ZERO");     // Overwrites null value with "ZERO"
-        rollNumberVsNameMap.putIfAbsent(3, "C");        // Added
+        roll.putIfAbsent(null, "test");  // ignored: null key already has a value
+        roll.putIfAbsent(0, "ZERO");     // replaces: key 0 was mapped to null
+        roll.putIfAbsent(3, "C");        // added
 
-        // 3. Iterating via entrySet()
-        System.out.println("--- Iterating via entrySet() ---");
-        for (Map.Entry<Integer, String> entry : rollNumberVsNameMap.entrySet()) {
-            System.out.println("Key: " + entry.getKey() + " value: " + entry.getValue());
-        }
+        System.out.println(roll);
+        System.out.println("size: " + roll.size());                       // 5
+        System.out.println("containsKey(3): " + roll.containsKey(3));     // true
+        System.out.println("get(1): " + roll.get(1));                     // A
+        System.out.println("getOrDefault(9): " + roll.getOrDefault(9, "default")); // default
 
-        // 4. Checking state and retrieval
-        System.out.println("\nisEmpty(): " + rollNumberVsNameMap.isEmpty());       // false
-        System.out.println("size(): " + rollNumberVsNameMap.size());             // 5
-        System.out.println("containsKey(3): " + rollNumberVsNameMap.containsKey(3)); // true
-        System.out.println("get(1): " + rollNumberVsNameMap.get(1));             // A
-        System.out.println("getOrDefault(9): " + rollNumberVsNameMap.getOrDefault(9, "default value")); // default value
-
-        // 5. remove(key)
-        rollNumberVsNameMap.remove(null);
-        System.out.println("\nAfter remove(null):");
-        for (Map.Entry<Integer, String> entry : rollNumberVsNameMap.entrySet()) {
-            System.out.println("Key: " + entry.getKey() + " value: " + entry.getValue());
-        }
-
-        // 6. Iterating via keySet()
-        System.out.println("\n--- Iterating via keySet() ---");
-        Set<Integer> keys = rollNumberVsNameMap.keySet();
-        for (Integer key : keys) {
-            System.out.println("Key: " + key);
-        }
-
-        // 7. Iterating via values()
-        System.out.println("\n--- Iterating via values() ---");
-        Collection<String> values = rollNumberVsNameMap.values();
-        for (String val : values) {
-            System.out.println("value: " + val);
-        }
+        roll.remove(null);
+        System.out.println(roll);
+        System.out.println("keys: " + roll.keySet());
+        System.out.println("values: " + roll.values());
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
---- Iterating via entrySet() ---
-Key: null value: TEST
-Key: 0 value: ZERO
-Key: 1 value: A
-Key: 2 value: B
-Key: 3 value: C
-
-isEmpty(): false
-size(): 5
+{null=TEST, 0=ZERO, 1=A, 2=B, 3=C}
+size: 5
 containsKey(3): true
 get(1): A
-getOrDefault(9): default value
-
-After remove(null):
-Key: 0 value: ZERO
-Key: 1 value: A
-Key: 2 value: B
-Key: 3 value: C
-
---- Iterating via keySet() ---
-Key: 0
-Key: 1
-Key: 2
-Key: 3
-
---- Iterating via values() ---
-value: ZERO
-value: A
-value: B
-value: C
+getOrDefault(9): default
+{0=ZERO, 1=A, 2=B, 3=C}
+keys: [0, 1, 2, 3]
+values: [ZERO, A, B, C]
 ```
 
----
+> Small `Integer` keys print "sorted" only because `Integer.hashCode()` is the value itself, so 0, 1, 2, 3 land in buckets 0, 1, 2, 3. Insert 100, 33, 17, 3 and you get `[33, 17, 3, 100]` (buckets 1, 1, 3, 4).
 
-## 5. `LinkedHashMap` (Insertion Order & Access Order / LRU Cache)
+### 4.6 The mutable-key trap
 
-![LinkedHashMap Access Order](linkedhashmap_access_order.svg)
-
-`LinkedHashMap` extends `HashMap`, but maintains a **doubly-linked list** across all of its entries using `before` and `after` pointers.
-
-### Two Ordering Modes:
-1. **Insertion-Order (Default, `accessOrder = false`):**
-   * Iteration order matches the exact sequence in which keys were inserted into the map.
-2. **Access-Order (`accessOrder = true`):**
-   * Enabled via constructor: `new LinkedHashMap<>(capacity, loadFactor, true);`
-   * Every time `get(key)` or `put(key, value)` is invoked on an existing key, that entry is unlinked and moved to the **TAIL** of the doubly linked list (**Most Recently Used - MRU**).
-   * The **HEAD** of the list always contains the **Least Recently Used (LRU)** element &rarr; Ideal for implementing **LRU Caches**!
-
----
-
-### `LinkedHashMap` Code Example:
+![Mutable key trap](mutable_key_trap.svg)
 
 ```java
-import java.util.LinkedHashMap;
+import java.util.HashMap;
 import java.util.Map;
 
-public class LinkedHashMapExample {
+public class MutableKeyTrap {
+    static class MutableKey {
+        int id;
+        MutableKey(int id) { this.id = id; }
+        @Override public boolean equals(Object o) { return o instanceof MutableKey m && m.id == id; }
+        @Override public int hashCode() { return Integer.hashCode(id); }
+    }
+
     public static void main(String[] args) {
-        // 1. Insertion-Order (Default)
-        System.out.println("--- LinkedHashMap (Insertion Order) ---");
-        Map<Integer, String> insertionMap = new LinkedHashMap<>();
-        insertionMap.put(1, "A");
-        insertionMap.put(21, "B");
-        insertionMap.put(23, "C");
-        insertionMap.put(141, "D");
-        insertionMap.put(25, "E");
+        Map<MutableKey, String> map = new HashMap<>();
+        MutableKey key = new MutableKey(1);
+        map.put(key, "A");
 
-        insertionMap.forEach((k, v) -> System.out.println(k + ":" + v));
+        key.id = 2;                                         // mutate AFTER inserting
 
-        // 2. Access-Order Mode (LRU Ordering)
-        System.out.println("\n--- LinkedHashMap (Access Order = true) ---");
-        LinkedHashMap<Integer, String> accessMap = new LinkedHashMap<>(16, 0.75f, true);
-        accessMap.put(1, "A");
-        accessMap.put(21, "B");
-        accessMap.put(23, "C");
-        accessMap.put(141, "D");
-        accessMap.put(25, "E");
-
-        // Accessing key 23 moves it to the TAIL (MRU)
-        accessMap.get(23);
-
-        accessMap.forEach((k, v) -> System.out.println(k + ":" + v));
+        System.out.println(map.get(key));                   // null  (looks in the wrong bucket)
+        System.out.println(map.get(new MutableKey(1)));     // null  (right bucket, equals fails)
+        System.out.println(map.size());                     // 1     (entry is still there...)
+        System.out.println(map.containsValue("A"));         // true  (...but unreachable by key)
     }
 }
 ```
 
-#### Output:
-```text
---- LinkedHashMap (Insertion Order) ---
-1:A
-21:B
-23:C
-141:D
-25:E
+The same thing happens with a `List` used as a key and then modified. **Keys should be immutable**: `String`, boxed numbers, enums, records with immutable fields.
 
---- LinkedHashMap (Access Order = true) ---
-1:A
-21:B
-141:D
-25:E
-23:C
+---
+
+## 5. The `equals()` / `hashCode()` Contract
+
+![equals and hashCode contract](equals_hashcode_contract.svg)
+
+**The rules (from `Object`'s Javadoc)**
+1. If `a.equals(b)` then `a.hashCode() == b.hashCode()`. **Required.**
+2. Equal hash codes do **not** imply equality (collisions are allowed).
+3. `hashCode()` must stay the same while the fields used by `equals()` don't change.
+4. `equals()` must be reflexive, symmetric, transitive, consistent, and `x.equals(null)` must be `false`.
+
+| You override | What breaks in `HashMap` / `HashSet` |
+| :--- | :--- |
+| only `equals()` | Equal objects get different identity hash codes, land in different buckets, `equals()` never runs, so duplicates are stored |
+| only `hashCode()` | Same bucket, but `Object.equals()` is `==`, so duplicates are stored |
+| both, correctly | Same bucket and `equals()` is true, so the duplicate is rejected |
+
+```java
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+
+public class EqualsHashCodeDemo {
+    static class OnlyEquals {
+        final int id;
+        OnlyEquals(int id) { this.id = id; }
+        @Override public boolean equals(Object o) { return o instanceof OnlyEquals x && x.id == id; }
+    }
+
+    static class OnlyHash {
+        final int id;
+        OnlyHash(int id) { this.id = id; }
+        @Override public int hashCode() { return id; }
+    }
+
+    static final class Student {                         // the correct way
+        private final int id;
+        private final String name;
+        Student(int id, String name) { this.id = id; this.name = name; }
+
+        @Override public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof Student s)) return false;
+            return id == s.id && Objects.equals(name, s.name);
+        }
+        @Override public int hashCode() { return Objects.hash(id, name); }
+    }
+
+    record StudentRecord(int id, String name) {}          // records generate both for you
+
+    public static void main(String[] args) {
+        Set<OnlyEquals> a = new HashSet<>();
+        a.add(new OnlyEquals(101));
+        a.add(new OnlyEquals(101));
+
+        Set<OnlyHash> b = new HashSet<>();
+        b.add(new OnlyHash(101));
+        b.add(new OnlyHash(101));
+
+        Set<Student> c = new HashSet<>();
+        System.out.println(c.add(new Student(101, "Alice")));      // true
+        System.out.println(c.add(new Student(101, "Alice")));      // false
+
+        Set<StudentRecord> d = new HashSet<>();
+        d.add(new StudentRecord(101, "Alice"));
+        d.add(new StudentRecord(101, "Alice"));
+
+        System.out.println(a.size() + " " + b.size() + " " + c.size() + " " + d.size()); // 2 2 1 1
+    }
+}
 ```
-> **Notice:** Key `23` moved to the very end after being accessed!
+
+> **Tips:** use `Objects.hash(...)` / `Objects.equals(...)`, base both methods on the **same immutable fields**, or just use a `record`.
 
 ---
 
-### `HashMap` vs `LinkedHashMap`: Direct Comparison
+## 6. `LinkedHashMap` & LRU Cache
 
-#### Why Do Their Iteration Orders Differ?
+![HashMap order vs LinkedHashMap order](linkedhashmap_access_order.svg)
 
-1. **`HashMap` (Bucket-Driven Order):**
-   * Stores entries in an array of buckets (`Node<K, V>[] table`).
-   * When you iterate, `HashMap` scans the bucket array sequentially from index $0$ to $15$.
-   * **Result:** Iteration order depends purely on the key's hash code and bucket distribution, **not** when it was inserted.
+`LinkedHashMap extends HashMap` and threads a **doubly linked list** (`before` / `after` pointers) through all entries. Iteration walks that list instead of the bucket array.
 
-2. **`LinkedHashMap` (Pointer-Driven Order):**
-   * Inherits the bucket array from `HashMap`, but each node has two extra references: `before` and `after`.
-   * All entries form a global **Doubly-Linked List**.
-   * When you iterate, `LinkedHashMap` walks the doubly-linked list from `head` to `tail`.
-   * **Result:** Guaranteed exact **Insertion Order** (or Access Order).
-
----
-
-#### Side-by-Side Code Example:
+| Mode | Constructor | Iteration order |
+| :--- | :--- | :--- |
+| Insertion order (default) | `new LinkedHashMap<>()` | Order keys were **first** inserted (re-putting a key does not move it) |
+| Access order | `new LinkedHashMap<>(16, 0.75f, true)` | Every `get`/`put` of a key moves it to the **tail**; head = least recently used |
 
 ```java
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class HashMapVsLinkedHashMapExample {
+public class LinkedHashMapDemo {
     public static void main(String[] args) {
-        // Same keys inserted in identical sequence: 1, 21, 23, 141, 25
+        int[] keys = {1, 21, 23, 141, 25};
 
-        // ==========================================
-        // 1. LinkedHashMap (Preserves Insertion Order)
-        // ==========================================
-        System.out.println("=== LinkedHashMap Output ===");
-        Map<Integer, String> linkedHashMap = new LinkedHashMap<>();
-        linkedHashMap.put(1, "A");
-        linkedHashMap.put(21, "B");
-        linkedHashMap.put(23, "C");
-        linkedHashMap.put(141, "D");
-        linkedHashMap.put(25, "E");
-
-        for (Map.Entry<Integer, String> entry : linkedHashMap.entrySet()) {
-            System.out.println(entry.getKey() + " : " + entry.getValue());
+        Map<Integer, String> hash = new HashMap<>();
+        Map<Integer, String> linked = new LinkedHashMap<>();
+        LinkedHashMap<Integer, String> access = new LinkedHashMap<>(16, 0.75f, true);
+        for (int k : keys) {
+            hash.put(k, "v" + k);
+            linked.put(k, "v" + k);
+            access.put(k, "v" + k);
         }
+        access.get(23);                                   // 23 becomes most recently used
 
-        // ==========================================
-        // 2. HashMap (Order Depends on Bucket Index)
-        // ==========================================
-        System.out.println("\n=== HashMap Output ===");
-        Map<Integer, String> hashMap = new HashMap<>();
-        hashMap.put(1, "A");
-        hashMap.put(21, "B");
-        hashMap.put(23, "C");
-        hashMap.put(141, "D");
-        hashMap.put(25, "E");
+        System.out.println("HashMap:       " + hash.keySet());   // bucket order
+        System.out.println("LinkedHashMap: " + linked.keySet()); // insertion order
+        System.out.println("access order:  " + access.keySet()); // 23 moved to the end
 
-        for (Map.Entry<Integer, String> entry : hashMap.entrySet()) {
-            System.out.println(entry.getKey() + " : " + entry.getValue());
-        }
+        LinkedHashMap<String, Integer> io = new LinkedHashMap<>();
+        io.put("a", 1); io.put("b", 2); io.put("c", 3);
+        io.put("a", 10);                                  // update: position unchanged
+        System.out.println(io);                           // {a=10, b=2, c=3}
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
-=== LinkedHashMap Output ===
-1 : A
-21 : B
-23 : C
-141 : D
-25 : E
-
-=== HashMap Output ===
-1 : A
-21 : B
-23 : C
-25 : E
-141 : D
+HashMap:       [1, 21, 23, 25, 141]
+LinkedHashMap: [1, 21, 23, 141, 25]
+access order:  [1, 21, 141, 25, 23]
+{a=10, b=2, c=3}
 ```
 
-> **Observation:** 
-> * In **`LinkedHashMap`**, key `141` printed before `25` because `141` was inserted first.
-> * In **`HashMap`**, key `25` printed before `141` because `(25 & 15) = index 9`, whereas `(141 & 15) = index 13`. `HashMap` printed bucket $9$ before bucket $13$!
+> `HashMap` printed 25 before 141 because `25 & 15 = 9` and `141 & 15 = 13`: it simply walks buckets 0 to 15.
 
----
+### 6.1 LRU cache in 10 lines (very common interview task)
 
-#### Key Differences Summary:
+![LRU cache](lru_cache.svg)
 
-| Feature | `HashMap` | `LinkedHashMap` |
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+class LRUCache<K, V> extends LinkedHashMap<K, V> {
+    private final int capacity;
+
+    LRUCache(int capacity) {
+        super(16, 0.75f, true);                       // accessOrder = true
+        this.capacity = capacity;
+    }
+
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+        return size() > capacity;                     // called after every put
+    }
+}
+
+public class LRUDemo {
+    public static void main(String[] args) {
+        LRUCache<Integer, String> cache = new LRUCache<>(3);
+        cache.put(1, "one");
+        cache.put(2, "two");
+        cache.put(3, "three");
+        cache.get(1);                                 // 1 is now most recent
+        cache.put(4, "four");                         // evicts 2 (least recent)
+
+        System.out.println(cache.keySet());           // [3, 1, 4]
+        System.out.println(cache.get(2));             // null
+        System.out.println(cache);                    // {3=three, 1=one, 4=four}
+    }
+}
+```
+
+Not thread-safe. For a shared cache wrap it (`Collections.synchronizedMap`) or use a library such as Caffeine. If the interviewer forbids `LinkedHashMap`, build it from a `HashMap<K, Node>` plus your own doubly linked list; both operations stay O(1).
+
+### 6.2 `HashMap` vs `LinkedHashMap`
+
+| | `HashMap` | `LinkedHashMap` |
 | :--- | :--- | :--- |
-| **Class Hierarchy** | Direct `Map` implementation | Subclass of `HashMap` (`extends HashMap<K, V>`) |
-| **Underlying Structure** | Array of Buckets + Singly Linked List / RB Tree | Array of Buckets + **Doubly-Linked List** (`before`/`after`) |
-| **Iteration Order** | **No Order Guarantee** (Bucket index order) | **Predictable Order** (Insertion Order or Access Order) |
-| **Memory Overhead** | Low (`hash, key, value, next`) | Higher (Extra `before` and `after` pointers per node) |
-| **Performance** | Slightly faster `put`/`remove` | Slightly slower `put`/`remove` (must rewire pointers) |
-| **Iteration Speed** | Iterates over total `capacity` (including empty buckets) | Iterates over exact `size` (only active entries via pointers) |
-| **Best Used For** | General fast key-value lookups | Where order matters, maintaining history, building **LRU Caches** |
+| Structure | Buckets + list/tree | Same + doubly linked list over all entries |
+| Iteration order | Bucket order (looks random) | Insertion or access order |
+| Memory per entry | `hash, key, value, next` | + `before`, `after` |
+| `put`/`remove` | Slightly faster | Slightly slower (relinking) |
+| Iteration cost | O(capacity + size) (scans empty buckets) | O(size) |
+| Typical use | General lookups | Predictable output, LRU caches |
 
 ---
 
-## 6. `SortedMap`, `NavigableMap`, and `TreeMap`
+## 7. `TreeMap`, `SortedMap`, `NavigableMap`
 
-![NavigableMap and TreeSet Navigation Methods](navigable_map_methods.svg)
+![TreeMap red-black tree](treemap_red_black.svg)
 
-* **Internal Structure:** `TreeMap` is implemented as a **Red-Black Tree** (Self-balancing Binary Search Tree).
-* **Ordering:** Automatically sorts keys in **Ascending (Natural) Order** or via a custom **`Comparator`**.
-* **Complexity:** Guarantees **$O(\log n)$** time for `containsKey`, `get`, `put`, and `remove`.
-* **Null Keys:** **Does NOT allow `null` keys** (throws `NullPointerException`).
+* **Red-black tree** (self-balancing BST). Keys are kept **sorted** by `compareTo()` or by the `Comparator` you pass.
+* `get`, `put`, `remove`, `containsKey`, `floorKey`, `ceilingKey`, ...: **O(log n)**.
+* **`null` keys are not allowed** with natural ordering (NPE). Null values are fine.
+* Uniqueness is decided by the comparator (`compare == 0`), **not** by `equals()`.
 
----
+### 7.1 Navigation methods
 
-### `SortedMap` Methods:
-* `firstKey()` &rarr; Returns lowest key (e.g., $5$).
-* `lastKey()` &rarr; Returns highest key (e.g., $21$).
-* `headMap(toKey)` &rarr; Returns view of keys strictly $< toKey$.
-* `tailMap(fromKey)` &rarr; Returns view of keys $\ge fromKey$.
+![NavigableMap methods](navigable_map_methods.svg)
 
----
+| Method | Returns |
+| :--- | :--- |
+| `firstKey()` / `lastKey()`, `firstEntry()` / `lastEntry()` | Smallest / largest |
+| `lowerKey(k)` | Greatest key **< k** |
+| `floorKey(k)` | Greatest key **≤ k** |
+| `ceilingKey(k)` | Smallest key **≥ k** |
+| `higherKey(k)` | Smallest key **> k** |
+| `headMap(k)` / `headMap(k, true)` | Keys < k / ≤ k (live view) |
+| `tailMap(k)` / `tailMap(k, false)` | Keys ≥ k / > k (live view) |
+| `subMap(from, to)` | from ≤ key < to |
+| `pollFirstEntry()` / `pollLastEntry()` | Remove and return smallest / largest |
+| `descendingMap()`, `navigableKeySet()`, `descendingKeySet()` | Reverse / key views |
 
-### `NavigableMap` Boundary Navigation Methods:
-
-| Method | Comparison | Description |
-| :--- | :--- | :--- |
-| **`lowerKey(K key)`** / `lowerEntry(K key)` | $< key$ | Greatest key strictly less than given key |
-| **`floorKey(K key)`** / `floorEntry(K key)` | $\le key$ | Greatest key less than or equal to given key |
-| **`ceilingKey(K key)`** / `ceilingEntry(K key)`| $\ge key$ | Least key greater than or equal to given key |
-| **`higherKey(K key)`** / `higherEntry(K key)` | $> key$ | Least key strictly greater than given key |
-| **`pollFirstEntry()`** | Removes Head | Removes and returns lowest entry ($O(\log n)$) |
-| **`pollLastEntry()`** | Removes Tail | Removes and returns highest entry ($O(\log n)$) |
-| **`descendingMap()`** | Reverse View | Returns reverse-order view of this map |
-
----
-
-### `TreeMap` & `NavigableMap` Code Example:
+All the `xxxKey` methods also exist as `xxxEntry` and return `null` when nothing qualifies.
 
 ```java
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-public class TreeMapCompleteExample {
+public class TreeMapDemo {
     public static void main(String[] args) {
         NavigableMap<Integer, String> map = new TreeMap<>();
         map.put(1, "A");
@@ -549,435 +637,392 @@ public class TreeMapCompleteExample {
         map.put(25, "E");
         map.put(141, "D");
 
-        System.out.println("Ascending TreeMap: " + map);
+        System.out.println(map);                                   // sorted by key
+        System.out.println("lowerEntry(23): " + map.lowerEntry(23));
+        System.out.println("floorEntry(24): " + map.floorEntry(24));
+        System.out.println("ceilingEntry(24): " + map.ceilingEntry(24));
+        System.out.println("higherEntry(23): " + map.higherEntry(23));
+        System.out.println("higherKey(141): " + map.higherKey(141));
+        System.out.println("first/last: " + map.firstEntry() + " " + map.lastEntry());
 
-        // Boundary Query Methods
-        System.out.println("lowerEntry(23): " + map.lowerEntry(23));       // 21=B  (< 23)
-        System.out.println("lowerKey(23): " + map.lowerKey(23));           // 21
-        System.out.println("floorEntry(24): " + map.floorEntry(24));       // 23=C  (<= 24)
-        System.out.println("ceilingEntry(24): " + map.ceilingEntry(24));   // 25=E  (>= 24)
-        System.out.println("higherEntry(23): " + map.higherEntry(23));     // 25=E  (> 23)
-        System.out.println("firstEntry(): " + map.firstEntry());           // 1=A
-        System.out.println("lastEntry(): " + map.lastEntry());             // 141=D
+        System.out.println("pollFirstEntry(): " + map.pollFirstEntry());
+        System.out.println("pollLastEntry(): " + map.pollLastEntry());
+        System.out.println("after polling: " + map);
 
-        // Polling Entries
-        System.out.println("pollFirstEntry(): " + map.pollFirstEntry());   // 1=A (Removed)
-        System.out.println("pollLastEntry(): " + map.pollLastEntry());     // 141=D (Removed)
-        System.out.println("After polling: " + map);
-
-        // Sub-map Views
-        System.out.println("headMap(23, true): " + map.headMap(23, true)); // <= 23
-        System.out.println("tailMap(23, true): " + map.tailMap(23, true)); // >= 23
+        System.out.println("headMap(23, true): " + map.headMap(23, true));
+        System.out.println("tailMap(23, false): " + map.tailMap(23, false));
         System.out.println("descendingMap(): " + map.descendingMap());
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
-Ascending TreeMap: {1=A, 21=B, 23=C, 25=E, 141=D}
+{1=A, 21=B, 23=C, 25=E, 141=D}
 lowerEntry(23): 21=B
-lowerKey(23): 21
 floorEntry(24): 23=C
 ceilingEntry(24): 25=E
 higherEntry(23): 25=E
-firstEntry(): 1=A
-lastEntry(): 141=D
+higherKey(141): null
+first/last: 1=A 141=D
 pollFirstEntry(): 1=A
 pollLastEntry(): 141=D
-After polling: {21=B, 23=C, 25=E}
+after polling: {21=B, 23=C, 25=E}
 headMap(23, true): {21=B, 23=C}
-tailMap(23, true): {23=C, 25=E}
+tailMap(23, false): {25=E}
 descendingMap(): {25=E, 23=C, 21=B}
 ```
 
+### 7.2 Real use cases: range lookup and custom ordering
+
+```java
+import java.util.Comparator;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class TreeMapUseCases {
+    public static void main(String[] args) {
+        // 1. Range lookup: score -> grade with floorEntry
+        TreeMap<Integer, String> grades = new TreeMap<>(Map.of(0, "F", 40, "D", 60, "C", 75, "B", 90, "A"));
+        for (int score : new int[]{82, 40, 39, 100}) {
+            System.out.println(score + " -> " + grades.floorEntry(score).getValue());
+        }
+
+        // 2. Custom comparator: case-insensitive keys
+        TreeMap<String, Integer> ci = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        ci.put("apple", 1);
+        ci.put("Apple", 2);        // compare == 0 -> same key, value replaced, key stays "apple"
+        ci.put("BANANA", 3);
+        System.out.println(ci + " size=" + ci.size() + " get(APPLE)=" + ci.get("APPLE"));
+
+        // 3. Descending keys
+        TreeMap<Integer, String> rev = new TreeMap<>(Comparator.reverseOrder());
+        rev.put(1, "a"); rev.put(3, "c"); rev.put(2, "b");
+        System.out.println(rev);
+
+        // 4. null key
+        try {
+            new TreeMap<String, Integer>().put(null, 1);
+        } catch (NullPointerException e) {
+            System.out.println("TreeMap rejects null keys");
+        }
+    }
+}
+```
+
+**Output**
+```text
+82 -> B
+40 -> D
+39 -> F
+100 -> A
+{apple=2, BANANA=3} size=2 get(APPLE)=2
+{3=c, 2=b, 1=a}
+TreeMap rejects null keys
+```
+
+Other classic `TreeMap` uses: event timelines (`floorKey(timestamp)`), interval booking (check `floorEntry`/`ceilingEntry` for overlap), leaderboards, IP-range lookup.
+
 ---
 
-## 7. The `Set` Interface & Internals (Backed by `Map`)
+## 8. Other Maps
 
-![How HashSet Internally Works](hashset_internals.svg)
-
-### Properties of `Set`:
-1. **Uniqueness:** Cannot contain duplicate elements.
-2. **Null Elements:** Allows at most **one `null` element** in `HashSet` / `LinkedHashSet`. `TreeSet` does not allow `null`.
-3. **No Index Access:** Does not support positional indexing like `list.get(i)`.
-
----
-
-### The Internal Secret of `HashSet`:
-> **💡 Question:** *How does `HashSet` ensure element uniqueness internally?*
-
-* `HashSet` is **a wrapper around `HashMap`**!
-* Inside `HashSet.java`:
-  ```java
-  private transient HashMap<E, Object> map;
-  private static final Object PRESENT = new Object(); // Dummy constant
-
-  public boolean add(E e) {
-      return map.put(e, PRESENT) == null;
-  }
-  ```
-* Every `set.add(element)` call internally performs `map.put(element, PRESENT)`.
-* Since `HashMap` keys are strictly unique, adding an existing element simply overwrites the dummy value and returns `false`!
-
----
-
-### Mathematical Set Operations:
-
-| Operation | Java Method | Description |
+| Map | Key idea | When to use |
 | :--- | :--- | :--- |
-| **Union** | `set1.addAll(set2)` | Combines all elements from both sets (duplicates removed) |
-| **Intersection** | `set1.retainAll(set2)` | Keeps only elements that exist in **both** sets |
-| **Difference** | `set1.removeAll(set2)` | Removes all elements of `set2` from `set1` |
+| `Hashtable` | Legacy (Java 1.0), every method `synchronized`, **no null key or value** | Never in new code; use `ConcurrentHashMap` |
+| `EnumMap<K extends Enum>` | Array indexed by `ordinal()`; iteration in enum order; very fast and compact | Keys are enum constants |
+| `IdentityHashMap` | Compares keys with `==` and `System.identityHashCode`, not `equals` | Object graphs, serialization, tracking visited objects |
+| `WeakHashMap` | Keys held by **weak references**; an entry disappears after its key is garbage collected | Metadata caches keyed by objects you don't own |
+
+```java
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Hashtable;
+import java.util.IdentityHashMap;
+import java.util.Map;
+
+public class OtherMapsDemo {
+    enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
+
+    public static void main(String[] args) {
+        EnumMap<Day, String> plan = new EnumMap<>(Day.class);
+        plan.put(Day.FRI, "deploy");
+        plan.put(Day.MON, "standup");
+        plan.put(Day.WED, "review");
+        System.out.println(plan);                     // {MON=standup, WED=review, FRI=deploy}
+
+        Map<String, Integer> identity = new IdentityHashMap<>();
+        identity.put(new String("key"), 1);
+        identity.put(new String("key"), 2);           // different object -> different key
+        Map<String, Integer> normal = new HashMap<>();
+        normal.put(new String("key"), 1);
+        normal.put(new String("key"), 2);             // equals() -> same key
+        System.out.println(identity.size() + " " + normal.size());   // 2 1
+
+        Hashtable<String, Integer> table = new Hashtable<>();
+        try { table.put(null, 1); }
+        catch (NullPointerException e) { System.out.println("Hashtable: null key -> NPE"); }
+        try { table.put("a", null); }
+        catch (NullPointerException e) { System.out.println("Hashtable: null value -> NPE"); }
+    }
+}
+```
+
+---
+
+## 9. `ConcurrentHashMap` & Thread Safety
+
+![Hashtable vs ConcurrentHashMap](concurrent_hashmap.svg)
+
+**Why plain `HashMap` breaks under threads:** two threads that `put` at once can lose updates, corrupt a bucket during resize (Java 7 could even form an infinite loop), and iterators throw CME. It is simply not designed for it.
+
+**`ConcurrentHashMap` (Java 8+):**
+* **Reads are lock-free** (`volatile` reads of nodes).
+* Writing to an **empty bucket** uses a single **CAS**.
+* Writing to a non-empty bucket **locks only that bucket's head node**, so threads working on different buckets don't block each other. (Java 7 used 16 "segments" instead.)
+* Resizing is done cooperatively by several threads.
+* **No `null` keys or values.** Otherwise `get(k) == null` would be ambiguous (absent, or null?), and you cannot fix that with `containsKey` because another thread may change the map in between.
+* Iterators are **weakly consistent** (never throw CME, may or may not see concurrent updates). `size()` is an estimate under concurrent writes.
+* **Compound actions must use the atomic methods**: `putIfAbsent`, `computeIfAbsent`, `compute`, `merge`. `if (!map.containsKey(k)) map.put(k, v)` is still a race.
+
+```java
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+public class ConcurrentHashMapDemo {
+    public static void main(String[] args) throws InterruptedException {
+        ConcurrentHashMap<String, Integer> hits = new ConcurrentHashMap<>();
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        for (int i = 0; i < 1000; i++) {
+            pool.submit(() -> hits.merge("home", 1, Integer::sum));   // atomic increment
+        }
+        pool.shutdown();
+        pool.awaitTermination(5, TimeUnit.SECONDS);
+        System.out.println(hits);                                     // {home=1000}
+
+        try { hits.put("x", null); }
+        catch (NullPointerException e) { System.out.println("CHM: null value -> NPE"); }
+
+        Set<String> concurrentSet = ConcurrentHashMap.newKeySet();     // thread-safe Set
+        concurrentSet.add("a");
+        System.out.println(concurrentSet);                            // [a]
+    }
+}
+```
+
+With a plain `HashMap` and the same code, the count would usually come out below 1000.
+
+### Thread-safe options
+
+| Need | Wrapper (one lock) | Concurrent (scalable) |
+| :--- | :--- | :--- |
+| `HashMap` | `Collections.synchronizedMap(map)` | **`ConcurrentHashMap`** |
+| `TreeMap` | `Collections.synchronizedSortedMap(map)` | **`ConcurrentSkipListMap`** |
+| `LinkedHashMap` | `Collections.synchronizedMap(new LinkedHashMap<>())` | (none in JDK; use a cache library) |
+| `HashSet` | `Collections.synchronizedSet(set)` | **`ConcurrentHashMap.newKeySet()`** |
+| `TreeSet` | `Collections.synchronizedSortedSet(set)` | **`ConcurrentSkipListSet`** |
+
+> With `synchronizedMap`, you must still hold the lock while iterating: `synchronized (map) { for (...) }`.
+
+---
+
+## 10. `Set` & `HashSet` Internals
+
+![HashSet internals](hashset_internals.svg)
+
+**`Set` properties:** no duplicates (decided by `equals`/`hashCode`, or by the comparator for `TreeSet`), no index access, at most one `null` in `HashSet`/`LinkedHashSet`, none in `TreeSet`.
+
+**`HashSet` is a `HashMap` with dummy values:**
+```java
+private transient HashMap<E, Object> map;
+private static final Object PRESENT = new Object();
+
+public boolean add(E e)          { return map.put(e, PRESENT) == null; }
+public boolean remove(Object o)  { return map.remove(o) == PRESENT; }
+public boolean contains(Object o){ return map.containsKey(o); }
+```
 
 ```java
 import java.util.HashSet;
-import java.util.Set;
-
-public class SetOperationsExample {
-    public static void main(String[] args) {
-        // 1. UNION
-        Set<Integer> set1 = new HashSet<>(Set.of(12, 11, 33, 4));
-        Set<Integer> set2 = new HashSet<>(Set.of(11, 9, 88, 10, 5, 12));
-        set1.addAll(set2);
-        System.out.println("Union: " + set1);
-
-        // 2. INTERSECTION
-        Set<Integer> s1 = new HashSet<>(Set.of(12, 11, 33, 4));
-        Set<Integer> s2 = new HashSet<>(Set.of(11, 9, 88, 10, 5, 12));
-        s1.retainAll(s2);
-        System.out.println("Intersection: " + s1);
-
-        // 3. DIFFERENCE (s1 - s2)
-        Set<Integer> diff1 = new HashSet<>(Set.of(12, 11, 33, 4));
-        Set<Integer> diff2 = new HashSet<>(Set.of(11, 9, 88, 10, 5, 12));
-        diff1.removeAll(diff2);
-        System.out.println("Difference (diff1 - diff2): " + diff1);
-    }
-}
-```
-
-#### Output:
-```text
-Union: [33, 4, 5, 88, 9, 10, 11, 12]
-Intersection: [11, 12]
-Difference (diff1 - diff2): [33, 4]
-```
-
----
-
-## 8. `LinkedHashSet` & `TreeSet`
-
-### 1. `LinkedHashSet`:
-* **Internally Backed By:** `LinkedHashMap<E, Object>`.
-* **Maintains Insertion Order:** Unlike `HashSet`, traversing a `LinkedHashSet` always yields elements in the exact order they were inserted.
-* **Access Order:** `LinkedHashSet` never exposes access order (it is fixed to insertion order).
-
-```java
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
-
-public class LinkedHashSetExample {
-    public static void main(String[] args) {
-        Set<Integer> set = new LinkedHashSet<>();
-        set.add(2);
-        set.add(77);
-        set.add(82);
-        set.add(63);
-        set.add(5);
-
-        // Guaranteed to print in insertion order: [2, 77, 82, 63, 5]
-        System.out.println("LinkedHashSet: " + set);
-    }
-}
-```
-
----
-
-### 2. `TreeSet`:
-* **Internally Backed By:** `NavigableMap<E, Object>` (`TreeMap`).
-* **Sorted Order:** Elements are stored in ascending sorted order according to their natural ordering or a provided `Comparator`.
-* **Complexity:** $O(\log n)$ for `add`, `remove`, `contains`.
-
-```java
 import java.util.TreeSet;
 
-public class TreeSetExample {
+public class SetBasics {
     public static void main(String[] args) {
-        TreeSet<Integer> treeSet = new TreeSet<>();
-        treeSet.add(2);
-        treeSet.add(77);
-        treeSet.add(82);
-        treeSet.add(63);
-        treeSet.add(5);
+        Set<String> s = new HashSet<>();
+        System.out.println(s.add("java"));   // true
+        System.out.println(s.add("java"));   // false (duplicate)
+        System.out.println(s.add(null));     // true
+        System.out.println(s.add(null));     // false
+        System.out.println(s.size());        // 2
 
-        // Automatically sorted: [2, 5, 63, 77, 82]
-        System.out.println("TreeSet (Sorted): " + treeSet);
+        try { Set.of("a", "a"); }
+        catch (IllegalArgumentException e) { System.out.println("Set.of rejects duplicates"); }
+
+        // Removing duplicates from a list: pick the order you need
+        List<Integer> withDups = List.of(5, 3, 5, 1, 3, 9);
+        System.out.println(new LinkedHashSet<>(withDups)); // [5, 3, 1, 9]  first-seen order
+        System.out.println(new TreeSet<>(withDups));       // [1, 3, 5, 9]  sorted
+        System.out.println(new HashSet<>(withDups));       // [1, 3, 5, 9]  bucket order (happens to look sorted)
     }
 }
 ```
 
----
+### 10.1 Set operations
 
-## 9. Thread Safety in Maps & Sets
+![Set operations](set_operations.svg)
 
-* **Non-Thread-Safe Classes:** `HashMap`, `LinkedHashMap`, `TreeMap`, `HashSet`, `LinkedHashSet`, `TreeSet`.
-* If multiple threads concurrently modify a `HashMap` while another thread iterates, it throws `ConcurrentModificationException` (or corrupts bucket pointers in legacy pre-Java 8).
-
-### Thread-Safe Alternatives:
-
-| Standard Collection | Synchronized Wrapper (Legacy) | Modern High-Throughput Concurrent Alternative |
+| Operation | Code | Meaning |
 | :--- | :--- | :--- |
-| `HashMap` | `Collections.synchronizedMap(map)` | **`ConcurrentHashMap<K, V>`** (Lock-striping / CAS) |
-| `LinkedHashMap` | `Collections.synchronizedMap(linkedMap)`| `Collections.synchronizedMap(new LinkedHashMap<>())` |
-| `TreeMap` | `Collections.synchronizedSortedMap(treeMap)`| **`ConcurrentSkipListMap<K, V>`** |
-| `HashSet` | `Collections.synchronizedSet(set)` | **`ConcurrentHashMap.newKeySet()`** |
-| `TreeSet` | `Collections.synchronizedSortedSet(treeSet)`| **`ConcurrentSkipListSet<E>`** |
+| Union | `a.addAll(b)` | Everything in either |
+| Intersection | `a.retainAll(b)` | Only what is in both |
+| Difference | `a.removeAll(b)` | In `a` but not in `b` |
+| Subset test | `a.containsAll(b)` | Is `b` ⊆ `a`? |
+| Symmetric difference | union minus intersection | In exactly one |
 
----
-
-## 10. Master Summary Matrix for Maps & Sets
-
-| Data Structure | Underlying Structure | Order Guarantee | Allows Null Key? | Allows Null Value? | Thread-Safe? | Time Complexity (Avg) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`HashMap`** | Array of Nodes (Linked List + RB Tree) | No order | **Yes (1 max)** | **Yes** | No | $O(1)$ |
-| **`LinkedHashMap`** | Hash Table + Doubly Linked List | Insertion / Access | **Yes (1 max)** | **Yes** | No | $O(1)$ |
-| **`TreeMap`** | Red-Black Tree | Natural / Comparator | **No** | **Yes** | No | $O(\log n)$ |
-| **`Hashtable`** | Hash Table (Synchronized) | No order | **No** | **No** | **Yes** | $O(1)$ (Synchronized) |
-| **`ConcurrentHashMap`**| Segmented / CAS Bucket Nodes | No order | **No** | **No** | **Yes** | $O(1)$ (Lock-Free Read) |
-| **`HashSet`** | Backed by `HashMap` | No order | **Yes (1 max)** | N/A | No | $O(1)$ |
-| **`LinkedHashSet`**| Backed by `LinkedHashMap` | Insertion order | **Yes (1 max)** | N/A | No | $O(1)$ |
-| **`TreeSet`** | Backed by `NavigableMap` (`TreeMap`)| Sorted order | **No** | N/A | No | $O(\log n)$ |
-
----
-
-## 11. 🔥 Interview Question: How Does `HashSet` Maintain Non-Duplicacy (Uniqueness)?
-
-> **Question:** *How does `HashSet` prevent duplicate elements internally in Java? What happens behind the scenes when you call `set.add(element)`?*
-
----
-
-### Direct Answer (Elevator Pitch)
-`HashSet` does not have its own independent hashing or deduplication algorithm. Internally, **`HashSet` is backed by a `HashMap`**. 
-
-When an element is added to a `HashSet`:
-1. The element is stored as the **`Key`** in the internal `HashMap`.
-2. A constant dummy `Object` (`PRESENT`) is stored as the **`Value`**.
-3. Duplicate prevention relies entirely on `HashMap`'s key uniqueness mechanism, which uses **`hashCode()`** to locate the bucket and **`equals()`** (along with `==`) to check for equality.
-4. If an identical key already exists, `map.put()` returns the previous value (`PRESENT`), making `set.add()` return `false` without adding a duplicate.
-
----
-
-### Step-by-Step Internal Mechanism
-
-```
-set.add(element)
-       │
-       ▼
-Calls: map.put(element, PRESENT)
-       │
-       ▼
-Compute 32-bit Hash: hash = (key == null) ? 0 : (h = key.hashCode()) ^ (h >>> 16)
-       │
-       ▼
-Compute Bucket Index: index = (n - 1) & hash
-       │
-       ├─────────────────────────────────────────────┐
-       ▼                                             ▼
-Bucket is Empty (table[index] == null)        Bucket has Existing Node(s)
-       │                                             │
-Insert new Node(hash, element, PRESENT, null)        Traverse List / Red-Black Tree
-       │                                             │
-map.put() returns null                               Check for every node 'p':
-       │                                             if (p.hash == hash && 
-       ▼                                                 ((p.key == key) || (key != null && key.equals(p.key))))
-set.add() returns TRUE (Element added)               │
-                                                     ├───────────────────────┬────────────────────────┐
-                                                     ▼                       ▼                        ▼
-                                            Match Found! (Duplicate)    No Match Found           Treeified Bucket
-                                                     │                       │                        │
-                                            Overwrite value with PRESENT    Attach new Node at tail  Add TreeNode
-                                                     │                       │                        │
-                                            Return previous value (PRESENT)  Return null              Return null
-                                                     │                       │                        │
-                                                     ▼                       ▼                        ▼
-                                            set.add() returns FALSE!        set.add() returns TRUE   set.add() returns TRUE
-                                            (Duplicate Rejected)            (Element Added)          (Element Added)
-```
-
----
-
-### JDK Source Code Breakdown
-
-From `java.util.HashSet`:
-
-```java
-public class HashSet<E> implements Set<E>, Cloneable, java.io.Serializable {
-    // 1. Backing HashMap instance
-    private transient HashMap<E, Object> map;
-
-    // 2. Dummy value associated with every key in the backing Map
-    private static final Object PRESENT = new Object();
-
-    // Constructor creates a standard HashMap
-    public HashSet() {
-        map = new HashMap<>();
-    }
-
-    // 3. The add() method delegates to map.put()
-    public boolean add(E e) {
-        return map.put(e, PRESENT) == null;
-    }
-}
-```
-
-#### How the Return Value Determines Duplication:
-* `map.put(key, value)` contract:
-  * Returns **`null`** if the key was **new** (not present previously).
-  * Returns the **previous associated value** if the key was **already present**.
-* In `HashSet.add(e)`:
-  * If `e` is **new**: `map.put(e, PRESENT)` returns `null`. Then `null == null` evaluates to **`true`** &rarr; Element was added successfully.
-  * If `e` is a **duplicate**: `map.put(e, PRESENT)` returns `PRESENT` (an existing non-null `Object`). Then `PRESENT == null` evaluates to **`false`** &rarr; Element was rejected as duplicate.
-
----
-
-### The 2-Tier Equality Check in `HashMap.putVal()`
-
-Inside `HashMap.putVal()`, Java tests whether a node's key `p.key` is duplicate to the incoming `key` using this exact condition:
-
-```java
-if (p.hash == hash && ((k = p.key) == key || (key != null && key.equals(k))))
-```
-
-1. **Hash Code Comparison (`p.hash == hash`):**
-   * If two objects have different hash codes, they **cannot** be equal.
-   * This is an extremely fast 32-bit integer comparison that eliminates unnecessary `.equals()` invocations.
-2. **Reference / Identity Check (`(k = p.key) == key`):**
-   * If both references point to the exact same memory address (or both are `null`), they are identical without needing `.equals()`.
-3. **Value Equality Check (`key != null && key.equals(k)`):**
-   * If references differ but hash codes match, the `.equals()` method is invoked to check logical equality.
-
----
-
-### Why Must You Override BOTH `equals()` and `hashCode()`?
-
-> **⚠️ Critical Interview Rule:**
-> If you override `equals()`, you **MUST** also override `hashCode()`, and vice-versa. Failing to do so breaks `HashSet`'s non-duplicacy contract!
-
-| Scenario | What Happens | Result in `HashSet` |
-| :--- | :--- | :--- |
-| **Only `equals()` overridden** | Default `Object.hashCode()` returns memory address-based hash codes. Two logically equal objects produce different hash codes. | Objects land in **different buckets**! `HashSet` will fail to detect duplicates and will store both duplicates. |
-| **Only `hashCode()` overridden** | Equal objects land in the same bucket, but default `Object.equals()` uses reference equality (`==`). | The equality check fails unless both are the exact same instance in memory. Logical duplicates are stored! |
-| **Both overridden properly** | Both objects produce the same hash code (same bucket) and `equals()` returns `true`. | **Duplicate is correctly detected and rejected.** |
-
----
-
-### Complete Demonstrating Code
+All of these **mutate** the receiver, so copy first.
 
 ```java
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
-// Custom Class correctly overriding both equals() and hashCode()
-class Student {
-    private final int id;
-    private final String name;
-
-    public Student(int id, String name) {
-        this.id = id;
-        this.name = name;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Student student = (Student) o;
-        return id == student.id && Objects.equals(name, student.name);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name);
-    }
-
-    @Override
-    public String toString() {
-        return "Student{" + "id=" + id + ", name='" + name + "'}";
-    }
-}
-
-public class HashSetNonDuplicacyDemo {
+public class SetOperations {
     public static void main(String[] args) {
-        Set<Student> students = new HashSet<>();
+        Set<Integer> a = Set.of(12, 11, 33, 4);
+        Set<Integer> b = Set.of(11, 9, 88, 10, 5, 12);
 
-        Student s1 = new Student(101, "Alice");
-        Student s2 = new Student(101, "Alice"); // Different object reference, identical data
+        Set<Integer> union = new HashSet<>(a);
+        union.addAll(b);
+        Set<Integer> inter = new HashSet<>(a);
+        inter.retainAll(b);
+        Set<Integer> diff = new HashSet<>(a);
+        diff.removeAll(b);
+        Set<Integer> symDiff = new HashSet<>(union);
+        symDiff.removeAll(inter);
 
-        boolean addedS1 = students.add(s1);
-        boolean addedS2 = students.add(s2);
-
-        System.out.println("Added s1: " + addedS1); // true
-        System.out.println("Added s2: " + addedS2); // false (Rejected as duplicate!)
-        System.out.println("Set size: " + students.size()); // 1
-        System.out.println("Set content: " + students);
+        System.out.println("union:        " + union);
+        System.out.println("intersection: " + inter);
+        System.out.println("difference:   " + diff);
+        System.out.println("symmetric:    " + symDiff);
+        System.out.println("a ⊆ union?    " + union.containsAll(a));
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
-Added s1: true
-Added s2: false
-Set size: 1
-Set content: [Student{id=101, name='Alice'}]
+union:        [33, 4, 5, 88, 9, 10, 11, 12]
+intersection: [11, 12]
+difference:   [33, 4]
+symmetric:    [33, 4, 5, 88, 9, 10]
+a ⊆ union?    true
 ```
 
 ---
 
-### Summary Checklist for Interviews
+## 11. `LinkedHashSet`, `TreeSet`, `EnumSet`
 
-* **Backing Structure:** `HashSet` is an adapter wrapper around a `HashMap`.
-* **Storage Role:** Element is the **Key**; a dummy static constant `PRESENT` (`new Object()`) is the **Value**.
-* **Detection Mechanism:** `map.put(key, PRESENT) == null`.
-* **Uniqueness Criteria:** Equal hash code (`hash == p.hash`) **AND** (`key == p.key || key.equals(p.key)`).
-* **Null Handling:** Allows at most **one `null`** because `HashMap` maps `null` keys to bucket `0` with `hash = 0`. Duplicate `null` calls will simply return `false`.
+### 11.1 `LinkedHashSet`
+* Backed by a `LinkedHashMap`. Iterates in **insertion order** (re-adding an element does not move it). No access-order mode.
+* Perfect for "remove duplicates but keep the original order".
+
+```java
+Set<Integer> set = new LinkedHashSet<>();
+set.add(2); set.add(77); set.add(82); set.add(63); set.add(5); set.add(2);
+System.out.println(set);   // [2, 77, 82, 63, 5]
+```
+
+### 11.2 `TreeSet` (`NavigableSet`)
+* Backed by a `TreeMap`. Sorted, O(log n) operations, no `null`.
+* Same navigation family as `TreeMap`: `first`, `last`, `floor`, `ceiling`, `lower`, `higher`, `headSet`, `tailSet`, `subSet`, `descendingSet`, `pollFirst`, `pollLast`.
+
+```java
+import java.util.List;
+import java.util.TreeSet;
+
+public class TreeSetDemo {
+    public static void main(String[] args) {
+        TreeSet<Integer> ts = new TreeSet<>(List.of(50, 10, 40, 20, 30));
+        System.out.println(ts);                                          // [10, 20, 30, 40, 50]
+        System.out.println(ts.first() + " " + ts.last());                // 10 50
+        System.out.println(ts.floor(35) + " " + ts.ceiling(35));         // 30 40
+        System.out.println(ts.lower(30) + " " + ts.higher(30));          // 20 40
+        System.out.println(ts.headSet(30) + " " + ts.tailSet(30));       // [10, 20] [30, 40, 50]
+        System.out.println(ts.subSet(20, 40));                           // [20, 30]
+        System.out.println(ts.descendingSet());                          // [50, 40, 30, 20, 10]
+        System.out.println(ts.pollFirst() + " " + ts.pollLast() + " " + ts); // 10 50 [20, 30, 40]
+    }
+}
+```
+
+> **Comparator decides duplicates:** `new TreeSet<>(String.CASE_INSENSITIVE_ORDER)` with `"b", "A", "a", "B", "c"` gives `[A, b, c]`. The first spelling wins and later "equal" ones are dropped.
+
+### 11.3 `EnumSet`
+* Stored as a **bit vector** (one `long` for up to 64 constants). Extremely fast and compact; iterates in declaration order.
+* Created with factories, not constructors.
+
+```java
+enum Day { MON, TUE, WED, THU, FRI, SAT, SUN }
+
+EnumSet<Day> weekend = EnumSet.of(Day.SAT, Day.SUN);
+System.out.println(weekend);                            // [SAT, SUN]
+System.out.println(EnumSet.complementOf(weekend));      // [MON, TUE, WED, THU, FRI]
+System.out.println(EnumSet.range(Day.TUE, Day.THU));    // [TUE, WED, THU]
+```
+
+| | `HashSet` | `LinkedHashSet` | `TreeSet` | `EnumSet` |
+| :--- | :---: | :---: | :---: | :---: |
+| Backed by | `HashMap` | `LinkedHashMap` | `TreeMap` | bit vector |
+| Order | none | insertion | sorted | enum order |
+| `add`/`contains` | O(1) | O(1) | O(log n) | O(1) |
+| `null` | 1 | 1 | no | no |
 
 ---
 
-## 12. 🔥 Coding Interview Question: Implement a Custom `HashSet`
+## 12. How `HashSet` Guarantees Uniqueness
 
-> **Interview Question:** *How would you implement a custom `HashSet` from scratch in Java? Explain the design choices for collision handling, dynamic resizing (rehashing), and element uniqueness.*
+> *"What happens behind the scenes when you call `set.add(element)`, and how are duplicates rejected?"*
+
+**Short answer:** `HashSet` has no deduplication logic of its own. `add(e)` calls `map.put(e, PRESENT)` on an internal `HashMap`. The map finds the bucket with `hashCode()`, compares keys with `hash ==` and then `==` / `equals()`. If an equal key exists, `put` returns the old value (`PRESENT`), so `add` returns `false`.
+
+The full path is the same as `HashMap.put` (see the flowchart in [section 4.3](#43-what-put-does-step-by-step)):
+
+1. `hash = h ^ (h >>> 16)`, `index = (n - 1) & hash`.
+2. Empty bucket: new node, `put` returns `null`, so `add` returns **true**.
+3. Otherwise compare each node: `p.hash == hash && (p.key == key || key.equals(p.key))`.
+   * The cheap `int` comparison of hashes filters out almost everything.
+   * `==` short-circuits identical references (and handles `null`).
+   * `equals()` runs only when hashes match.
+4. Match: value overwritten with `PRESENT`, `put` returns `PRESENT`, so `add` returns **false**.
+5. No match: node appended (treeify if needed), `put` returns `null`, so `add` returns **true**.
+
+**Checklist**
+* Element = key, `PRESENT` = shared dummy value.
+* Uniqueness = same hash **and** (`==` or `equals`).
+* Only one `null` (hash 0, bucket 0).
+* Broken or missing `equals`/`hashCode`, or mutating an element after adding it, breaks uniqueness.
 
 ---
 
-### Overview: What Interviewers Are Looking For
+## 13. Coding Question: Implement Your Own `HashSet`
 
-Interviewers typically evaluate:
-1. **Low-Level Data Structure Design:** Array of buckets with linked nodes (Separate Chaining).
-2. **Hash & Index Calculation:** Using `hashCode()`, bit-mixing, and modulo/bitwise masking to find bucket index.
-3. **Uniqueness Check:** Comparing both `hash` and `equals()` (and handling `null` safely).
-4. **Dynamic Resizing & Rehashing:** Doubling capacity and re-distributing nodes when `size > capacity * loadFactor`.
-5. **Time & Space Complexities:** Average $O(1)$ operations, worst case $O(n)$.
+> *"Implement a HashSet from scratch. Explain collision handling, resizing and uniqueness."*
 
----
+What the interviewer is looking for: bucket array + chaining, hash spreading and masking, `hash` + `equals` comparison with null safety, resize at a load factor, and complexity analysis.
 
-### Approach 1: Low-Level Implementation From Scratch (Separate Chaining + Rehashing)
-
-This approach implements a generic `CustomHashSet<E>` **without using any built-in Java collection classes**.
+### Approach 1: from scratch (separate chaining + resizing)
 
 ```java
 import java.util.Arrays;
 import java.util.Objects;
 
-/**
- * A custom implementation of HashSet from scratch using Separate Chaining.
- * Supports: add, contains, remove, size, isEmpty, and dynamic rehashing.
- */
 public class CustomHashSet<E> {
 
-    // 1. Linked list node for collision resolution
     private static class Node<E> {
         final int hash;
         final E data;
@@ -990,321 +1035,476 @@ public class CustomHashSet<E> {
         }
     }
 
-    // Default configuration constants (identical to java.util.HashMap)
-    private static final int DEFAULT_CAPACITY = 16;
-    private static final float DEFAULT_LOAD_FACTOR = 0.75f;
+    private static final int DEFAULT_CAPACITY = 16;          // must stay a power of 2
+    private static final float LOAD_FACTOR = 0.75f;
 
     @SuppressWarnings("unchecked")
-    private Node<E>[] buckets = new Node[DEFAULT_CAPACITY];
-    private int size = 0;
-    private int capacity = DEFAULT_CAPACITY;
-    private final float loadFactor = DEFAULT_LOAD_FACTOR;
+    private Node<E>[] buckets = (Node<E>[]) new Node[DEFAULT_CAPACITY];
+    private int size;
 
-    // =========================================================================
-    // Hashing & Index Helpers
-    // =========================================================================
-
-    /** Computes 32-bit mixed hash code (null maps to hash 0) */
-    private int computeHash(E key) {
+    private static int hash(Object key) {
         if (key == null) return 0;
         int h = key.hashCode();
-        return h ^ (h >>> 16); // XOR upper 16 bits with lower 16 bits
+        return h ^ (h >>> 16);
     }
 
-    /** Maps hash code to valid bucket index [0, capacity - 1] */
-    private int getBucketIndex(int hash) {
-        return (capacity - 1) & hash; // Bitwise AND equivalent to (hash % capacity)
+    private int indexFor(int hash, int length) {
+        return (length - 1) & hash;
     }
 
-    // =========================================================================
-    // Core Public Methods
-    // =========================================================================
-
-    /**
-     * Adds the specified element if not already present.
-     * @return true if added, false if already present (duplicate rejected)
-     */
     public boolean add(E element) {
-        int hash = computeHash(element);
-        int index = getBucketIndex(hash);
-
-        Node<E> head = buckets[index];
-        Node<E> curr = head;
-
-        // 1. Check if element already exists in this bucket chain
-        while (curr != null) {
-            if (curr.hash == hash && Objects.equals(curr.data, element)) {
-                return false; // Duplicate detected! Do not add.
+        int h = hash(element);
+        int i = indexFor(h, buckets.length);
+        for (Node<E> cur = buckets[i]; cur != null; cur = cur.next) {
+            if (cur.hash == h && Objects.equals(cur.data, element)) {
+                return false;                                  // duplicate
             }
-            curr = curr.next;
         }
-
-        // 2. Insert new element at head of bucket chain (O(1) insertion)
-        Node<E> newNode = new Node<>(hash, element, head);
-        buckets[index] = newNode;
-        size++;
-
-        // 3. Check if rehashing threshold is crossed
-        if ((float) size / capacity >= loadFactor) {
+        buckets[i] = new Node<>(h, element, buckets[i]);       // insert at head, O(1)
+        if (++size > buckets.length * LOAD_FACTOR) {
             resize();
         }
-
         return true;
     }
 
-    /**
-     * Checks if the set contains the given element.
-     * @return true if present, false otherwise
-     */
     public boolean contains(Object element) {
-        @SuppressWarnings("unchecked")
-        int hash = computeHash((E) element);
-        int index = getBucketIndex(hash);
-
-        Node<E> curr = buckets[index];
-        while (curr != null) {
-            if (curr.hash == hash && Objects.equals(curr.data, element)) {
-                return true;
-            }
-            curr = curr.next;
+        int h = hash(element);
+        for (Node<E> cur = buckets[indexFor(h, buckets.length)]; cur != null; cur = cur.next) {
+            if (cur.hash == h && Objects.equals(cur.data, element)) return true;
         }
         return false;
     }
 
-    /**
-     * Removes the specified element from the set if present.
-     * @return true if removed, false if element was not in set
-     */
     public boolean remove(Object element) {
-        @SuppressWarnings("unchecked")
-        int hash = computeHash((E) element);
-        int index = getBucketIndex(hash);
-
-        Node<E> curr = buckets[index];
+        int h = hash(element);
+        int i = indexFor(h, buckets.length);
         Node<E> prev = null;
-
-        while (curr != null) {
-            if (curr.hash == hash && Objects.equals(curr.data, element)) {
-                // Unlink node
-                if (prev == null) {
-                    buckets[index] = curr.next; // Head removed
-                } else {
-                    prev.next = curr.next;      // Middle/Tail removed
-                }
+        for (Node<E> cur = buckets[i]; cur != null; prev = cur, cur = cur.next) {
+            if (cur.hash == h && Objects.equals(cur.data, element)) {
+                if (prev == null) buckets[i] = cur.next;
+                else prev.next = cur.next;
                 size--;
                 return true;
             }
-            prev = curr;
-            curr = curr.next;
         }
         return false;
     }
 
-    /** Returns total elements in the set */
-    public int size() {
-        return size;
-    }
+    public int size()        { return size; }
+    public boolean isEmpty() { return size == 0; }
 
-    /** Checks if set is empty */
-    public boolean isEmpty() {
-        return size == 0;
-    }
-
-    /** Clears all elements from the set */
     public void clear() {
         Arrays.fill(buckets, null);
         size = 0;
     }
 
-    // =========================================================================
-    // Dynamic Rehashing
-    // =========================================================================
-
-    /**
-     * Doubles capacity and rehashes all existing nodes into new bucket array.
-     */
     @SuppressWarnings("unchecked")
     private void resize() {
-        int newCapacity = capacity * 2;
-        Node<E>[] newBuckets = new Node[newCapacity];
-
-        // Rehash all existing elements
-        for (int i = 0; i < capacity; i++) {
-            Node<E> curr = buckets[i];
-            while (curr != null) {
-                Node<E> next = curr.next; // Save reference
-
-                // Calculate new index with new capacity
-                int newIndex = (newCapacity - 1) & curr.hash;
-
-                // Prepend to new bucket chain
-                curr.next = newBuckets[newIndex];
-                newBuckets[newIndex] = curr;
-
-                curr = next;
+        Node<E>[] old = buckets;
+        Node<E>[] fresh = (Node<E>[]) new Node[old.length * 2];
+        for (Node<E> head : old) {
+            Node<E> cur = head;
+            while (cur != null) {
+                Node<E> next = cur.next;
+                int j = indexFor(cur.hash, fresh.length);       // reuse the cached hash
+                cur.next = fresh[j];
+                fresh[j] = cur;
+                cur = next;
             }
         }
-
-        this.buckets = newBuckets;
-        this.capacity = newCapacity;
+        buckets = fresh;
     }
-
-    // =========================================================================
-    // String Representation
-    // =========================================================================
 
     @Override
     public String toString() {
-        if (size == 0) return "[]";
         StringBuilder sb = new StringBuilder("[");
-        boolean first = true;
         for (Node<E> head : buckets) {
-            Node<E> curr = head;
-            while (curr != null) {
-                if (!first) sb.append(", ");
-                sb.append(curr.data);
-                first = false;
-                curr = curr.next;
+            for (Node<E> cur = head; cur != null; cur = cur.next) {
+                if (sb.length() > 1) sb.append(", ");
+                sb.append(cur.data);
             }
         }
-        return sb.append("]").toString();
+        return sb.append(']').toString();
     }
 }
 ```
-
----
-
-### Demonstration & Verification Code
 
 ```java
 public class CustomHashSetDemo {
     public static void main(String[] args) {
         CustomHashSet<String> set = new CustomHashSet<>();
 
-        // 1. Basic Additions
-        System.out.println("Add 'Java': " + set.add("Java"));         // true
-        System.out.println("Add 'Python': " + set.add("Python"));     // true
-        System.out.println("Add 'C++': " + set.add("C++"));           // true
-
-        // 2. Duplicate Detection
-        System.out.println("Add 'Java' (Duplicate): " + set.add("Java")); // false!
+        System.out.println("Add 'Java': " + set.add("Java"));
+        System.out.println("Add 'Python': " + set.add("Python"));
+        System.out.println("Add 'C++': " + set.add("C++"));
+        System.out.println("Add 'Java' (Duplicate): " + set.add("Java"));
         System.out.println("Set content: " + set);
-        System.out.println("Size: " + set.size());                     // 3
+        System.out.println("Size: " + set.size());
 
-        // 3. Null Handling
-        System.out.println("\nAdd null: " + set.add(null));            // true
-        System.out.println("Add null (Duplicate): " + set.add(null));  // false
-        System.out.println("Contains null? " + set.contains(null));    // true
+        System.out.println("\nAdd null: " + set.add(null));
+        System.out.println("Add null (Duplicate): " + set.add(null));
+        System.out.println("Contains null? " + set.contains(null));
         System.out.println("Set with null: " + set);
 
-        // 4. Contains Check
-        System.out.println("\nContains 'Python': " + set.contains("Python")); // true
-        System.out.println("Contains 'Ruby': " + set.contains("Ruby"));       // false
+        System.out.println("\nContains 'Python': " + set.contains("Python"));
+        System.out.println("Contains 'Ruby': " + set.contains("Ruby"));
 
-        // 5. Remove Element
-        System.out.println("\nRemove 'Python': " + set.remove("Python"));     // true
-        System.out.println("Remove 'Ruby' (Absent): " + set.remove("Ruby")); // false
+        System.out.println("\nRemove 'Python': " + set.remove("Python"));
+        System.out.println("Remove 'Ruby' (Absent): " + set.remove("Ruby"));
         System.out.println("Set after remove: " + set);
-        System.out.println("Size after remove: " + set.size());               // 3
+        System.out.println("Size after remove: " + set.size());
 
-        // 6. Trigger Dynamic Rehashing
-        System.out.println("\n--- Triggering Dynamic Rehashing ---");
-        for (int i = 1; i <= 20; i++) {
-            set.add("Element_" + i);
-        }
-        System.out.println("Total size after batch insert: " + set.size()); // 23
-        System.out.println("Contains 'Element_15': " + set.contains("Element_15")); // true
+        for (int i = 1; i <= 20; i++) set.add("Element_" + i);   // forces a resize
+        System.out.println("\nSize after batch insert: " + set.size());
+        System.out.println("Contains 'Element_15': " + set.contains("Element_15"));
     }
 }
 ```
 
-#### Output:
+**Output**
 ```text
 Add 'Java': true
 Add 'Python': true
 Add 'C++': true
-Add 'Java' (Duplicate): false!
-Set content: [C++, Python, Java]
+Add 'Java' (Duplicate): false
+Set content: [Java, C++, Python]
 Size: 3
 
 Add null: true
 Add null (Duplicate): false
 Contains null? true
-Set with null: [null, C++, Python, Java]
+Set with null: [null, Java, C++, Python]
 
 Contains 'Python': true
 Contains 'Ruby': false
 
 Remove 'Python': true
 Remove 'Ruby' (Absent): false
-Set after remove: [null, C++, Java]
+Set after remove: [null, Java, C++]
 Size after remove: 3
 
---- Triggering Dynamic Rehashing ---
-Total size after batch insert: 23
+Size after batch insert: 23
 Contains 'Element_15': true
 ```
 
----
+**Follow-ups to be ready for:** add an `Iterator` (walk buckets, track the current node), make it generic over load factor, treeify long chains, make it thread-safe (lock striping), and explain why the capacity must be a power of two (so `&` can replace `%`).
 
-### Approach 2: JDK-Style Wrapper (Delegating to a `HashMap`)
-
-If the interviewer specifically asks: *"How would you implement it the way Java's JDK implements `java.util.HashSet`?"*:
+### Approach 2: the JDK way (wrap a `HashMap`)
 
 ```java
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-public class JdkStyleCustomHashSet<E> implements Iterable<E> {
-    // 1. Backing Map
-    private final Map<E, Object> map;
-
-    // 2. Dummy value associated with every key
+public class JdkStyleHashSet<E> implements Iterable<E> {
     private static final Object PRESENT = new Object();
+    private final Map<E, Object> map = new HashMap<>();
 
-    public JdkStyleCustomHashSet() {
-        this.map = new HashMap<>();
-    }
-
-    public boolean add(E element) {
-        return map.put(element, PRESENT) == null;
-    }
-
-    public boolean remove(Object element) {
-        return map.remove(element) == PRESENT;
-    }
-
-    public boolean contains(Object element) {
-        return map.containsKey(element);
-    }
-
-    public int size() {
-        return map.size();
-    }
-
-    public boolean isEmpty() {
-        return map.isEmpty();
-    }
-
-    public void clear() {
-        map.clear();
-    }
+    public boolean add(E e)           { return map.put(e, PRESENT) == null; }
+    public boolean remove(Object o)   { return map.remove(o) == PRESENT; }
+    public boolean contains(Object o) { return map.containsKey(o); }
+    public int size()                 { return map.size(); }
+    public boolean isEmpty()          { return map.isEmpty(); }
+    public void clear()               { map.clear(); }
 
     @Override
-    public Iterator<E> iterator() {
-        return map.keySet().iterator();
-    }
+    public Iterator<E> iterator()     { return map.keySet().iterator(); }
 }
 ```
 
+| Operation | Average | Worst (all keys collide) |
+| :--- | :---: | :---: |
+| `add` / `contains` / `remove` | O(1) | O(n) with chaining (O(log n) if treeified like the JDK) |
+| `resize` | O(n), amortized O(1) per add | O(n) |
+| Space | O(n + capacity) | |
+
 ---
 
-### Complexity Comparison
+## 14. Master Summary & Complexity Cheat Sheet
 
-| Operation | Average Case | Worst Case (Heavy Collisions) | Space Complexity |
+| Structure | Backed by | Order | Null key | Null value | Thread-safe | get/put/contains |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| `HashMap` | Buckets + list / RB tree | none | 1 | yes | no | O(1) avg |
+| `LinkedHashMap` | `HashMap` + doubly linked list | insertion / access | 1 | yes | no | O(1) avg |
+| `TreeMap` | Red-black tree | sorted | no | yes | no | O(log n) |
+| `Hashtable` | Synchronized buckets | none | no | no | yes (1 lock) | O(1) avg |
+| `ConcurrentHashMap` | Buckets + CAS / bucket locks | none | no | no | yes | O(1) avg |
+| `ConcurrentSkipListMap` | Skip list | sorted | no | no | yes | O(log n) |
+| `EnumMap` | Array by ordinal | enum order | no | yes | no | O(1) |
+| `HashSet` | `HashMap` | none | 1 | n/a | no | O(1) avg |
+| `LinkedHashSet` | `LinkedHashMap` | insertion | 1 | n/a | no | O(1) avg |
+| `TreeSet` | `TreeMap` | sorted | no | n/a | no | O(log n) |
+| `EnumSet` | Bit vector | enum order | no | n/a | no | O(1) |
+
+---
+
+## 15. Which One Should I Pick?
+
+![Which Map or Set to choose](choose_map_set.svg)
+
+* Default: **`HashMap`** / **`HashSet`**.
+* Need sorted keys, min/max, or "closest key": **`TreeMap`** / **`TreeSet`**.
+* Need predictable insertion order, or an LRU cache: **`LinkedHashMap`** / **`LinkedHashSet`**.
+* Enum keys: **`EnumMap`** / **`EnumSet`**.
+* Shared between threads: **`ConcurrentHashMap`**, `ConcurrentSkipListMap`, `ConcurrentHashMap.newKeySet()`. Never `Hashtable`.
+* Fixed constant data: `Map.of` / `Set.of`.
+
+---
+
+## 16. Interview Questions (by collection)
+
+### 16.1 `Map` basics
+
+**Q1. Why doesn't `Map` extend `Collection`?**
+A collection holds single elements, a map holds key-value pairs. `add(E)` and `iterator()` have no single meaning for pairs, so the map exposes `keySet()`, `values()` and `entrySet()` views instead.
+
+**Q2. What does `put()` return?**
+The previous value for that key, or `null` if the key was absent (or was mapped to `null`).
+
+**Q3. `get(k)` returned `null`. Is the key absent?**
+Not necessarily: the key may be mapped to `null`. Use `containsKey(k)`. Likewise `getOrDefault(k, d)` returns `null`, not `d`, when the key exists with a `null` value.
+
+**Q4. `entrySet()` vs `keySet()` for iteration?**
+`entrySet()` gives key and value together. `keySet()` + `get()` performs an extra hash lookup per key.
+
+**Q5. How do you remove entries while iterating?**
+`iterator.remove()`, or `map.entrySet().removeIf(...)` / `map.values().removeIf(...)`. Calling `map.remove()` inside a for-each throws `ConcurrentModificationException`.
+
+**Q6. `putIfAbsent` vs `computeIfAbsent`?**
+`putIfAbsent(k, v)` always evaluates `v` (even if unused). `computeIfAbsent(k, fn)` calls `fn` only when needed, so it is the right choice for expensive values or "map of lists".
+
+**Q7. How do you count frequencies in one line?**
+`map.merge(word, 1, Integer::sum)`, or with streams `Collectors.groupingBy(w -> w, Collectors.counting())`.
+
+**Q8. How do you sort a map by value?**
+`map.entrySet().stream().sorted(Map.Entry.comparingByValue()).toList()`, or collect into a `LinkedHashMap` to keep the sorted order. A `TreeMap` only sorts by key.
+
+### 16.2 `HashMap` internals
+
+**Q9. Explain how `HashMap` works internally.**
+An array of buckets. `put` computes `hash = h ^ (h >>> 16)`, index `(n - 1) & hash`, then either places a node in an empty bucket or walks the chain comparing `hash` and `equals`: replace on match, append otherwise. When `size > capacity × 0.75` the table doubles. Chains of 8+ become red-black trees once capacity ≥ 64.
+
+**Q10. Why is the capacity always a power of two?**
+So `index = (n - 1) & hash` works as a fast replacement for `hash % n`, and so resizing can split each bucket by checking a single bit (`hash & oldCap`).
+
+**Q11. Why `h ^ (h >>> 16)`?**
+The index only uses the low bits. Mixing the high half into the low half spreads keys whose hash codes differ only in high bits (common for some `hashCode` implementations).
+
+**Q12. What is the load factor, and what if you change it?**
+`0.75` balances space and time. Lower means fewer collisions but more memory and more frequent resizes; higher means less memory but longer chains.
+
+**Q13. When does a bucket become a tree, and why both 8 and 6?**
+At 8 nodes (and table ≥ 64; otherwise it resizes instead). It turns back into a list at 6. The gap avoids flipping back and forth when the size hovers around one value. Treeification protects against bad hash codes and hash-flooding attacks: O(log n) instead of O(n).
+
+**Q14. What happens during resize?**
+A table twice as large is allocated. Each node goes to either the same index or `index + oldCap`, based on `hash & oldCap`. No `hashCode()` calls are repeated (the hash is cached in the node).
+
+**Q15. Time complexity of `get`/`put`?**
+O(1) average; O(log n) worst case with treeified buckets in Java 8+ (O(n) in Java 7 and earlier). Resize makes `put` amortized O(1).
+
+**Q16. Can `HashMap` have a `null` key?**
+Yes, exactly one, stored in bucket 0 with hash 0. Any number of `null` values.
+
+**Q17. What happens if you use a mutable object as a key and change it?**
+Its hash changes, but the node stays in the old bucket. `get` looks in the new bucket and returns `null`; the entry is effectively lost (a memory leak). Use immutable keys.
+
+**Q18. Why is `String` a good `HashMap` key?**
+It is immutable, its `hashCode()` is cached after the first call, and `equals`/`hashCode` are correctly implemented.
+
+**Q19. Is `HashMap` iteration order stable?**
+No guarantee. It depends on hash codes and capacity and can change after a resize or between Java versions. Use `LinkedHashMap` or `TreeMap` when order matters.
+
+**Q20. What does `new HashMap<>(10)` allocate?**
+Nothing until the first `put`; then 16 buckets (10 rounded up to a power of two) with threshold 12.
+
+### 16.3 `equals` / `hashCode`
+
+**Q21. State the contract.**
+Equal objects must have equal hash codes. Equal hash codes do not imply equal objects. Hash codes must be stable while the relevant fields don't change.
+
+**Q22. What breaks if you override only `equals()`?**
+Logically equal objects get different identity hash codes, land in different buckets, and `HashSet`/`HashMap` store duplicates. Overriding only `hashCode()` breaks too: same bucket, but `==` comparison.
+
+**Q23. Can two unequal objects have the same hash code?**
+Yes, that is a collision (`"FB"` and `"Ea"`). It only costs performance, not correctness.
+
+**Q24. What does a constant `hashCode()` (say `return 1;`) do?**
+It is legal but every key goes to one bucket: O(n) lists in Java 7, a single O(log n) tree in Java 8+ (if keys are `Comparable`; otherwise it is still slow).
+
+### 16.4 `LinkedHashMap` & `TreeMap`
+
+**Q25. How does `LinkedHashMap` keep order?**
+Every entry also has `before`/`after` pointers forming a doubly linked list. Iteration walks the list, not the buckets.
+
+**Q26. How do you build an LRU cache with the JDK?**
+Extend `LinkedHashMap` with `accessOrder = true` and override `removeEldestEntry` to return `size() > capacity` (section 6.1).
+
+**Q27. `HashMap` vs `TreeMap`?**
+`HashMap`: O(1) average, no order, one null key allowed, needs `equals`/`hashCode`. `TreeMap`: O(log n), sorted, navigation methods, no null keys, needs `Comparable` or a `Comparator`.
+
+**Q28. Does `TreeMap` use `equals()`?**
+No. It uses `compareTo`/`compare`. If the comparator says two keys are equal (returns 0) they are the same key, even if `equals()` disagrees. Keep comparators consistent with `equals`.
+
+**Q29. `floorKey` vs `lowerKey`, `ceilingKey` vs `higherKey`?**
+Floor ≤, lower <, ceiling ≥, higher >. All return `null` if no such key exists.
+
+**Q30. Which data structure is behind `TreeMap`, and why not a plain BST?**
+A red-black tree. A plain BST degrades to a linked list (O(n)) on sorted input; red-black balancing keeps the height O(log n).
+
+### 16.5 Concurrency
+
+**Q31. `HashMap` vs `Hashtable` vs `ConcurrentHashMap`?**
+
+| | `HashMap` | `Hashtable` | `ConcurrentHashMap` |
 | :--- | :--- | :--- | :--- |
-| **`add(e)`** | $O(1)$ | $O(n)$ without treeification | $O(n)$ |
-| **`contains(e)`**| $O(1)$ | $O(n)$ | $O(1)$ |
-| **`remove(e)`** | $O(1)$ | $O(n)$ | $O(1)$ |
-| **Rehashing** | $O(n)$ (amortized $O(1)$) | $O(n)$ | $O(n)$ during reallocation |
+| Thread-safe | No | Yes, one lock | Yes, CAS + per-bucket locks |
+| Null key/value | 1 / many | No / No | No / No |
+| Iterator | Fail-fast | Fail-fast (Enumeration is not) | Weakly consistent |
+| Performance under contention | n/a | Poor | Excellent |
+
+**Q32. Why does `ConcurrentHashMap` forbid `null`?**
+In a concurrent map you cannot tell "absent" from "mapped to null" by calling `containsKey` afterwards, because another thread may change the map in between. Banning `null` makes `get() == null` mean "absent".
+
+**Q33. Is `map.get(k) + 1` then `map.put(k, ...)` safe on a `ConcurrentHashMap`?**
+No. Each call is atomic but the pair is not; updates can be lost. Use `merge`, `compute` or `computeIfAbsent`.
+
+**Q34. How did `ConcurrentHashMap` change in Java 8?**
+Java 7 used 16 `Segment` locks (each a mini hash table). Java 8 removed segments: CAS for empty buckets, `synchronized` on the bucket's first node otherwise, red-black trees for long chains, and cooperative resizing.
+
+**Q35. `Collections.synchronizedMap` vs `ConcurrentHashMap`?**
+The wrapper locks the whole map on every call and requires manual locking while iterating. `ConcurrentHashMap` allows concurrent reads and writes to different buckets and its iterators never throw CME.
+
+### 16.6 Sets
+
+**Q36. How does `HashSet` prevent duplicates?**
+It stores elements as keys of an internal `HashMap` with a dummy value. `add` returns `map.put(e, PRESENT) == null` (section 12).
+
+**Q37. `HashSet` vs `LinkedHashSet` vs `TreeSet`?**
+No order with O(1); insertion order with O(1) and a little more memory; sorted with O(log n), no null, navigation methods.
+
+**Q38. Why can't `TreeSet` contain `null`?**
+It must compare elements; `null.compareTo(...)` throws NPE. (A custom comparator that handles nulls can allow it, but that is unusual.)
+
+**Q39. How do you remove duplicates from a list but keep the order?**
+`new ArrayList<>(new LinkedHashSet<>(list))` or `list.stream().distinct().toList()`.
+
+**Q40. What happens if you modify an object after adding it to a `HashSet`?**
+Same as the mutable-key problem: `contains` and `remove` may fail and a duplicate can be added.
+
+**Q41. What is special about `EnumSet` and `EnumMap`?**
+They use the enum's ordinal: `EnumSet` is a bit vector, `EnumMap` is an array. Both are much faster and smaller than the hash-based versions and iterate in declaration order.
+
+**Q42. `Set.of` vs `new HashSet<>(...)`?**
+`Set.of` is immutable, rejects `null` and **throws `IllegalArgumentException` on duplicate arguments**, and its iteration order varies between runs.
+
+---
+
+## 17. Predict-the-Output Drills
+
+Try each one before reading the answer.
+
+**Drill 1**
+```java
+Map<String, Integer> m = new HashMap<>();
+System.out.println(m.put("a", 1));
+System.out.println(m.put("a", 2));
+System.out.println(m);
+```
+**Answer:** `null`, `1`, `{a=2}`. `put` returns the previous value.
+
+**Drill 2**
+```java
+Set<int[]> arrays = new HashSet<>();
+arrays.add(new int[]{1});
+arrays.add(new int[]{1});
+Set<List<Integer>> lists = new HashSet<>();
+lists.add(List.of(1));
+lists.add(List.of(1));
+System.out.println(arrays.size() + " " + lists.size());
+```
+**Answer:** `2 1`. Arrays use identity `equals`/`hashCode`; lists compare contents.
+
+**Drill 3**
+```java
+Set<Short> s = new HashSet<>();
+for (short i = 0; i < 100; i++) {
+    s.add(i);
+    s.remove(i - 1);
+}
+System.out.println(s.size());
+```
+**Answer:** `100`. `i - 1` is an `int`, boxed to `Integer`, which never equals a `Short`, so nothing is removed.
+
+**Drill 4**
+```java
+Map<String, Integer> m = Map.of("1", 1);
+System.out.println(m.get(1));
+```
+**Answer:** `null`. `get(Object)` compiles with an `Integer`, which never equals the `String` key `"1"`.
+
+**Drill 5**
+```java
+TreeSet<String> ts = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+ts.addAll(List.of("b", "A", "a", "B", "c"));
+System.out.println(ts);
+```
+**Answer:** `[A, b, c]`. The comparator treats `a`/`A` and `b`/`B` as equal; the first one added stays.
+
+**Drill 6**
+```java
+List<Integer> key = new ArrayList<>(List.of(1));
+Map<List<Integer>, String> map = new HashMap<>();
+map.put(key, "v");
+key.add(2);
+System.out.println(map.get(key) + " " + map.get(List.of(1)));
+```
+**Answer:** `null null`. The key's hash changed, so lookups miss (mutable-key trap).
+
+**Drill 7**
+```java
+Map<String, Integer> m = new HashMap<>();
+m.put("k", null);
+System.out.println(m.get("k") + " " + m.containsKey("k") + " " + m.getOrDefault("k", 5));
+```
+**Answer:** `null true null`. The key exists, so `getOrDefault` returns the stored `null`, not 5.
+
+**Drill 8**
+```java
+Map<Integer, String> m = new HashMap<>();
+for (int x : new int[]{100, 33, 17, 3}) m.put(x, "v");
+System.out.println(m.keySet());
+```
+**Answer:** `[33, 17, 3, 100]`. Buckets: 33 → 1, 17 → 1 (chained after 33), 3 → 3, 100 → 4.
+
+**Drill 9**
+```java
+LinkedHashMap<String, Integer> lru = new LinkedHashMap<>(16, 0.75f, true);
+lru.put("a", 1); lru.put("b", 2); lru.put("c", 3);
+lru.put("a", 10);
+System.out.println(lru);
+```
+**Answer:** `{b=2, c=3, a=10}`. In access-order mode a `put` on an existing key counts as an access. (With the default insertion order it would print `{a=10, b=2, c=3}`.)
+
+**Drill 10**
+```java
+Map<String, Integer> id = new IdentityHashMap<>();
+id.put(new String("key"), 1);
+id.put(new String("key"), 2);
+System.out.println(id.size());
+```
+**Answer:** `2`. `IdentityHashMap` compares keys with `==`.
+
+**Drill 11**
+```java
+Map<Integer, String> m = new HashMap<>(Map.of(1, "a", 2, "b", 3, "c"));
+for (Integer k : m.keySet()) {
+    if (k == 1) m.remove(k);
+}
+```
+**Answer:** `ConcurrentModificationException`. Use `m.keySet().removeIf(k -> k == 1)`.
+
+**Drill 12**
+```java
+Set<String> s = Set.of("a", "a");
+```
+**Answer:** `IllegalArgumentException: duplicate element: a`. `Set.of` / `Map.of` reject duplicates instead of silently ignoring them.

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480"><rect width="1120" height="480" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Generic class: one template, many types</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Type checks move from runtime to compile time</text>
+<polygon points="40.5,100.9 370.5,100.8 369.2,250.2 39.9,249.5" fill="#ff8787" opacity="0.16"/>
+<path d="M38.4,99.2 Q223.5,100.2 372.9,99.3" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.2,99.5 Q178.2,99.3 369.4,100.1" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M370.2,98.9 Q368.8,189.6 370.2,251.5" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370.8,100.0 Q369.2,163.7 370.5,250.3" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M370.5,249.2 Q210.1,248.9 39.8,249.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.3,250.4 Q187.6,248.5 40.4,250.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.9,250.8 Q39.2,177.9 40.5,97.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.1,250.0 Q40.4,164.6 39.3,100.6" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="205.0" y="147.1" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Print (Object)</text>
+<text x="205.0" y="172.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Object value;</text>
+<text x="205.0" y="188.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">setValue(Object v)</text>
+<text x="205.0" y="205.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Object getValue()</text>
+<text x="205.0" y="222.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">→ cast on every read</text>
+<polygon points="400.1,99.5 730.6,99.4 729.7,250.7 400.3,250.6" fill="#69db7c" opacity="0.16"/>
+<path d="M400.0,99.9 Q552.0,99.3 732.1,100.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.6,99.9 Q538.9,101.6 729.2,100.4" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M730.0,98.6 Q729.7,172.3 730.8,251.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M729.6,100.5 Q729.4,188.8 729.1,249.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M730.6,250.2 Q551.9,252.1 397.6,249.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.8,249.6 Q539.8,248.7 400.5,250.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M399.4,251.8 Q399.5,168.4 399.4,99.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.9,249.7 Q399.8,188.0 399.9,100.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="565.0" y="147.1" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Print&lt;T&gt;</text>
+<text x="565.0" y="172.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">T value;</text>
+<text x="565.0" y="188.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">setValue(T v)</text>
+<text x="565.0" y="205.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">T getValue()</text>
+<text x="565.0" y="222.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">→ no casts</text>
+<path d="M374.0,175.0 Q384.3,174.3 396.0,175.0" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M395.6,174.8 Q392.6,172.6 390.1,171.0" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M396.8,174.7 Q392.0,177.1 388.0,178.4" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="799.4,99.5 1080.0,99.4 1079.1,170.7 800.3,169.0" fill="#74c0fc" opacity="0.16"/>
+<path d="M799.9,99.8 Q919.0,100.9 1082.0,100.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800.0,100.3 Q956.9,99.8 1080.0,100.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1080.2,99.1 Q1080.1,132.6 1079.7,172.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.8,99.5 Q1079.7,133.3 1079.2,170.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1081.0,169.5 Q920.4,168.7 797.1,170.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.4,169.9 Q953.3,169.9 799.2,170.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M800.7,171.3 Q800.4,141.3 799.5,100.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800.2,170.7 Q800.0,141.8 800.3,100.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="940.0" y="126.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Print&lt;Integer&gt;</text>
+<text x="940.0" y="147.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">setValue(1) ✔</text>
+<text x="940.0" y="161.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">setValue("hi") ✘ compile error</text>
+<path d="M734.0,175.0 Q764.3,155.2 796.0,135.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M796.9,134.3 Q792.1,135.3 787.7,136.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795.3,135.7 Q793.4,139.0 790.9,142.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="800.4,185.3 1079.4,184.4 1079.3,256.0 799.9,254.4" fill="#74c0fc" opacity="0.16"/>
+<path d="M798.3,184.9 Q956.9,185.2 1079.6,185.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800.6,185.5 Q938.0,185.6 1079.2,184.9" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1079.1,183.5 Q1080.4,214.3 1080.0,255.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.8,184.2 Q1080.5,216.5 1080.9,255.9" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1081.0,255.1 Q946.7,256.2 799.1,254.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.9,254.5 Q914.5,254.0 799.2,254.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M799.3,257.9 Q799.8,214.4 800.1,183.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800.1,254.4 Q800.2,214.3 799.5,185.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="940.0" y="210.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Print&lt;String&gt;</text>
+<text x="940.0" y="232.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">setValue("hi") ✔</text>
+<text x="940.0" y="246.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Integer x = get() ✘</text>
+<path d="M734.0,175.0 Q765.1,198.0 796.0,220.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795.2,219.8 Q794.3,216.6 791.8,212.6" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M795.9,220.0 Q792.5,219.1 787.6,218.1" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="310.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">T is a type parameter: replace it with any REFERENCE type (Integer, not int)</text>
+<text x="560" y="345.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">Print&lt;Integer&gt; p = new Print&lt;&gt;();     // diamond &lt;&gt; infers Integer</text>
+<text x="560" y="380.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">Print raw = new Print();   // raw type: behaves like Object, compiler warns</text>
+<text x="560" y="430.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">naming convention: T type · E element · K key · V value · N number</text></svg>

@@ -1,792 +1,897 @@
-## What is a Stream?
+# Java Streams (Java 8+)
 
-### Stream vs Traditional Loop (Mental Model)
+> **Scope of this page:** what a stream is, the three parts of a pipeline, creating streams, intermediate and terminal operations, laziness and execution order, primitive streams, `Collectors` (grouping, partitioning, toMap…), streams over maps, parallel streams, common pitfalls, interview questions and practice problems.
+> Lambdas and method references: **`036 method reference`**. `Optional`: **`035`**. Fork-Join pool: **`028 other pools`**.
 
-A **Stream** is not a data structure (like `List` or `Set`) that stores elements; it is a pipeline of computational steps to process data on-demand.
-
-| Feature | Traditional Loop (`for` / `while`) | Java Stream (`stream()`) |
-|---|---|---|
-| **Paradigm** | **Imperative** ("HOW"): You write every step explicitly (initialization, conditions, index increments, manual accumulation). | **Declarative / Functional** ("WHAT"): You specify what transformations you want (`.filter()`, `.map()`, `.count()`), and Java handles execution. |
-| **Iteration** | **External Iteration**: Client code explicitly controls the loop and pulls elements one by one using indices or iterators. | **Internal Iteration**: The Stream API manages traversal internally behind the scenes, enabling JVM optimizations. |
-| **Execution** | **Eager**: Every statement and loop runs immediately step-by-step. | **Lazy**: Intermediate operations do not execute until a terminal operation triggers the pipeline. |
-| **Data Mutation** | **Often Mutable**: Typically relies on mutating external variables or collections (e.g., `count++`, `tempList.add()`). | **Non-Mutating / Pure**: Never modifies the underlying collection; always leaves the original data intact. |
-| **Optimization** | **Manual**: Multiple filtering/mapping stages often require multiple loops or temporary collections in memory. | **Pipelined (Loop Fusion)**: Chained operations are fused into a single traversal pass with short-circuit support (e.g., `findFirst()`, `limit()`). |
-| **Parallelism** | **Difficult**: Requires manual multi-threading, `ExecutorService`, locks, and synchronization to avoid race conditions. | **Effortless**: Can leverage multi-core processors simply by switching from `.stream()` to `.parallelStream()`. |
-
-### The Pipeline Concept
-
-- We can consider a Stream as a **pipeline**, through which our collection elements pass.
-- While elements pass through the pipeline, various operations are performed on them — sorting, filtering, etc.
-- Useful when dealing with **bulk processing** (and it can do **parallel processing**).
-- Data enters the pipeline and passes through various filters. The real power can be seen here.
-- A Stream has **3 parts**.
-
----
-
-## The 3 Parts of a Stream
-
-```
-Collection
-    │
-    │ Step 1
-    ▼
-Create Stream
-    │
-    │ Step 2
-    ▼
-Intermediate Operations
-    │
-    │ Step 3
-    ▼
-Terminal Operations  →  Output
-```
-
-**Step 1 — Create Stream**
-Streams are created from the data source, like a Collection or an Array etc.
-
-**Step 2 — Intermediate Operations**
-Operations like `filter()`, `sorted()`, `map()`, `distinct()` etc. are used.
-- These operations transform the stream into *another stream*, so more operations can be chained on top of it.
-- These are **Lazy** in nature — they get executed only when a terminal operation is invoked.
-
-**Step 3 — Terminal Operations**
-Operations like `collect()`, `reduce()`, `count()` etc. are used.
-- These operations **trigger** the processing of the stream.
-- They produce the output. After a terminal operation is used, no more operations can be performed — the stream **closes**.
-- Only **one** terminal operation is allowed per stream.
-
-**Key rule:** after a terminal operation runs, you get a new result/collection. **The old collection is never touched at all.**
+### Contents
+1. [What is a stream?](#1-what-is-a-stream)
+2. [The three parts of a stream](#2-the-three-parts-of-a-stream)
+3. [Creating streams](#3-creating-streams)
+4. [Intermediate operations](#4-intermediate-operations)
+5. [Laziness and execution order](#5-laziness-and-execution-order)
+6. [Terminal operations](#6-terminal-operations)
+7. [A stream can be used only once](#7-a-stream-can-be-used-only-once)
+8. [Primitive streams](#8-primitive-streams-intstream-longstream-doublestream)
+9. [Collectors](#9-collectors)
+10. [Streams and maps](#10-streams-and-maps)
+11. [Parallel streams](#11-parallel-streams)
+12. [Pitfalls](#12-pitfalls)
+13. [Cheat sheet](#13-cheat-sheet)
+14. [Interview questions](#14-interview-questions)
+15. [Practice problems (with solutions)](#15-practice-problems-with-solutions)
 
 ---
 
-## Example: For-Loop vs Stream
+## 1. What is a Stream?
 
-**Without Stream (traditional for-loop):**
+* A stream is **not a data structure**: it stores nothing. It is a **pipeline of operations** that elements flow through, computed on demand.
+* It **never modifies its source**; it produces a new result.
+* It's ideal for **bulk processing** (filter, transform, sort, aggregate) and can run in **parallel**.
+
+![Loop vs stream](loop_vs_stream.svg)
+
+| | Traditional loop | Stream |
+| :--- | :--- | :--- |
+| Style | **Imperative**: you write HOW (index, condition, counter) | **Declarative**: you say WHAT (`filter`, `map`, `count`) |
+| Iteration | **External**: your code pulls each element | **Internal**: the library drives traversal |
+| Execution | Eager, statement by statement | **Lazy**: nothing runs until a terminal operation |
+| State | Usually mutates variables (`count++`, `list.add`) | No shared mutable state; source untouched |
+| Multiple steps | Several loops or temp collections | **Fused** into one pass, can short-circuit |
+| Parallelism | Threads, locks by hand | `.parallelStream()` (with care, section 11) |
+
 ```java
-List<Integer> salaryList = new ArrayList<>();
-salaryList.add(3000);
-salaryList.add(4100);
-salaryList.add(9000);
-salaryList.add(1000);
-salaryList.add(3500);
+import java.util.List;
 
-int count = 0;
-for (Integer salary : salaryList) {
-    if (salary > 3000) {
-        count++;
+public class LoopVsStream {
+    public static void main(String[] args) {
+        List<Integer> salaryList = List.of(3000, 4100, 9000, 1000, 3500);
+
+        int count = 0;                                  // loop: how
+        for (Integer salary : salaryList) {
+            if (salary > 3000) count++;
+        }
+        System.out.println("loop:   " + count);
+
+        long output = salaryList.stream()               // stream: what
+                .filter(sal -> sal > 3000)
+                .count();
+        System.out.println("stream: " + output);
     }
 }
-System.out.println("Total Employee with salary > 3000: " + count);
 ```
 
-**Using Stream:**
-```java
-List<Integer> salaryList = new ArrayList<>();
-salaryList.add(3000);
-salaryList.add(4100);
-salaryList.add(9000);
-salaryList.add(1000);
-salaryList.add(3500);
-
-long output = salaryList.stream().filter((Integer sal) -> sal > 3000).count();
-System.out.println("Total Employee with salary > 3000: " + output);
-```
-
-`.stream()` creates a Stream. `.filter()` is intermediate, `.count()` is terminal.
-
-**Output (both):**
-```
-Total Employee with salary > 3000: 3
+**Output**
+```text
+loop:   3
+stream: 3
 ```
 
 ---
 
-## 5 Ways to Create a Stream
+## 2. The Three Parts of a Stream
 
-**1. From a Collection**
-```java
-List<Integer> salaryList = Arrays.asList(3000, 4100, 9000, 1000, 3500);
-Stream<Integer> streamFromIntegerList = salaryList.stream();
-```
+![Stream pipeline](stream_pipeline.svg)
 
-**2. From an Array**
-```java
-Integer[] salaryArray = {3000, 4100, 9000, 1000, 3500};
-Stream<Integer> streamFromIntegerArray = Arrays.stream(salaryArray);
-```
-
-**3. From a Static Method — `Stream.of()`**
-```java
-Stream<Integer> streamFromStaticMethod = Stream.of(1000, 3500, 4000, 9000);
-```
-`Stream.of()` takes variable arguments — you can pass any number of values directly.
-
-**4. From a Stream Builder** (Builder Pattern — values fed one at a time)
-```java
-Stream.Builder<Integer> streamBuilder = Stream.builder();
-streamBuilder.add(1000).add(9000).add(3500);
-
-Stream<Integer> streamFromStreamBuilder = streamBuilder.build();
-```
-
-**5. From `Stream.iterate()`** (works like a for-loop; needs a starting/seed value and a limit or it will run forever)
-```java
-Stream<Integer> streamFromIterate = Stream.iterate(1000, (Integer n) -> n + 5000).limit(5);
-```
-- `1000` is the **seed** (initial value)
-- `n -> n + 5000` is how each next value is generated
-- `.limit(5)` is the **max count** — without it the stream is infinite
-
-#####  Output: `[1000, 6000, 11000, 16000, 21000]`
-
-## Why
-
-```java
-Stream<Integer> streamFromIterate = Stream.iterate(1000, (Integer n) -> n + 5000).limit(5);
-```
-
-`Stream.iterate(seed, unaryOperator)` generates an **infinite sequential stream** by repeatedly applying the function to the previous value, starting from `seed`:
-
-```
-term 1: 1000                    (the seed itself)
-term 2: 1000 + 5000 = 6000
-term 3: 6000 + 5000 = 11000
-term 4: 11000 + 5000 = 16000
-term 5: 16000 + 5000 = 21000
-term 6: 21000 + 5000 = 26000    (would continue forever...)
-```
-
-Since `Stream.iterate` with just these two arguments has **no termination condition**, it would keep generating values indefinitely if you tried to consume it directly (e.g., `forEach` without a limit would run forever, eventually throwing an error or hanging). That's exactly why `.limit(5)` is chained — it caps the stream to the **first 5 elements** and makes it a finite stream.
-
-## Printing It
-
-```java
-streamFromIterate.forEach(System.out::println);
-```
-Output:
-```
-1000
-6000
-11000
-16000
-21000
-```
-
-## Important: Streams Are Lazy
-
-Nothing is actually computed when you write:
-```java
-Stream<Integer> streamFromIterate = Stream.iterate(1000, n -> n + 5000).limit(5);
-```
-This line just **builds a pipeline description** — no values are generated yet. Computation only happens once a **terminal operation** is invoked (`forEach`, `collect`, `toList`, `count`, etc.). This is why streams can safely be built from an infinite source like `iterate` — as long as you apply a limiting operation like `.limit()` before (or combined with) a terminal operation, only the needed elements are ever actually computed.
-
-## Bonus: Three-Argument Overload (Java 9+)
-
-Since Java 9, there's a version that takes a **predicate** as a built-in stopping condition, avoiding the need for `.limit()`:
-```java
-Stream.iterate(1000, n -> n < 25000, n -> n + 5000)
-      .forEach(System.out::println);
-```
-```
-1000
-6000
-11000
-16000
-21000
-```
-This produces the same result here, but is safer in general — it stops based on a **condition on the value itself**, rather than a fixed count, which is useful when you don't know in advance how many elements you'll need.
-
-## Quick Summary
-
-| Element # | Value |
-|---|---|
-| 1 | 1000 |
-| 2 | 6000 |
-| 3 | 11000 |
-| 4 | 16000 |
-| 5 | 21000 |
+| Step | What | Examples | Notes |
+| :--- | :--- | :--- | :--- |
+| 1. **Source** | Create the stream | `list.stream()`, `Arrays.stream(arr)`, `Stream.of(...)` | |
+| 2. **Intermediate** (0 or more) | Transform into another stream | `filter`, `map`, `sorted`, `distinct`, `limit` | **Lazy**; chainable |
+| 3. **Terminal** (exactly 1) | Produce a result or side effect | `collect`, `toList`, `count`, `reduce`, `forEach` | **Triggers** the pipeline, then the stream is closed |
 
 ---
 
-## Intermediate Operations
+## 3. Creating Streams
 
-Intermediate operations can be **chained together** to perform more complex processing before applying the terminal operation to produce the result. Each one takes a stream in and returns another stream out — so it's *"convert to simple stream"* at every step.
-
-### 1. `filter(Predicate<T> predicate)` — filters the elements
-
-`filter` takes a **Predicate**: a functional interface that accepts one parameter and returns true/false.
+![Stream sources](stream_sources.svg)
 
 ```java
-Stream<String> nameStream = Stream.of("HELLO", "EVERYBODY", "HOW", "ARE", "YOU", "DOING");
-Stream<String> filteredStream = nameStream.filter((String name) -> name.length() <= 3);
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
-List<String> filteredNameList = filteredStream.collect(Collectors.toList()); // terminal operation
-// OUTPUT: HOW, ARE, YOU
+public class CreateStreams {
+    public static void main(String[] args) {
+        List<Integer> salaryList = Arrays.asList(3000, 4100, 9000, 1000, 3500);
+        Stream<Integer> s1 = salaryList.stream();                         // 1. collection
+
+        Integer[] salaryArray = {3000, 4100, 9000, 1000, 3500};
+        Stream<Integer> s2 = Arrays.stream(salaryArray);                  // 2. array
+
+        Stream<Integer> s3 = Stream.of(1000, 3500, 4000, 9000);          // 3. values (varargs)
+
+        Stream<Integer> s4 = Stream.<Integer>builder()                    // 4. builder
+                .add(1000).add(9000).add(3500).build();
+
+        Stream<Integer> s5 = Stream.iterate(1000, n -> n + 5000).limit(5); // 5. infinite iterate + limit
+
+        Stream<Integer> s6 = Stream.iterate(1000, n -> n < 25000, n -> n + 5000); // 6. bounded iterate (Java 9)
+
+        Stream<Double> s7 = Stream.generate(Math::random).limit(3);      // 7. generate (infinite) + limit
+
+        IntStream s8 = IntStream.rangeClosed(1, 5);                       // 8. number range
+
+        System.out.println(s1.toList());
+        System.out.println(s2.toList());
+        System.out.println(s3.toList());
+        System.out.println(s4.toList());
+        System.out.println(s5.toList());
+        System.out.println(s6.toList());
+        System.out.println(s7.count());
+        System.out.println(s8.boxed().toList());
+        System.out.println("abc".chars().boxed().toList());              // 9. String → code points
+    }
+}
 ```
 
-### 2. `map(Function<T, R> mapper)` — transforms each element
-
-`map` takes a **Function**: accepts one value and returns one value, possibly of a *different* data type. Input and output types can differ.
-
-```java
-Stream<String> nameStream = Stream.of("HELLO", "EVERYBODY", "HOW", "ARE", "YOU", "DOING");
-Stream<String> filteredNames = nameStream.map((String name) -> name.toLowerCase());
-// OUTPUT: hello, everybody, how, are, you, doing
+**Output**
+```text
+[3000, 4100, 9000, 1000, 3500]
+[3000, 4100, 9000, 1000, 3500]
+[1000, 3500, 4000, 9000]
+[1000, 9000, 3500]
+[1000, 6000, 11000, 16000, 21000]
+[1000, 6000, 11000, 16000, 21000]
+3
+[1, 2, 3, 4, 5]
+[97, 98, 99]
 ```
 
-### 3. `flatMap(Function<T, Stream<R>> mapper)` — flattens nested collections
+**`Stream.iterate(seed, next)`** applies `next` repeatedly: 1000, 6000, 11000, … forever. It's safe to build because streams are lazy; `limit(5)` makes sure only five values are ever computed. The three-argument form (Java 9) stops on a **condition** instead of a fixed count, like a `for` loop.
 
-Used to iterate over each element of a complex/nested collection and flatten it into a single stream. Input is something like `List<String>`, output is `Stream<String>`.
-
-```java
-List<List<String>> sentenceList = Arrays.asList(
-    Arrays.asList("I", "LOVE", "JAVA"),
-    Arrays.asList("CONCEPTS", "ARE", "CLEAR"),
-    Arrays.asList("ITS", "VERY", "EASY")
-);
-
-Stream<String> wordsStream1 = sentenceList.stream()
-        .flatMap((List<String> sentence) -> sentence.stream());
-// Output: I, LOVE, JAVA, CONCEPTS, ARE, CLEAR, ITS, VERY, EASY
-
-Stream<String> wordsStream2 = sentenceList.stream()
-        .flatMap((List<String> sentence) -> sentence.stream().map((String value) -> value.toLowerCase()));
-// Output: i, love, java, concepts, are, clear, its, very, easy
-```
-
-### 4. `distinct()` — removes duplicates
-
-```java
-Integer[] arr = {1, 5, 2, 7, 4, 4, 2, 0, 9};
-Stream<Integer> arrStream = Arrays.stream(arr).distinct();
-// Output: 1, 5, 2, 7, 4, 0, 9
-```
-
-### 5. `sorted()` — sorts the elements
-
-```java
-Integer[] arr = {1, 5, 2, 7, 4, 4, 2, 0, 9};
-Stream<Integer> arrStream = Arrays.stream(arr).sorted();
-// Output: 0, 1, 2, 2, 4, 4, 5, 7, 9  (ascending by default)
-```
-
-With a custom Comparator (descending here):
-```java
-Integer[] arr = {1, 5, 2, 7, 4, 4, 2, 0, 9};
-Stream<Integer> arrStream = Arrays.stream(arr).sorted((Integer val1, Integer val2) -> val2 - val1);
-// Output: 9, 7, 5, 4, 4, 2, 2, 1, 0
-```
-
-### 6. `peek(Consumer<T> action)` — for debugging, only takes input, no output
-
-Lets you look at the intermediate result as it's being processed — it takes an input value but **does not produce any output/transformation** (unlike `map`).
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 3, 4, 6);
-Stream<Integer> numberStream = numbers.stream()
-        .filter((Integer val) -> val > 2)
-        .peek((Integer val) -> System.out.println(val)) // it will print 3, 4, 6
-        .map((Integer val) -> -1 * val);
-List<Integer> numberList = numberStream.collect(Collectors.toList());
-```
-
-### 7. `limit(long maxSize)` — truncates the stream
-
-Truncates the stream to have no longer than the given `maxSize`.
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 3, 4, 6);
-Stream<Integer> numberStream = numbers.stream().limit(3);
-List<Integer> numberList = numberStream.collect(Collectors.toList());
-// Output: 2, 1, 3
-```
-
-### 8. `skip(long n)` — skips the first n elements
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 3, 4, 6);
-Stream<Integer> numberStream = numbers.stream().skip(3);
-List<Integer> numberList = numberStream.collect(Collectors.toList());
-// Output: 4, 6
-```
-
-### 9. `mapToInt(ToIntFunction<T> mapper)` — converts to a primitive `int` stream
-
-Converts to `IntStream`, which helps to work with primitive `int` data types.
-
-```java
-List<String> numbers = Arrays.asList("2", "1", "4", "7");
-IntStream numberStream = numbers.stream().mapToInt((String val) -> Integer.parseInt(val));
-
-int[] numberArray = numberStream.toArray();
-// Output: 2, 1, 4, 7
-
-int[] numbersArray = {2, 1, 4, 7};
-IntStream numbersStream = Arrays.stream(numbersArray);
-numbersStream.filter((int val) -> val > 2);
-int[] filteredArray = numbersStream.toArray();
-// Output: 4, 7
-```
-
-### 10. `mapToLong(ToLongFunction<T> mapper)` — converts to a primitive `long` stream (`LongStream`)
-
-### 11. `mapToDouble(ToDoubleFunction<T> mapper)` — converts to a primitive `double` stream (`DoubleStream`)
+> `Map` is not a `Collection`, so it has no `stream()`. Stream its views: `map.keySet()`, `map.values()`, `map.entrySet()` (section 10). Files: `Files.lines(path)` (close it with try-with-resources).
 
 ---
 
-## Why Intermediate Operations Are Called "Lazy"
+## 4. Intermediate Operations
 
-If you chain intermediate operations with **no terminal operation**, nothing runs at all:
+![Intermediate operations](intermediate_ops.svg)
+
+Each one returns a **new stream**, so they chain.
+
+| Operation | Takes | Does | Kind |
+| :--- | :--- | :--- | :--- |
+| `filter(Predicate<T>)` | `T → boolean` | Keeps matching elements | stateless |
+| `map(Function<T,R>)` | `T → R` | Transforms each element (type may change) | stateless |
+| `flatMap(Function<T, Stream<R>>)` | `T → Stream<R>` | One-to-many, flattened into one stream | stateless |
+| `distinct()` | | Removes duplicates (uses `equals`/`hashCode`) | stateful |
+| `sorted()` / `sorted(Comparator)` | | Natural or custom order | stateful |
+| `peek(Consumer<T>)` | `T → void` | Looks at elements as they pass (debugging) | stateless |
+| `limit(n)` / `skip(n)` | | First n / all but first n | short-circuit / stateful |
+| `takeWhile(p)` / `dropWhile(p)` (Java 9) | | Take / drop while the condition holds, then stop | short-circuit |
+| `mapToInt/Long/Double`, `boxed()` | | Switch to / from primitive streams | stateless |
 
 ```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-Stream<Integer> numbersStream = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .peek((Integer val) -> System.out.println(val));
-```
-**Output: Nothing is printed.** No terminal operation here, so you're not able to see anything.
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 
-The moment a terminal operation (even `count()`) is added, the stream wakes up and runs everything:
+public class IntermediateOps {
+    public static void main(String[] args) {
+        List<String> names = List.of("HELLO", "EVERYBODY", "HOW", "ARE", "YOU", "DOING");
+
+        System.out.println(names.stream().filter(n -> n.length() <= 3).toList());   // filter
+        System.out.println(names.stream().map(String::toLowerCase).toList());       // map
+        System.out.println(names.stream().map(String::length).toList());            // map changes type
+
+        List<List<String>> sentences = List.of(
+                List.of("I", "LOVE", "JAVA"),
+                List.of("CONCEPTS", "ARE", "CLEAR"),
+                List.of("ITS", "VERY", "EASY"));
+        System.out.println(sentences.stream().flatMap(List::stream).toList());       // flatMap
+        System.out.println(sentences.stream()
+                .flatMap(s -> s.stream().map(String::toLowerCase)).toList());
+
+        Integer[] arr = {1, 5, 2, 7, 4, 4, 2, 0, 9};
+        System.out.println(Arrays.stream(arr).distinct().toList());                 // distinct keeps first-seen order
+        System.out.println(Arrays.stream(arr).sorted().toList());                   // ascending
+        System.out.println(Arrays.stream(arr).sorted(Comparator.reverseOrder()).toList()); // descending
+
+        List<Integer> numbers = List.of(2, 1, 3, 4, 6);
+        System.out.println(numbers.stream().limit(3).toList());                     // [2, 1, 3]
+        System.out.println(numbers.stream().skip(3).toList());                      // [4, 6]
+        System.out.println(numbers.stream().takeWhile(n -> n < 4).toList());        // [2, 1, 3] stops at 4
+        System.out.println(numbers.stream().dropWhile(n -> n < 4).toList());        // [4, 6]
+
+        List<Integer> negated = numbers.stream()
+                .filter(v -> v > 2)
+                .peek(v -> System.out.print("peek:" + v + " "))                     // debugging only
+                .map(v -> -1 * v)
+                .toList();
+        System.out.println("-> " + negated);
+
+        System.out.println(Stream.of("2", "1", "4", "7").mapToInt(Integer::parseInt).sum()); // 14
+    }
+}
+```
+
+**Output**
+```text
+[HOW, ARE, YOU]
+[hello, everybody, how, are, you, doing]
+[5, 9, 3, 3, 3, 5]
+[I, LOVE, JAVA, CONCEPTS, ARE, CLEAR, ITS, VERY, EASY]
+[i, love, java, concepts, are, clear, its, very, easy]
+[1, 5, 2, 7, 4, 0, 9]
+[0, 1, 2, 2, 4, 4, 5, 7, 9]
+[9, 7, 5, 4, 4, 2, 2, 1, 0]
+[2, 1, 3]
+[4, 6]
+[2, 1, 3]
+[4, 6]
+peek:3 peek:4 peek:6 -> [-3, -4, -6]
+14
+```
+
+### 4.1 `map` vs `flatMap`
+
+![map vs flatMap](map_vs_flatmap.svg)
+
+* `map`: **one in, one out**. `List<List<String>>` mapped with `List::size` gives `[3, 3]`.
+* `flatMap`: **one in, a stream out**, and all those streams are concatenated into one flat stream. Use it to flatten nested collections, split lines into words, or unwrap `Optional`s.
+
+> `takeWhile` is not the same as `filter`: it **stops** at the first element that fails the test. `filter` checks every element.
+
+---
+
+## 5. Laziness and Execution Order
+
+### 5.1 Nothing runs without a terminal operation
 
 ```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-Stream<Integer> numbersStream = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .peek((Integer val) -> System.out.println(val));
+import java.util.List;
+import java.util.stream.Stream;
 
-numbersStream.count(); // count is one of the terminal operations
+public class LazyDemo {
+    public static void main(String[] args) {
+        List<Integer> numbers = List.of(2, 1, 4, 7, 10);
+
+        Stream<Integer> pipeline = numbers.stream()
+                .filter(v -> v >= 3)
+                .peek(v -> System.out.println("saw " + v));
+        System.out.println("pipeline built, nothing printed yet");
+
+        long n = pipeline.count();          // terminal operation: NOW it runs
+        System.out.println("count = " + n);
+    }
+}
 ```
-**Output:**
+
+**Output**
+```text
+pipeline built, nothing printed yet
+saw 4
+saw 7
+saw 10
+count = 3
 ```
-4
-7
+
+> Since Java 9, `count()` may **skip** the pipeline entirely if it can compute the size directly (e.g. `list.stream().peek(...).count()` with no `filter`), so `peek` may not run at all. Another reason not to put logic in `peek`.
+
+### 5.2 Element by element, not stage by stage
+
+![Execution order](lazy_order.svg)
+
+```java
+import java.util.List;
+
+public class OrderDemo {
+    public static void main(String[] args) {
+        List<Integer> result = List.of(2, 1, 4, 7, 10).stream()
+                .filter(v -> v >= 3)
+                .peek(v -> System.out.println("after filter:  " + v))
+                .map(v -> v * -1)
+                .peek(v -> System.out.println("after negate:  " + v))
+                .sorted()
+                .peek(v -> System.out.println("after sorted:  " + v))
+                .toList();
+        System.out.println(result);
+    }
+}
+```
+
+**Output**
+```text
+after filter:  4
+after negate:  -4
+after filter:  7
+after negate:  -7
+after filter:  10
+after negate:  -10
+after sorted:  -10
+after sorted:  -7
+after sorted:  -4
+[-10, -7, -4]
+```
+
+* Each element goes through **every** stage before the next element starts (`4` is filtered *and* negated before `7` is read). This is **loop fusion**: one pass, no intermediate lists.
+* **Stateful** operations like `sorted()` (and `distinct()`) are barriers: they need **all** elements before emitting anything.
+* **Short-circuit** operations stop early. `findFirst()` after `filter(v -> v > 3)` reads `2, 1, 4` and stops: `7` and `10` are never examined.
+
+```java
+int first = List.of(2, 1, 4, 7, 10).stream()
+        .peek(v -> System.out.print("check " + v + " "))
+        .filter(v -> v > 3)
+        .findFirst()
+        .orElse(-1);
+System.out.println("-> " + first);        // check 2 check 1 check 4 -> 4
+```
+
+---
+
+## 6. Terminal Operations
+
+![Terminal operations](terminal_ops.svg)
+
+| Operation | Returns | Notes |
+| :--- | :--- | :--- |
+| `forEach(Consumer)` | `void` | Order not guaranteed for parallel streams; `forEachOrdered` keeps it |
+| `toList()` (Java 16) | unmodifiable `List` | Shortest way to collect |
+| `collect(Collector)` | anything | `Collectors.toList()`, `toSet()`, `toMap()`, `groupingBy()`… (section 9) |
+| `toArray()` / `toArray(Integer[]::new)` | `Object[]` / typed array | |
+| `reduce(identity, op)` | `T` | Fold into one value |
+| `reduce(op)` | `Optional<T>` | Empty stream → `Optional.empty()` |
+| `count()` | `long` | |
+| `min(cmp)` / `max(cmp)` | `Optional<T>` | |
+| `findFirst()` / `findAny()` | `Optional<T>` | `findAny` may pick any element in parallel |
+| `anyMatch` / `allMatch` / `noneMatch` | `boolean` | Short-circuit |
+
+```java
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+
+public class TerminalOps {
+    public static void main(String[] args) {
+        List<Integer> numbers = List.of(2, 1, 4, 7, 10);
+
+        numbers.stream().filter(v -> v >= 3).forEach(v -> System.out.print(v + " "));
+        System.out.println();
+
+        Object[] objs = numbers.stream().filter(v -> v >= 3).toArray();
+        Integer[] typed = numbers.stream().filter(v -> v >= 3).toArray(Integer[]::new);
+        System.out.println(objs.length + " " + Arrays.toString(typed));
+
+        Optional<Integer> sumOpt = numbers.stream().reduce(Integer::sum);
+        int sum = numbers.stream().reduce(0, Integer::sum);
+        System.out.println(sumOpt.get() + " " + sum);
+
+        System.out.println(numbers.stream().min(Comparator.naturalOrder()).get());   // 1
+        System.out.println(numbers.stream().max(Comparator.naturalOrder()).get());   // 10
+        System.out.println(numbers.stream().filter(v -> v >= 3).count());            // 3
+
+        System.out.println(numbers.stream().anyMatch(v -> v > 3));                   // true
+        System.out.println(numbers.stream().allMatch(v -> v > 0));                   // true
+        System.out.println(numbers.stream().noneMatch(v -> v > 100));                // true
+
+        System.out.println(numbers.stream().filter(v -> v >= 3).findFirst().get());  // 4
+        System.out.println(numbers.stream().filter(v -> v > 100).findFirst().orElse(-1)); // -1
+
+        List<Integer> empty = List.of();
+        System.out.println(empty.stream().allMatch(v -> v > 100) + " " + empty.stream().anyMatch(v -> v > 0));
+    }
+}
+```
+
+**Output**
+```text
+4 7 10 
+3 [4, 7, 10]
+24 24
+1
 10
-```
-See — a terminal operator is used, so now the stream will work.
-
----
-
-## Sequence of Stream Operations (Processing Order)
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-Stream<Integer> numbersStream = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .peek((Integer val) -> System.out.println("after filter:" + val))
-        .map((Integer val) -> (val * -1))
-        .peek((Integer val) -> System.out.println("after negating:" + val))
-        .sorted()
-        .peek((Integer val) -> System.out.println("after Sorted:" + val));
-
-List<Integer> filteredNumberStream = numbersStream.collect(Collectors.toList());
-```
-
-**Expected output** (if you assumed filter ran fully across all elements first, then negate, then sort):
-```
-after filter: 4
-after filter: 7
-after filter: 10
-after negating: -4
-after negating: -7
-after negating: -10
-after Sorted: -10
-after Sorted: -7
-after Sorted: -4
-```
-
-**Actual output** (what really happens):
-```
-after filter:4
-after negating:-4
-after filter:7
-after negating:-7
-after filter:10
-after negating:-10
-after Sorted:-10
-after Sorted:-7
-after Sorted:-4
-```
-
-**Why:** each element is processed **sequentially through the whole pipeline** — element `2` goes through `filter → peek → map → peek` *completely* before element `1` (or `4`) even enters `filter`. This feature helps a stream process the task fast — for example, if you need to return any number greater than 3, processing can stop as soon as it finds `4`, without touching the rest.
-
-Trace for input `[2, 1, 4, 7, 10]`:
-```
-2 → FILTER → PEEK → MAP → PEEK   (dropped/not >=3, no further steps run for 2 and 1)
-4 → FILTER → PEEK → MAP → PEEK   ─┐
-7 → FILTER → PEEK → MAP → PEEK   ─┼─► all buffered here
-10 → FILTER → PEEK → MAP → PEEK  ─┘
-                                   ▼
-                                SORTED  ← all stream elements must be present
-                                   ▼                before this operation can start
-                                 PEEK
-```
-
-**Exception: `sorted()`.** Unlike the other intermediate ops, `sorted()` is a *stateful* operation — **all elements must be present before it can start**. So everything before it (`filter`, `map`) runs element-by-element for every item first, `sorted()` collects and orders them all, and *then* the result is sent forward to the final `peek`.
-
----
-
-## Terminal Operations
-
-Terminal operations are the ones that produce the result. They trigger the processing of the stream.
-
-### 1. `forEach(Consumer<T> action)` — performs an action on each element, returns nothing
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .forEach((Integer val) -> System.out.println(val));
-// OUTPUT: 4, 7, 10
-```
-`forEach` **does NOT return any value**.
-
-### 2. `toArray()` — collects the elements into an Array
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-Object[] filteredNumberArrType1 = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .toArray();               // returns Object[]
-
-Integer[] filteredNumberArrType2 = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .toArray((int size) -> new Integer[size]);  // returns a specific/typed array
-```
-To get a specific typed Array (instead of `Object[]`), provide an Array-Creator function.
-
-### 3. `reduce(BinaryOperator<T> accumulator)` — combines all elements into one value
-
-Accepts two parameters, returns one value. Performs an associative aggregation/reduction over the stream. Returns an `Optional`.
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-Optional<Integer> reducedValue = numbers.stream()
-        .reduce((Integer val1, Integer val2) -> val1 + val2);
-
-System.out.println(reducedValue.get());
-// output: 24
-```
-(2 + 1 + 4 + 7 + 10 = 24 — to produce one output.)
-
-### 4. `collect(Collector<T, A, R> collector)` — gathers elements into a List (or other container)
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-List<Integer> filteredNumber = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .collect(Collectors.toList());
-// to get results back as a List
-```
-
-### 5. `min(Comparator<T> comparator)` and `max(Comparator<T> comparator)` — finds the min/max element
-
-Finds the minimum or maximum element from the stream, based on the comparator provided.
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-Optional<Integer> minimumValueType1 = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .min((Integer val1, Integer val2) -> val1 - val2);
-System.out.println(minimumValueType1.get());
-// output: 4
-
-Optional<Integer> minimumValueType2 = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .min((Integer val1, Integer val2) -> val2 - val1);
-System.out.println(minimumValueType2.get());
-// output: 10
-```
-
-**Handy trick:**
-- `min()` behaves like an ascending sort → the result is `arr[0]`
-- `max()` behaves like a descending sort → the result is also `arr[0]`
-
-So `val1 - val2` (ascending) inside `min()` gives you the smallest (4), while `val2 - val1` (descending) inside `min()` effectively gives you the largest (10) — because it's now sorting descending and taking the first ("minimum" of a reversed order = the actual maximum). The same logic applies to `max()` with the comparator flipped.
-
-### 6. `count()` — returns the count of elements present in the stream
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-long noOfValuesPresent = numbers.stream()
-        .filter((Integer val1) -> val1 >= 3)
-        .count();
-System.out.println(noOfValuesPresent);
-// output: 3
-```
-
-### 7. `anyMatch(Predicate<T> predicate)` — true if *any* element matches
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-boolean hasValueGreaterThanThree = numbers.stream()
-        .anyMatch((Integer val) -> val > 3);
-System.out.println(hasValueGreaterThanThree);
-// output: true
-```
-
-### 8. `allMatch(Predicate<T> predicate)` — true if *all* elements match
-
-### 9. `noneMatch(Predicate<T> predicate)` — true if *no* elements match
-
-### 10. `findFirst()` — returns the first element of the stream as an `Optional`
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-Optional<Integer> firstValue = numbers.stream()
-        .filter((Integer val) -> val >= 3)
-        .findFirst();
-System.out.println(firstValue.get());
-// output: 4
-```
-
-### 11. `findAny()` — returns any random element of the stream (useful in parallel streams)
-
----
-
-## How Many Times Can a Single Stream Be Used?
-
-**Rule:** once **one** Terminal Operation is used on a Stream, it is **closed/consumed**, and it can **never be reused** for another terminal operation.
-
-```java
-List<Integer> numbers = Arrays.asList(2, 1, 4, 7, 10);
-
-Stream<Integer> filteredNumbers = numbers.stream()
-        .filter((Integer val) -> val >= 3);
-
-filteredNumbers.forEach((Integer val) -> System.out.println(val)); // consumed the filteredNumbers stream
-
-// trying to use the closed stream again
-List<Integer> listFromStream = filteredNumbers.collect(Collectors.toList());
-```
-
-**Output:**
-```
+3
+true
+true
+true
 4
+-1
+true false
+```
+
+### 6.1 `reduce`
+
+![reduce](reduce.svg)
+
+`reduce(identity, accumulator)` starts from `identity` and folds each element in: `0+2 → 2, +1 → 3, +4 → 7, +7 → 14, +10 → 24`.
+
+* The function must be **associative** and `identity` must really be neutral (`0` for `+`, `1` for `*`); otherwise parallel results are wrong.
+* For sums, prefer `mapToInt(...).sum()`: clearer and avoids boxing.
+
+### 6.2 `min`/`max` and the comparator
+
+`min(cmp)` returns the element that comes **first** in the order defined by `cmp`; `max(cmp)` returns the one that comes **last**. So `min((a, b) -> b - a)` actually returns the **largest** value, because the comparator defines descending order. Write intent clearly instead: `max(Comparator.naturalOrder())`, or `min(Comparator.reverseOrder())` if you really mean it.
+
+> Avoid `(a, b) -> a - b` comparators: subtraction overflows for large values. Use `Integer::compare` or `Comparator.naturalOrder()`.
+
+---
+
+## 7. A Stream Can Be Used Only Once
+
+![Stream reuse](stream_reuse.svg)
+
+```java
+import java.util.List;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
+
+public class ReuseDemo {
+    public static void main(String[] args) {
+        List<Integer> numbers = List.of(2, 1, 4, 7, 10);
+        Stream<Integer> filtered = numbers.stream().filter(v -> v >= 3);
+
+        filtered.forEach(v -> System.out.print(v + " "));          // consumes the stream
+        System.out.println();
+        try {
+            filtered.toList();                                       // second terminal op
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+
+        Supplier<Stream<Integer>> source = () -> numbers.stream().filter(v -> v >= 3);
+        System.out.println(source.get().count() + " " + source.get().toList());   // fresh stream each time
+    }
+}
+```
+
+**Output**
+```text
+4 7 10 
+stream has already been operated upon or closed
+3 [4, 7, 10]
+```
+
+---
+
+## 8. Primitive Streams (`IntStream`, `LongStream`, `DoubleStream`)
+
+* `Stream<Integer>` boxes every value; `IntStream` works on raw `int`s: faster and with extra methods: `sum()`, `average()`, `min()`, `max()`, `summaryStatistics()`, `range()`.
+* Convert with `mapToInt` / `mapToObj` / `boxed()`.
+
+```java
+import java.util.IntSummaryStatistics;
+import java.util.List;
+import java.util.stream.IntStream;
+
+public class PrimitiveStreams {
+    public static void main(String[] args) {
+        List<String> nums = List.of("2", "1", "4", "7");
+        int[] arr = nums.stream().mapToInt(Integer::parseInt).toArray();
+        System.out.println(arr.length + " " + IntStream.of(arr).sum());              // 4 14
+
+        IntStream.range(1, 6).forEach(i -> System.out.print(i + " "));               // 1 2 3 4 5 (end exclusive)
+        System.out.println();
+        System.out.println(IntStream.rangeClosed(1, 5).sum());                        // 15
+
+        System.out.println(IntStream.of(2, 1, 4, 7).average().getAsDouble());         // 3.5
+        System.out.println(IntStream.of(2, 1, 4, 7).max().getAsInt());                // 7
+
+        IntSummaryStatistics stats = IntStream.of(2, 1, 4, 7, 10).summaryStatistics();
+        System.out.println(stats);
+
+        // Filtering an IntStream: the result is a NEW stream; assign/chain it
+        int[] filtered = IntStream.of(2, 1, 4, 7).filter(v -> v > 2).toArray();
+        System.out.println(filtered.length);                                          // 2
+
+        System.out.println(IntStream.rangeClosed(1, 3).mapToObj(i -> "#" + i).toList()); // [#1, #2, #3]
+    }
+}
+```
+
+**Output**
+```text
+4 14
+1 2 3 4 5 
+15
+3.5
 7
-10
-Exception in thread "main" java.lang.IllegalStateException: stream has already been operated upon or closed
-    at StreamExample.main(StreamExample.java:19)
+IntSummaryStatistics{count=5, sum=24, min=1, average=4.800000, max=10}
+2
+[#1, #2, #3]
 ```
 
-A terminal operator just **closes** the stream, so you can't use it more than once — you'd need to create a fresh stream from the source collection again.
+> **Common mistake:** `numbersStream.filter(v -> v > 2); numbersStream.toArray();`. The first call returns a *new* stream that is discarded, and the second call reuses an already-linked stream → `IllegalStateException`. Always chain.
 
 ---
 
-## Parallel Stream
+## 9. Collectors
 
-*(Personal note from the source: rarely used day-to-day, but comes up in interviews.)*
-
-![alt text](image-15.png)
-
-Helps to perform operations on a stream **concurrently**, taking advantage of a multi-core CPU. The `parallelStream()` method is used instead of the regular `stream()` method — you just swap in `.parallelStream()`.
-
-**Internally it does:**
-1. **Task splitting** — uses the `spliterator()` function to split the data into multiple chunks. (You can see `spliterator()` for yourself in the IDE.)
-2. **Task submission and parallel processing** — uses the **Fork-Join pool** technique (similar to a **Divide & Conquer** approach).
+![Collectors](collectors.svg)
 
 ```java
-List<Integer> numbers = Arrays.asList(11, 22, 33, 44, 55, 66, 77, 88, 99, 110);
+import java.util.IntSummaryStatistics;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
-// Sequential processing
-long sequentialProcessingStartTime = System.currentTimeMillis();
-numbers.stream()
-        .map((Integer val) -> val * val)
-        .forEach((Integer val) -> System.out.println(val));
-System.out.println("Sequential processing Time Taken: " + (System.currentTimeMillis() - sequentialProcessingStartTime) + " millisecond");
+public class CollectorsDemo {
+    record Person(String name, String dept, int age) {}
 
-// Parallel processing — here we just use parallelStream()
-long parallelProcessingStartTime = System.currentTimeMillis();
-numbers.parallelStream()
-        .map((Integer val) -> val * val)
-        .forEach((Integer val) -> System.out.println(val));
-System.out.println("Parallel processing Time Taken: " + (System.currentTimeMillis() - parallelProcessingStartTime) + " millisecond");
+    public static void main(String[] args) {
+        List<Person> people = List.of(
+                new Person("Asha", "IT", 30), new Person("Ravi", "HR", 25),
+                new Person("Zoya", "IT", 35), new Person("Kabir", "HR", 40));
+
+        List<String> names = people.stream().map(Person::name).collect(Collectors.toList());
+        Set<String> depts = people.stream().map(Person::dept).collect(Collectors.toSet());
+        System.out.println(names + " " + depts);
+
+        Map<String, Integer> ageByName = people.stream()
+                .collect(Collectors.toMap(Person::name, Person::age));
+        System.out.println(new TreeMap<>(ageByName));
+
+        System.out.println(people.stream().map(Person::name)
+                .collect(Collectors.joining(", ", "[", "]")));
+
+        Map<String, List<String>> byDept = people.stream().collect(
+                Collectors.groupingBy(Person::dept, TreeMap::new,
+                        Collectors.mapping(Person::name, Collectors.toList())));
+        System.out.println(byDept);
+
+        Map<String, Long> countByDept = people.stream().collect(
+                Collectors.groupingBy(Person::dept, TreeMap::new, Collectors.counting()));
+        Map<String, Double> avgAgeByDept = people.stream().collect(
+                Collectors.groupingBy(Person::dept, TreeMap::new, Collectors.averagingInt(Person::age)));
+        System.out.println(countByDept);
+        System.out.println(avgAgeByDept);
+
+        Map<Boolean, List<String>> over30 = people.stream().collect(
+                Collectors.partitioningBy(p -> p.age() > 30,
+                        Collectors.mapping(Person::name, Collectors.toList())));
+        System.out.println(over30);
+
+        IntSummaryStatistics ages = people.stream().collect(Collectors.summarizingInt(Person::age));
+        System.out.println(ages.getAverage() + " " + ages.getMax());
+
+        // Duplicate keys in toMap: supply a merge function
+        Map<String, String> firstNamePerDept = people.stream().collect(Collectors.toMap(
+                Person::dept, Person::name, (a, b) -> a.compareTo(b) < 0 ? a : b, TreeMap::new));   // keep alphabetically first
+        System.out.println(firstNamePerDept);
+        try {
+            people.stream().collect(Collectors.toMap(Person::dept, Person::name));
+        } catch (IllegalStateException e) {
+            System.out.println("toMap without merge: " + e.getMessage());
+        }
+    }
+}
 ```
 
-**Output:**
+**Output**
+```text
+[Asha, Ravi, Zoya, Kabir] [HR, IT]
+{Asha=30, Kabir=40, Ravi=25, Zoya=35}
+[Asha, Ravi, Zoya, Kabir]
+{HR=[Ravi, Kabir], IT=[Asha, Zoya]}
+{HR=2, IT=2}
+{HR=32.5, IT=32.5}
+{false=[Asha, Ravi], true=[Zoya, Kabir]}
+32.5 40
+{HR=Kabir, IT=Asha}
+toMap without merge: Duplicate key IT (attempted merging values Asha and Zoya)
 ```
-121, 484, 1089, 1936, 3025, 4356, 5929, 7744, 9801, 12100   (in order)
-Sequential processing Time Taken: 64 millisecond
 
-7744, 121, 5929, 4356, 1936, 484, 12100, 1089, 9801, 3025   (out of order)
-Parallel processing Time Taken: 5 millisecond
-```
-The parallel version is faster because it does the task **concurrently** — and notice the output order is scrambled, since chunks run on different threads at the same time.
+| Collector | Result |
+| :--- | :--- |
+| `toList()`, `toSet()`, `toCollection(TreeSet::new)` | collection |
+| `toMap(keyFn, valueFn[, merge[, mapSupplier]])` | `Map` (throws on duplicate keys without `merge`) |
+| `joining(sep[, prefix, suffix])` | `String` |
+| `groupingBy(classifier[, mapFactory][, downstream])` | `Map<K, List<T>>` or `Map<K, downstream result>` |
+| `partitioningBy(predicate[, downstream])` | `Map<Boolean, …>` (always has both `true` and `false` keys) |
+| `counting()`, `summingInt()`, `averagingInt()`, `minBy()`, `maxBy()` | used as downstream collectors |
+| `mapping(fn, downstream)`, `filtering(p, downstream)` (9), `flatMapping` (9) | transform inside a group |
+| `summarizingInt/Long/Double` | count, sum, min, avg, max at once |
+| `teeing(c1, c2, merger)` (12) | combine two collectors |
 
-**Fork-Join Pool Technique — Divide & Conquer**
-
-```
-                          Task
-                     fork() │ fork()
-              ┌─────────────┴─────────────┐
-          Sub-task                    Sub-task
-        fork()│  fork()             fork()│  fork()
-      ┌───────┴──────┐          ┌────────┴──────┐
-  Sub-task        Sub-task   Sub-task         Sub-task
-      └───────┬──────┘          └────────┬──────┘
-       Join subtask result         Join subtask result
-              └───────────┬───────────────┘
-                        output
-```
-All sub-tasks run in parallel. The task is **forked** (divided) repeatedly into smaller sub-tasks, each sub-task is processed, and results are **joined** back together to produce the final output. *(Fork-Join pool implementation itself is covered separately under Multithreading.)*
+> `Stream.toList()` (Java 16) returns an **unmodifiable** list; `Collectors.toList()` returns a mutable `ArrayList` in practice (not guaranteed by the spec).
 
 ---
 
-## Quick Reference — All Operations
+## 10. Streams and Maps
 
-**Creating a Stream**
+```java
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
-| Method | Code |
-|---|---|
-| From Collection | `list.stream()` |
-| From Array | `Arrays.stream(array)` |
-| From static method | `Stream.of(1, 3, 5, 9)` — variable arguments |
-| From Builder | `Stream.builder().add(1).add(9).build()` — Builder Pattern |
-| From iterate | `Stream.iterate(seed, n -> n + step).limit(n)` — like a for-loop; needs seed + limit or it's infinite |
+public class MapStreams {
+    public static void main(String[] args) {
+        Map<String, Integer> scores = new TreeMap<>(Map.of("Alice", 90, "Bob", 55, "Charlie", 92, "Dave", 48));
 
-**Intermediate Operations** (lazy — produce another Stream)
+        System.out.println(scores.keySet().stream().toList());
+        System.out.println(scores.values().stream().mapToInt(Integer::intValue).sum());
 
-| Operation | What it does |
-|---|---|
-| `filter(Predicate)` | Keeps elements matching a condition |
-| `map(Function)` | Transforms each element, can change type |
-| `flatMap(Function)` | Flattens nested collections into one stream |
-| `distinct()` | Removes duplicates |
-| `sorted()` / `sorted(Comparator)` | Sorts ascending, or by custom comparator |
-| `peek(Consumer)` | Debug view of elements mid-pipeline — input only, no transformation |
-| `limit(n)` | Truncates stream to first n elements |
-| `skip(n)` | Skips first n elements |
-| `mapToInt/Long/Double` | Converts to primitive-type stream |
+        scores.entrySet().stream()
+                .filter(e -> e.getValue() >= 60)
+                .forEach(e -> System.out.println(e.getKey() + " passed"));
 
-**Terminal Operations** (eager — trigger + close the stream; only one per stream)
+        Map<String, Integer> passed = scores.entrySet().stream()
+                .filter(e -> e.getValue() >= 60)
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        System.out.println(new TreeMap<>(passed));
 
-| Operation | What it does |
-|---|---|
-| `forEach(Consumer)` | Runs action per element, returns nothing |
-| `toArray()` | Collects into `Object[]`, or typed array via `(int size) -> new Type[size]` |
-| `reduce(BinaryOperator)` | Combines all elements into one value, returns `Optional` |
-| `collect(Collectors.toList())` | Gathers into a List |
-| `min(Comparator)` / `max(Comparator)` | Finds min/max — result is always `arr[0]` of the implied sort order |
-| `count()` | Number of elements |
-| `anyMatch/allMatch/noneMatch(Predicate)` | Boolean checks across elements |
-| `findFirst()` | First element as `Optional` |
-| `findAny()` | Any (random) element — handy in parallel streams |
+        Map<String, Integer> byScoreDesc = scores.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue,
+                        (a, b) -> a, LinkedHashMap::new));                   // keep sorted order
+        System.out.println(byScoreDesc);
+    }
+}
+```
 
-**Core rules to remember**
-- Original collection is **never modified**.
-- Intermediate ops are **lazy** — nothing runs without a terminal op.
-- Each element is processed **sequentially through the whole pipeline** before the next element starts — except `sorted()`, which must wait for *all* elements first.
-- A stream can only be **terminated once** — reusing a closed stream throws `IllegalStateException`.
-- `parallelStream()` splits work via `spliterator()` and processes chunks concurrently using the Fork-Join pool (Divide & Conquer).
+**Output**
+```text
+[Alice, Bob, Charlie, Dave]
+285
+Alice passed
+Charlie passed
+{Alice=90, Charlie=92}
+{Charlie=92, Alice=90, Bob=55, Dave=48}
+```
+
+> Collecting a sorted stream into a plain `HashMap` loses the order. Pass `LinkedHashMap::new` as the map supplier.
 
 ---
 
-## Bonus: Streaming Any Collection & Maps
+## 11. Parallel Streams
 
-Every class that implements the `Collection` interface has `.stream()` built in.
+![Parallel stream](parallel_stream.svg)
 
-```java
-// List
-List<String> list = Arrays.asList("A", "B", "C");
-list.stream().forEach(System.out::println);
-
-// Set
-Set<String> set = new HashSet<>(Arrays.asList("X", "Y", "Z"));
-set.stream().forEach(System.out::println);
-
-// LinkedList
-LinkedList<Integer> linked = new LinkedList<>(Arrays.asList(1, 2, 3));
-linked.stream().forEach(System.out::println);
-
-// Queue
-Queue<String> queue = new LinkedList<>(Arrays.asList("a", "b", "c"));
-queue.stream().forEach(System.out::println);
-
-// TreeSet
-TreeSet<Integer> tree = new TreeSet<>(Arrays.asList(5, 3, 1));
-tree.stream().forEach(System.out::println); // prints in sorted order: 1 3 5
-```
-
-`Map` does **not** extend `Collection`, so it has **no direct `.stream()`** — you stream its views instead:
+* `collection.parallelStream()` or `stream.parallel()`.
+* **Internally:** a `Spliterator` splits the source into chunks; the chunks run on **`ForkJoinPool.commonPool()`** (divide and conquer: fork into sub-tasks, process, join the results).
+* `forEach` prints in whatever order threads finish; `forEachOrdered`, `collect` and `toList` keep encounter order.
 
 ```java
-Map<String, Integer> map = new HashMap<>();
-map.put("Alice", 90);
-map.put("Bob", 85);
-map.put("Charlie", 92);
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.IntStream;
 
-map.keySet().stream().forEach(System.out::println);   // Alice, Bob, Charlie
-map.values().stream().forEach(System.out::println);   // 90, 85, 92
-map.entrySet().stream()
-   .forEach(e -> System.out.println(e.getKey() + " -> " + e.getValue()));
+public class ParallelDemo {
+    public static void main(String[] args) {
+        List<Integer> numbers = List.of(11, 22, 33, 44, 55, 66, 77, 88, 99, 110);
+
+        System.out.println(numbers.parallelStream().map(v -> v * v).toList());       // order kept
+        numbers.parallelStream().map(v -> v * v).forEachOrdered(v -> System.out.print(v + " "));
+        System.out.println();
+
+        Set<String> threads = ConcurrentHashMap.newKeySet();
+        long sum = IntStream.rangeClosed(1, 1_000_000).parallel()
+                .peek(i -> threads.add(Thread.currentThread().getName().replaceAll("\\d+$", "N")))
+                .asLongStream().sum();
+        System.out.println(sum + " computed by " + threads);
+    }
+}
 ```
 
-Practical Map + Stream operations:
+**Output** (thread names vary)
+```text
+[121, 484, 1089, 1936, 3025, 4356, 5929, 7744, 9801, 12100]
+121 484 1089 1936 3025 4356 5929 7744 9801 12100 
+500000500000 computed by [main, ForkJoinPool.commonPool-worker-N]
+```
+
+> The calling thread (`main`) also does part of the work. With `forEach` instead of `forEachOrdered`, the squares would print in a different order on every run.
+
+**When parallel helps vs hurts**
+
+| Helps | Hurts / wrong |
+| :--- | :--- |
+| Large data (100k+ elements) | Small lists: thread overhead dominates (a 10-element timing test proves nothing) |
+| CPU-heavy, independent work per element | Blocking I/O (network, DB): starves the shared common pool |
+| Splittable sources: `ArrayList`, arrays, `IntStream.range` | `LinkedList`, `Stream.iterate`: split poorly |
+| Stateless, associative operations | Shared mutable state (`list.add` from a lambda), order-dependent logic, `limit`/`findFirst` on ordered streams |
 
 ```java
-Map<String, Integer> scores = new HashMap<>();
-scores.put("Alice", 90);
-scores.put("Bob", 55);
-scores.put("Charlie", 92);
-scores.put("Dave", 48);
-
-// Filter students who passed (score >= 60)
-scores.entrySet().stream()
-      .filter(e -> e.getValue() >= 60)
-      .forEach(e -> System.out.println(e.getKey() + " passed"));
-
-// Collect back into a new Map
-Map<String, Integer> passed = scores.entrySet().stream()
-      .filter(e -> e.getValue() >= 60)
-      .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
-// Sort map by value (descending)
-scores.entrySet().stream()
-      .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-      .forEach(e -> System.out.println(e.getKey() + ": " + e.getValue()));
+List<Integer> unsafe = new ArrayList<>();
+IntStream.range(0, 10_000).parallel().forEach(unsafe::add);   // ✘ race: one run gave size 9956; can also throw ArrayIndexOutOfBoundsException
+List<Integer> safe = IntStream.range(0, 10_000).parallel().boxed().toList();   // ✔ size 10000
 ```
-
-Other ways to create streams:
-
-```java
-// From a String (character stream)
-"hello".chars().forEach(c -> System.out.print((char) c));
-
-// Infinite stream (generator)
-Stream.generate(Math::random).limit(3).forEach(System.out::println);
-
-// IntStream range (like a for loop)
-IntStream.range(1, 6).forEach(System.out::println);        // 1 2 3 4 5
-IntStream.rangeClosed(1, 5).forEach(System.out::println);  // 1 2 3 4 5
-```
-
-| Source | How to Stream |
-|---|---|
-| `List`, `Set`, `Queue`, `LinkedList` | `.stream()` directly |
-| `Map` keys | `map.keySet().stream()` |
-| `Map` values | `map.values().stream()` |
-| `Map` entries | `map.entrySet().stream()` |
-| Array | `Arrays.stream(arr)` |
-| Manual values | `Stream.of(a, b, c)` |
-| Number range | `IntStream.range(start, end)` |
-
-> Rule of thumb: if it's a `Collection`, it has `.stream()`. `Map` is **not** a `Collection`, so you stream its **keySet / values / entrySet** instead.
 
 ---
 
+## 12. Pitfalls
 
+1. **No terminal operation → nothing happens.** A pipeline ending in `map`/`peek` does nothing.
+2. **Reusing a stream** → `IllegalStateException`. Create a new one (or use a `Supplier<Stream<T>>`).
+3. **Side effects in lambdas** (`list.add`, `counter++`): break with parallel streams and hide intent. Use collectors.
+4. **Logic in `peek`:** it's for debugging; it may not even run (see 5.1).
+5. **Infinite streams without `limit`/`takeWhile`** hang forever.
+6. **`sorted()` / `distinct()` on huge or infinite streams:** they must buffer everything.
+7. **Calling `Optional.get()` blindly** on `findFirst`/`min`/`max`/`reduce`: use `orElse`, `orElseThrow`, `ifPresent`.
+8. **Modifying the source while streaming** → `ConcurrentModificationException`.
+9. **`toMap` with duplicate keys** → `IllegalStateException`; add a merge function.
+10. **Subtraction comparators** (`a - b`) overflow; use `Integer::compare`.
+11. **Checked exceptions inside lambdas** don't compile with standard functional interfaces; wrap them in an unchecked exception or handle inside the lambda.
+12. **Streams aren't always faster** than a simple loop; choose them for clarity.
 
+---
 
+## 13. Cheat Sheet
 
+| I want to… | Use |
+| :--- | :--- |
+| Keep some elements | `filter` |
+| Transform each element | `map` |
+| Flatten nested lists | `flatMap` |
+| Remove duplicates / sort | `distinct` / `sorted` |
+| First n / skip n | `limit` / `skip` |
+| Stop at the first failing element | `takeWhile` |
+| Collect to a list | `toList()` |
+| Count / sum / average | `count()` / `mapToInt(...).sum()` / `.average()` |
+| Fold to one value | `reduce` |
+| Any / all / none match | `anyMatch` / `allMatch` / `noneMatch` |
+| First matching element | `filter(...).findFirst()` |
+| Join strings | `Collectors.joining` |
+| Group by a key | `groupingBy` (+ `counting`, `mapping`, `averagingInt`) |
+| Split true/false | `partitioningBy` |
+| Build a map | `toMap(k, v, merge, LinkedHashMap::new)` |
+| Number ranges | `IntStream.range` / `rangeClosed` |
 
+---
 
+## 14. Interview Questions
 
+**Q1. What is a stream? How is it different from a collection?**
+A collection stores elements in memory and can be modified and iterated many times. A stream stores nothing: it's a lazy, one-shot pipeline that computes results from a source without modifying it.
 
+**Q2. What are intermediate and terminal operations?**
+Intermediate operations (`filter`, `map`, `sorted`…) return a new stream and are lazy. Terminal operations (`collect`, `count`, `forEach`, `reduce`…) trigger execution, produce a result and close the stream. A pipeline has exactly one terminal operation.
 
+**Q3. Why are streams called lazy, and why does it matter?**
+Intermediate operations only describe work; nothing runs until a terminal operation. This allows loop fusion (one pass), short-circuiting (`findFirst` stops early) and working with infinite sources (`iterate` + `limit`).
 
+**Q4. In what order are operations executed?**
+Element by element through the whole chain, except stateful operations such as `sorted` and `distinct`, which buffer elements first.
+
+**Q5. `map` vs `flatMap`?**
+`map` turns each element into exactly one element. `flatMap` turns each element into a stream and concatenates them all into a single stream.
+
+**Q6. Can you reuse a stream?**
+No. After a terminal operation it is closed; another operation throws `IllegalStateException: stream has already been operated upon or closed`.
+
+**Q7. `findFirst` vs `findAny`?**
+`findFirst` returns the first element in encounter order. `findAny` may return any element; in parallel streams it's cheaper because threads don't need to coordinate.
+
+**Q8. `Collectors.toList()` vs `Stream.toList()`?**
+`Stream.toList()` (Java 16) returns an unmodifiable list. `Collectors.toList()` returns a mutable list (an `ArrayList` in practice, not guaranteed).
+
+**Q9. What does `reduce` do? Why must the operation be associative?**
+It folds elements into one value. With an identity it returns `T`; without one, `Optional<T>`. Parallel streams combine partial results in arbitrary groupings, so the operation must be associative and the identity truly neutral.
+
+**Q10. `groupingBy` vs `partitioningBy`?**
+`groupingBy` groups by any key into a `Map<K, …>`. `partitioningBy` splits by a predicate into exactly two groups, `Map<Boolean, …>`, with both keys always present.
+
+**Q11. What happens with duplicate keys in `Collectors.toMap`?**
+`IllegalStateException: Duplicate key …`. Pass a merge function `(a, b) -> …` as the third argument.
+
+**Q12. How does a parallel stream work? When should you avoid it?**
+A `Spliterator` splits the data and the chunks run on the common `ForkJoinPool`; results are combined. Avoid it for small data, I/O-bound work, shared mutable state, order-sensitive logic, and sources that split poorly (`LinkedList`, `iterate`).
+
+**Q13. `forEach` vs `forEachOrdered`?**
+Both are terminal. In a parallel stream `forEach` runs in any order; `forEachOrdered` respects encounter order (at some cost to parallelism).
+
+**Q14. What is `peek` for?**
+Debugging: it observes elements as they pass without changing them. Don't rely on it for logic; the stream may optimise it away (e.g. `count()` on a sized source).
+
+**Q15. Why use `IntStream` instead of `Stream<Integer>`?**
+No boxing (faster, less memory), plus `sum`, `average`, `max`, `summaryStatistics` and `range`.
+
+**Q16. Stateless vs stateful operations?**
+Stateless (`filter`, `map`, `peek`) handle each element independently. Stateful (`sorted`, `distinct`, `limit`/`skip` in ordered parallel streams) need knowledge of other elements and may buffer, which limits parallelism and needs memory.
+
+**Q17. What are short-circuiting operations?**
+Operations that can finish without processing all elements: `findFirst`, `findAny`, `anyMatch`, `allMatch`, `noneMatch`, `limit`, `takeWhile`. They make infinite streams usable.
+
+**Q18. Can a stream modify its source collection?**
+It mustn't. Modifying the source during the pipeline causes `ConcurrentModificationException` or undefined results. Produce a new collection instead.
+
+**Q19. Why can't lambdas in a stream modify a local variable?**
+Captured locals must be effectively final. Use `count()`, `reduce` or a collector instead of an external counter.
+
+**Q20. Are streams faster than loops?**
+Not necessarily. For simple work a loop is often as fast or faster. Streams win on readability and composability, and parallel streams can win on large CPU-heavy workloads.
+
+---
+
+## 15. Practice Problems (with Solutions)
+
+```java
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+public class StreamPractice {
+    record Employee(String name, String dept, double salary) {}
+
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(5, 3, 8, 3, 1, 8, 9, 2);
+
+        // 1. Even numbers, squared
+        System.out.println("1. " + nums.stream().filter(n -> n % 2 == 0).map(n -> n * n).toList());
+
+        // 2. Second highest distinct number
+        System.out.println("2. " + nums.stream().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(-1));
+
+        // 3. Duplicates
+        System.out.println("3. " + nums.stream()
+                .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()))
+                .entrySet().stream().filter(e -> e.getValue() > 1).map(Map.Entry::getKey).toList());
+
+        // 4. Character frequency (insertion order)
+        System.out.println("4. " + "banana".chars().mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting())));
+
+        // 5. First non-repeated character
+        Optional<Character> firstUnique = "swiss".chars().mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()))
+                .entrySet().stream().filter(e -> e.getValue() == 1).map(Map.Entry::getKey).findFirst();
+        System.out.println("5. " + firstUnique.orElse('-'));
+
+        // 6. Reverse each word of a sentence
+        System.out.println("6. " + Arrays.stream("java streams are fun".split(" "))
+                .map(w -> new StringBuilder(w).reverse().toString()).collect(Collectors.joining(" ")));
+
+        // 7. Longest word
+        System.out.println("7. " + Arrays.stream("java streams are fun".split(" "))
+                .max(Comparator.comparingInt(String::length)).orElse(""));
+
+        // 8. Sum of digits / factorial / primes
+        System.out.println("8. " + String.valueOf(98765).chars().map(Character::getNumericValue).sum()
+                + " " + IntStream.rangeClosed(1, 5).reduce(1, (a, b) -> a * b)
+                + " " + IntStream.rangeClosed(2, 30).filter(n -> IntStream.rangeClosed(2, (int) Math.sqrt(n)).noneMatch(d -> n % d == 0)).boxed().toList());
+
+        List<Employee> emps = List.of(
+                new Employee("Asha", "IT", 90_000), new Employee("Ravi", "HR", 50_000),
+                new Employee("Zoya", "IT", 120_000), new Employee("Kabir", "HR", 65_000),
+                new Employee("Meera", "Sales", 70_000));
+
+        // 9. Highest-paid employee per department
+        Map<String, String> topPerDept = emps.stream().collect(Collectors.groupingBy(Employee::dept,
+                java.util.TreeMap::new,
+                Collectors.collectingAndThen(Collectors.maxBy(Comparator.comparingDouble(Employee::salary)),
+                        e -> e.get().name())));
+        System.out.println("9. " + topPerDept);
+
+        // 10. Average salary per department, and names of those earning above it overall
+        double avg = emps.stream().mapToDouble(Employee::salary).average().orElse(0);
+        System.out.println("10. avg=" + avg + " above=" + emps.stream()
+                .filter(e -> e.salary() > avg).map(Employee::name).sorted().toList());
+
+        // 11. Top 2 salaries, names joined
+        System.out.println("11. " + emps.stream().sorted(Comparator.comparingDouble(Employee::salary).reversed())
+                .limit(2).map(Employee::name).collect(Collectors.joining(" & ")));
+
+        // 12. Flatten and dedupe skills
+        List<List<String>> skills = List.of(List.of("java", "sql"), List.of("java", "aws"), List.of("go"));
+        System.out.println("12. " + skills.stream().flatMap(List::stream).distinct().sorted().toList());
+    }
+}
+```
+
+**Output**
+```text
+1. [64, 64, 4]
+2. 8
+3. [3, 8]
+4. {b=1, a=3, n=2}
+5. w
+6. avaj smaerts era nuf
+7. streams
+8. 35 120 [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+9. {HR=Kabir, IT=Zoya, Sales=Meera}
+10. avg=79000.0 above=[Asha, Zoya]
+11. Zoya & Asha
+12. [aws, go, java, sql]
+```

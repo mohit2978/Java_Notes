@@ -1,102 +1,133 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
-  <defs>
-    <style>
-      .bg { fill: #1e1e2e; }
-      .title { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 700; fill: #cdd6f4; font-size: 18px; }
-      .subtitle { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 13px; fill: #a6adc8; }
-      .card { fill: #181825; stroke: #313244; stroke-width: 1.5; rx: 10px; }
-      .card-title { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 15px; }
-      .slot { fill: #313244; stroke: #45475a; stroke-width: 1.5; rx: 4px; }
-      .slot-txt { font-family: 'Consolas', monospace; font-size: 13px; fill: #cdd6f4; text-anchor: middle; }
-      .arrow-in { stroke: #a6e3a1; stroke-width: 2; marker-end: url(#arr-green); fill: none; }
-      .arrow-out { stroke: #f38ba8; stroke-width: 2; marker-end: url(#arr-red); fill: none; }
-      .lbl { font-family: 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; }
-      .desc-text { font-family: 'Segoe UI', sans-serif; font-size: 11.5px; fill: #bac2de; }
-    </style>
-    <marker id="arr-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-      <polygon points="0 0, 6 3, 0 6" fill="#a6e3a1" />
-    </marker>
-    <marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-      <polygon points="0 0, 6 3, 0 6" fill="#f38ba8" />
-    </marker>
-  </defs>
-
-  <rect width="920" height="380" rx="14" class="bg"/>
-
-  <text x="30" y="38" class="title">Queue (FIFO) vs Deque (Double Ended Queue)</text>
-  <text x="30" y="58" class="subtitle">Comparison of insertion and removal mechanics at queue boundaries</text>
-
-  <!-- Left: Standard Queue (FIFO) -->
-  <g transform="translate(30, 80)">
-    <rect width="420" height="275" class="card" stroke="#89b4fa"/>
-    <text x="20" y="30" class="card-title" fill="#89b4fa">1. Standard Queue (FIFO: First-In-First-Out)</text>
-    <line x1="20" y1="42" x2="400" y2="42" stroke="#313244" stroke-width="1.5"/>
-
-    <!-- Remove (Front) -->
-    <path d="M 60 120 L 20 120" class="arrow-out"/>
-    <text x="5" y="105" class="lbl" fill="#f38ba8">Remove (Front)</text>
-    <text x="5" y="145" class="desc-text">poll() / remove()</text>
-
-    <!-- Queue Slots -->
-    <g transform="translate(85, 100)">
-      <rect x="0" y="0" width="45" height="40" class="slot"/>
-      <text x="22.5" y="25" class="slot-txt">1</text>
-      <rect x="50" y="0" width="45" height="40" class="slot"/>
-      <text x="72.5" y="25" class="slot-txt">2</text>
-      <rect x="100" y="0" width="45" height="40" class="slot"/>
-      <text x="122.5" y="25" class="slot-txt">3</text>
-      <rect x="150" y="0" width="45" height="40" class="slot"/>
-      <text x="172.5" y="25" class="slot-txt">4</text>
-    </g>
-
-    <!-- Insert (Rear) -->
-    <path d="M 330 120 L 290 120" class="arrow-in"/>
-    <text x="300" y="105" class="lbl" fill="#a6e3a1">Insert (Rear)</text>
-    <text x="300" y="145" class="desc-text">offer() / add()</text>
-
-    <g transform="translate(20, 180)">
-      <rect width="380" height="75" fill="#313244" rx="6"/>
-      <text x="12" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#89b4fa">Queue Contract:</text>
-      <text x="12" y="42" class="desc-text">• Insert at REAR only, Remove from FRONT only.</text>
-      <text x="12" y="60" class="desc-text">• Real-world: Printer jobs, task scheduling, BFS.</text>
-    </g>
-  </g>
-
-  <!-- Right: Deque (Double-Ended Queue) -->
-  <g transform="translate(470, 80)">
-    <rect width="420" height="275" class="card" stroke="#cba6f7"/>
-    <text x="20" y="30" class="card-title" fill="#cba6f7">2. Deque (Double Ended: FIFO + LIFO)</text>
-    <line x1="20" y1="42" x2="400" y2="42" stroke="#313244" stroke-width="1.5"/>
-
-    <!-- Front Operations -->
-    <path d="M 60 108 L 20 108" class="arrow-out"/>
-    <text x="5" y="98" class="lbl" fill="#f38ba8">pollFirst()</text>
-    <path d="M 20 132 L 60 132" class="arrow-in"/>
-    <text x="5" y="152" class="lbl" fill="#a6e3a1">offerFirst()</text>
-
-    <!-- Deque Slots -->
-    <g transform="translate(90, 100)">
-      <rect x="0" y="0" width="45" height="40" class="slot" stroke="#cba6f7"/>
-      <text x="22.5" y="25" class="slot-txt">1</text>
-      <rect x="50" y="0" width="45" height="40" class="slot" stroke="#cba6f7"/>
-      <text x="72.5" y="25" class="slot-txt">2</text>
-      <rect x="100" y="0" width="45" height="40" class="slot" stroke="#cba6f7"/>
-      <text x="122.5" y="25" class="slot-txt">3</text>
-      <rect x="150" y="0" width="45" height="40" class="slot" stroke="#cba6f7"/>
-      <text x="172.5" y="25" class="slot-txt">4</text>
-    </g>
-
-    <!-- Rear Operations -->
-    <path d="M 335 108 L 295 108" class="arrow-in"/>
-    <text x="300" y="98" class="lbl" fill="#a6e3a1">offerLast()</text>
-    <path d="M 295 132 L 335 132" class="arrow-out"/>
-    <text x="300" y="152" class="lbl" fill="#f38ba8">pollLast()</text>
-
-    <g transform="translate(20, 180)">
-      <rect width="380" height="75" fill="#313244" rx="6"/>
-      <text x="12" y="22" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#cba6f7">Deque Capabilities:</text>
-      <text x="12" y="42" class="desc-text">• Insert &amp; remove at BOTH Front and Rear.</text>
-      <text x="12" y="60" class="desc-text">• Implemented by <tspan fill="#cba6f7" font-weight="600">ArrayDeque</tspan> &amp; <tspan fill="#cba6f7" font-weight="600">LinkedList</tspan> (Faster than Stack!).</text>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560"><rect width="1040" height="560" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Queue (FIFO) vs Deque (both ends)</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Queue: insert at tail, remove from head.  Deque: insert and remove at either end</text>
+<text x="40" y="125.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="20" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">Queue</text>
+<polygon points="329.5,139.2 419.8,139.3 419.1,195.8 330.8,196.6" fill="#74c0fc" opacity="0.16"/>
+<path d="M327.6,140.8 Q367.4,139.2 421.9,140.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329.7,140.2 Q369.5,140.7 420.4,140.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M420.0,139.0 Q420.0,165.0 420.8,198.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420.7,140.1 Q419.9,165.8 420.7,196.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M421.8,195.2 Q378.5,196.8 327.7,196.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.9,195.7 Q374.4,196.5 330.9,195.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M329.7,196.6 Q329.7,165.1 330.7,138.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330.5,196.2 Q329.2,171.0 329.5,139.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="375.0" y="173.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">10</text>
+<polygon points="427.4,139.9 517.1,140.4 518.8,196.9 428.5,196.9" fill="#74c0fc" opacity="0.16"/>
+<path d="M428.2,140.6 Q482.4,139.8 520.0,139.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M427.8,140.8 Q466.5,139.9 517.7,139.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M518.9,139.4 Q518.4,163.6 517.5,196.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518.3,139.4 Q518.8,164.3 517.2,196.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M519.5,196.0 Q474.8,195.4 427.2,195.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M517.5,196.7 Q474.4,197.1 428.6,196.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M427.4,195.8 Q427.5,163.8 428.8,139.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M428.7,196.3 Q428.9,169.1 428.5,140.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="473.0" y="173.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">20</text>
+<polygon points="526.0,139.2 615.4,140.7 616.8,196.8 525.7,196.3" fill="#74c0fc" opacity="0.16"/>
+<path d="M523.6,140.8 Q574.5,140.4 618.9,139.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M526.3,139.2 Q579.3,141.1 616.7,139.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M616.4,139.1 Q615.7,168.2 615.5,195.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M616.7,139.3 Q615.2,162.5 616.6,196.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M618.9,196.5 Q574.2,195.6 523.8,196.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M616.2,196.0 Q579.4,197.1 526.7,196.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M526.6,196.2 Q525.1,163.9 526.1,138.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525.5,196.0 Q526.5,170.1 526.8,139.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="571.0" y="173.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">30</text>
+<polygon points="623.2,140.2 714.8,140.0 713.9,196.7 624.6,195.1" fill="#74c0fc" opacity="0.16"/>
+<path d="M621.2,140.7 Q673.8,139.8 714.2,139.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M624.1,140.7 Q666.1,140.0 714.4,139.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M713.5,139.3 Q714.0,163.2 713.7,198.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M714.3,140.2 Q713.1,169.4 713.7,196.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M715.1,195.4 Q667.1,195.3 623.7,195.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M713.2,195.4 Q675.6,195.6 624.6,195.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M623.8,197.7 Q624.2,172.7 623.4,139.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M623.1,195.1 Q623.7,170.2 624.8,140.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="669.0" y="173.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">40</text>
+<text x="375" y="225.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">HEAD</text>
+<text x="669" y="225.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">TAIL</text>
+<path d="M320.0,168.0 Q255.6,168.6 190.0,168.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.0,168.1 Q195.5,170.8 201.3,174.3" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.3,168.4 Q195.5,164.7 200.8,162.9" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="200.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">poll() / remove()</text>
+<path d="M860.0,168.0 Q794.6,168.9 730.0,168.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.4,167.7 Q736.2,171.1 740.3,173.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M729.8,167.8 Q736.4,165.3 741.4,162.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="860" y="200.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">offer() / add()</text>
+<text x="375" y="255.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">peek() / element() look at the head without removing</text>
+<text x="40" y="335.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="20" fill="#b197fc" text-anchor="start" font-weight="bold" xml:space="preserve">Deque</text>
+<polygon points="329.8,359.0 419.4,360.1 420.4,416.2 329.7,416.9" fill="#b197fc" opacity="0.16"/>
+<path d="M328.6,359.7 Q382.0,361.1 419.4,359.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330.7,360.5 Q382.7,359.4 419.4,359.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M420.8,357.2 Q419.7,388.4 420.0,417.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.7,359.3 Q420.8,382.8 419.2,416.9" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M421.4,416.4 Q366.1,415.6 328.4,416.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M420.0,415.4 Q374.1,415.5 330.6,416.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M330.7,416.1 Q329.8,385.8 329.8,359.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329.1,416.8 Q329.1,383.8 329.4,359.4" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="375.0" y="393.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">10</text>
+<polygon points="428.7,360.6 517.5,360.1 518.0,416.4 427.4,416.7" fill="#b197fc" opacity="0.16"/>
+<path d="M426.1,360.2 Q479.5,359.7 519.6,360.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M428.3,360.7 Q469.5,360.9 518.2,359.2" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M518.2,359.1 Q518.4,393.1 518.6,418.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518.3,360.4 Q517.3,392.3 518.2,416.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M520.6,415.5 Q473.3,416.0 427.3,415.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M518.4,415.3 Q465.6,415.4 428.9,416.6" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M428.4,415.2 Q428.2,392.8 428.0,357.8" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M428.4,416.6 Q427.7,383.6 427.6,359.8" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="473.0" y="393.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">20</text>
+<polygon points="526.2,359.1 615.8,360.9 616.5,416.7 525.6,416.4" fill="#b197fc" opacity="0.16"/>
+<path d="M524.8,359.6 Q577.8,358.9 617.6,359.8" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525.7,360.2 Q577.2,360.3 615.6,360.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M615.3,360.2 Q616.7,391.9 615.4,417.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M616.3,360.7 Q616.5,392.9 616.0,415.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M616.2,416.8 Q563.8,416.6 523.2,416.1" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615.2,416.6 Q563.7,415.6 525.4,416.4" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M525.7,418.8 Q525.1,390.8 526.2,359.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M525.5,416.8 Q526.9,391.7 526.8,360.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="571.0" y="393.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">30</text>
+<polygon points="625.0,359.1 714.8,360.4 714.3,416.7 623.2,415.4" fill="#b197fc" opacity="0.16"/>
+<path d="M624.3,360.5 Q674.0,359.7 714.5,359.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M624.1,359.5 Q664.3,359.4 714.2,359.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M713.5,357.4 Q714.3,393.0 713.4,417.1" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M714.0,359.2 Q713.6,392.9 713.7,416.4" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M714.3,415.2 Q670.0,416.3 623.6,416.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M713.6,416.1 Q675.9,416.2 624.7,416.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M624.4,416.5 Q624.2,386.7 623.9,359.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M623.4,415.6 Q623.3,393.1 623.9,359.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="669.0" y="393.6" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">40</text>
+<path d="M190.0,370.0 Q255.3,369.3 320.0,370.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320.8,370.8 Q314.6,367.2 308.7,364.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320.7,369.5 Q314.9,372.4 309.1,374.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M320.0,405.0 Q255.8,405.2 190.0,405.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.2,404.2 Q195.8,407.9 201.1,411.5" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190.2,405.1 Q196.3,402.7 200.6,399.5" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="350.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">offerFirst / push</text>
+<text x="185" y="440.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">pollFirst / pop</text>
+<path d="M860.0,370.0 Q795.0,370.7 730.0,370.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.3,370.8 Q735.0,372.3 741.6,374.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.6,370.6 Q735.3,367.1 740.1,364.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.0,405.0 Q794.2,404.8 860.0,405.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.8,405.6 Q853.9,401.9 848.9,400.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.1,404.6 Q855.6,406.9 849.5,410.6" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="865" y="350.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">offerLast / offer</text>
+<text x="865" y="440.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">pollLast</text>
+<polygon points="59.2,475.3 500.3,475.3 500.0,535.1 60.4,534.1" fill="#ffa94d" opacity="0.16"/>
+<path d="M58.5,475.2 Q265.4,474.2 499.6,475.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.4,475.5 Q320.1,473.1 500.1,474.9" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M500.2,473.5 Q499.9,502.1 500.0,536.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500.1,474.4 Q499.9,506.0 500.8,535.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M501.5,534.7 Q296.6,535.9 58.3,535.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500.3,534.7 Q291.6,535.9 60.7,535.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M59.1,537.7 Q61.0,511.7 59.1,475.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.5,535.8 Q60.1,508.3 59.8,474.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="280.0" y="502.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">As a Stack (LIFO)</text>
+<text x="280.0" y="525.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">push / pop / peek → all on the HEAD</text>
+<polygon points="539.9,475.5 979.6,474.2 980.6,534.2 539.1,534.0" fill="#38d9a9" opacity="0.16"/>
+<path d="M537.2,475.3 Q745.7,477.1 980.9,474.8" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540.0,475.8 Q766.4,476.1 979.9,475.4" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M979.3,474.7 Q980.9,502.6 980.4,536.0" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M980.3,475.7 Q979.3,502.8 979.8,535.7" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M980.1,535.4 Q740.4,533.5 538.5,535.1" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M979.6,534.7 Q722.7,534.5 539.2,535.7" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M539.7,536.5 Q540.0,500.9 539.9,475.2" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.1,535.4 Q539.3,500.6 540.5,474.9" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="760.0" y="502.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">As a Queue (FIFO)</text>
+<text x="760.0" y="525.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">offer → tail · poll / peek → head</text></svg>

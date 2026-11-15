@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" width="1180" height="470"><defs><pattern id="h0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="9" stroke="#ff8787" stroke-width="1.3" opacity="0.45"/></pattern></defs><rect width="1180" height="470" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Why default methods exist</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Adding a method to an interface that 1000 classes already implement</text>
+<text x="40" y="110.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#ff8787" text-anchor="start" font-weight="bold" xml:space="preserve">add an ABSTRACT method</text>
+<polygon points="40.2,125.4 300.0,125.0 299.7,185.7 39.5,184.2" fill="#ffd43b" opacity="0.16"/>
+<path d="M38.8,124.7 Q157.7,123.0 301.9,125.7" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.5,124.3 Q186.6,124.9 299.3,125.8" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M300.6,123.5 Q299.5,159.5 299.6,185.3" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299.5,124.4 Q300.9,149.3 300.4,184.7" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M299.7,184.4 Q183.4,184.6 39.9,185.5" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299.5,185.2 Q148.1,183.1 39.6,184.3" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.1,188.0 Q40.5,160.8 40.7,124.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.4,185.8 Q40.6,150.3 40.6,125.9" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="170.0" y="153.1" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">interface Bird</text>
+<text x="170.0" y="174.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">canFly();  getMinHeight(); ← new</text>
+<polygon points="360.7,129.1 529.9,129.1 530.5,179.1 360.5,180.5" fill="#ff8787" opacity="0.16"/>
+<polygon points="360.0,130.0 530.0,130.0 530.0,180.0 360.0,180.0" fill="url(#h0)"/>
+<path d="M360.4,129.7 Q454.8,131.6 531.8,130.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359.1,129.7 Q450.9,129.8 530.0,129.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M529.8,127.5 Q529.7,155.0 529.6,181.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M529.5,129.8 Q530.9,158.0 529.9,180.1" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M530.6,180.1 Q452.1,178.4 357.4,180.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M529.5,179.9 Q437.7,180.9 360.1,179.4" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M360.5,182.1 Q359.4,159.6 359.9,127.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360.2,179.7 Q360.2,156.1 360.9,130.8" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="445.0" y="152.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Eagle</text>
+<text x="445.0" y="173.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">✘ compile error</text>
+<polygon points="550.4,129.1 719.7,130.2 719.6,179.9 549.9,179.5" fill="#ff8787" opacity="0.16"/>
+<polygon points="550.0,130.0 720.0,130.0 720.0,180.0 550.0,180.0" fill="url(#h0)"/>
+<path d="M548.8,129.9 Q649.8,129.0 720.1,129.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549.6,129.9 Q634.8,131.3 719.4,130.9" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M720.1,128.9 Q719.3,158.3 720.2,182.3" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.3,130.4 Q719.2,154.1 719.4,180.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M722.5,180.5 Q632.4,180.4 549.3,180.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720.0,179.7 Q623.6,180.4 549.2,179.4" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M549.6,181.6 Q549.5,150.8 549.2,127.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549.2,179.5 Q550.0,158.9 549.4,129.7" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="635.0" y="152.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Sparrow</text>
+<text x="635.0" y="173.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">✘ compile error</text>
+<polygon points="739.1,130.0 910.3,129.2 909.2,180.1 740.4,179.9" fill="#ff8787" opacity="0.16"/>
+<polygon points="740.0,130.0 910.0,130.0 910.0,180.0 740.0,180.0" fill="url(#h0)"/>
+<path d="M739.3,129.2 Q811.7,129.7 910.7,130.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M739.4,129.8 Q821.6,129.1 909.1,129.4" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M909.4,127.3 Q910.0,149.4 910.5,179.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M909.7,129.4 Q910.7,151.5 910.6,180.0" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M913.0,180.9 Q820.9,178.5 738.2,180.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M909.2,180.3 Q839.0,180.7 740.5,179.9" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M740.6,180.3 Q740.7,159.6 740.5,130.6" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M739.4,180.8 Q740.6,157.3 740.1,130.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="825.0" y="152.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">… 998 more</text>
+<text x="825.0" y="173.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">✘ compile error</text>
+<text x="40" y="270.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#69db7c" text-anchor="start" font-weight="bold" xml:space="preserve">add a DEFAULT method</text>
+<polygon points="40.5,284.6 299.9,284.0 300.4,365.6 39.2,364.2" fill="#ffd43b" opacity="0.16"/>
+<path d="M39.5,284.5 Q145.4,283.5 301.7,284.6" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.5,285.8 Q168.7,286.8 300.1,285.2" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M299.2,283.1 Q300.6,326.5 300.0,367.2" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.7,284.1 Q299.1,329.2 300.6,364.2" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M302.1,365.6 Q178.7,363.6 39.2,365.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.4,364.9 Q160.2,365.4 40.8,365.8" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.9,364.9 Q39.1,319.3 39.7,284.3" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.6,365.2 Q39.5,317.1 39.5,284.9" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="170.0" y="308.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">interface Bird</text>
+<text x="170.0" y="330.3" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">void canFly();</text>
+<text x="170.0" y="344.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">default int getMinHeight() {</text>
+<text x="170.0" y="358.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    return 100; }</text>
+<polygon points="360.9,299.9 530.0,300.0 529.8,350.3 360.9,349.7" fill="#69db7c" opacity="0.16"/>
+<path d="M360.3,299.5 Q432.4,300.3 531.7,300.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360.7,299.9 Q461.6,300.0 530.8,300.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M530.2,298.8 Q530.5,328.2 529.8,353.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530.4,300.5 Q530.2,323.9 529.8,350.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M530.5,350.7 Q452.1,350.0 358.7,350.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530.4,349.6 Q435.0,348.7 359.3,350.4" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M360.7,349.9 Q359.4,327.0 359.4,297.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359.6,349.9 Q359.6,322.8 360.0,299.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="445.0" y="322.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Eagle</text>
+<text x="445.0" y="343.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">✔ compiles, inherits it</text>
+<polygon points="550.7,300.1 720.0,299.6 719.2,349.9 550.9,349.4" fill="#69db7c" opacity="0.16"/>
+<path d="M548.3,299.4 Q649.4,299.9 720.4,300.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.2,300.8 Q637.9,299.4 720.4,299.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M720.9,299.8 Q719.9,321.7 720.7,351.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.8,300.8 Q719.4,326.0 720.2,349.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M721.8,350.7 Q632.4,350.2 548.9,350.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720.3,350.3 Q621.3,349.1 550.0,350.3" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M549.7,351.6 Q550.5,325.8 550.9,298.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.3,349.7 Q549.5,328.6 550.4,300.0" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="635.0" y="322.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Sparrow</text>
+<text x="635.0" y="343.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">✔ compiles, inherits it</text>
+<polygon points="739.2,300.1 910.4,300.7 909.8,350.7 739.0,350.1" fill="#69db7c" opacity="0.16"/>
+<path d="M739.8,300.5 Q821.1,299.3 910.6,299.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M739.6,300.2 Q809.0,299.1 910.2,299.4" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M910.0,297.7 Q910.8,320.5 910.2,349.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M909.6,299.7 Q909.9,326.7 909.5,350.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M909.9,349.3 Q819.8,349.8 737.8,349.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M910.4,349.5 Q813.1,349.4 740.6,350.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M740.7,351.2 Q739.6,322.2 739.8,300.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740.6,349.4 Q739.7,326.0 740.7,300.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="825.0" y="322.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">… 998 more</text>
+<text x="825.0" y="343.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="11" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">✔ compiles, inherits it</text>
+<text x="590" y="420.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">Java 8 used exactly this to add stream(), forEach(), removeIf() to Collection without breaking every library</text></svg>

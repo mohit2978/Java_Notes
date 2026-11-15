@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440"><rect width="1120" height="440" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Where Future, FutureTask and CompletableFuture fit</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Blue = interface, violet = class</text>
+<polygon points="60.8,99.8 230.2,100.7 229.5,150.0 60.2,150.9" fill="#74c0fc" opacity="0.16"/>
+<path d="M60.7,100.0 Q132.9,101.1 231.6,100.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.0,99.4 Q161.1,98.7 229.9,99.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M229.6,97.9 Q230.0,127.5 229.7,149.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.4,99.6 Q230.3,128.7 230.5,149.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M229.9,149.3 Q159.3,149.4 58.6,149.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230.1,149.4 Q142.7,149.2 60.1,149.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M59.6,152.3 Q60.4,129.4 60.8,99.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.5,149.8 Q60.3,129.6 59.3,99.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="145.0" y="130.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Runnable</text>
+<polygon points="380.3,99.3 549.8,100.6 550.6,150.5 379.9,150.4" fill="#74c0fc" opacity="0.16"/>
+<path d="M380.5,99.8 Q449.9,98.5 550.5,100.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380.7,99.2 Q478.5,100.7 549.5,99.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M550.8,98.9 Q550.3,129.7 549.6,151.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.0,99.2 Q549.1,129.2 550.5,149.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M551.3,150.4 Q459.1,151.4 376.8,150.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M550.3,150.4 Q482.0,151.1 380.4,149.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M379.5,151.1 Q379.1,123.1 379.4,98.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M379.6,149.3 Q379.6,123.7 379.7,99.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="465.0" y="130.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Future&lt;V&gt;</text>
+<polygon points="759.6,101.0 990.2,100.7 990.3,151.0 760.0,150.0" fill="#74c0fc" opacity="0.16"/>
+<path d="M759.4,99.4 Q895.9,100.6 992.6,100.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759.3,100.3 Q871.9,101.7 990.5,99.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M989.3,98.0 Q990.7,124.9 989.6,151.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M989.9,99.4 Q989.8,127.8 989.7,149.9" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M991.3,150.4 Q886.0,152.0 757.5,149.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M989.4,149.3 Q856.0,150.6 759.9,149.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M760.5,151.4 Q760.9,122.1 759.5,97.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759.8,150.3 Q759.4,121.6 759.8,100.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="875.0" y="130.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">CompletionStage&lt;T&gt;</text>
+<polygon points="209.6,205.7 420.7,205.3 419.1,255.9 209.3,254.2" fill="#74c0fc" opacity="0.16"/>
+<path d="M207.6,205.4 Q307.5,206.6 420.5,204.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209.6,204.1 Q299.4,203.4 420.4,204.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M420.0,205.0 Q419.3,234.0 419.6,257.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.8,204.2 Q420.4,233.9 420.5,254.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M421.3,254.9 Q334.4,255.7 208.0,254.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.4,255.2 Q320.7,254.3 209.9,254.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M210.3,257.3 Q210.8,233.6 210.3,202.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M209.4,255.4 Q210.5,229.8 210.7,205.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="315.0" y="235.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">RunnableFuture&lt;V&gt;</text>
+<polygon points="220.9,314.3 411.0,315.7 409.7,365.1 220.7,365.5" fill="#b197fc" opacity="0.16"/>
+<path d="M217.9,314.9 Q305.3,316.3 411.4,315.8" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219.6,315.5 Q317.2,316.4 410.1,314.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M410.1,312.8 Q409.5,344.3 410.9,367.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410.8,314.2 Q410.0,340.1 410.3,365.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M412.3,364.5 Q301.4,365.5 217.3,364.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M410.0,364.7 Q297.4,366.4 220.4,365.1" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M219.5,368.1 Q220.9,338.5 220.0,313.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219.4,365.4 Q219.3,336.5 220.0,314.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="315.0" y="345.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">FutureTask&lt;V&gt;</text>
+<polygon points="620.0,314.1 869.9,314.1 869.8,364.1 620.7,365.5" fill="#b197fc" opacity="0.16"/>
+<path d="M620.4,314.4 Q750.3,314.9 872.6,314.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.4,315.7 Q735.0,313.2 870.7,314.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M870.0,313.9 Q869.4,344.6 870.8,367.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870.1,314.8 Q870.4,343.8 870.7,364.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M871.4,364.8 Q734.1,364.0 617.8,365.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M870.0,364.3 Q764.2,363.3 619.5,365.6" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M620.3,365.3 Q619.2,336.4 620.9,315.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620.2,365.8 Q620.2,340.8 620.4,315.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="745.0" y="345.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">CompletableFuture&lt;T&gt;</text>
+<path d="M315.0,203.0 Q231.0,179.4 145.0,154.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M145.3,153.3 Q150.3,158.9 154.8,161.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M145.7,154.2 Q150.9,152.5 156.2,152.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.0,203.0 Q390.5,179.2 465.0,154.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M464.3,153.3 Q458.4,153.0 452.2,153.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M464.8,153.6 Q460.3,158.6 456.0,162.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.0,313.0 Q315.5,286.0 315.0,259.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M314.7,259.4 Q312.3,264.1 309.9,270.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M315.2,258.8 Q318.6,264.8 320.4,270.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M745.0,313.0 Q604.8,234.3 465.0,154.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M464.9,154.1 Q468.7,159.3 470.5,163.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M464.7,153.7 Q471.7,154.5 477.5,154.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M745.0,313.0 Q810.9,232.6 875.0,154.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<path d="M875.0,153.7 Q869.7,156.6 865.2,159.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M875.8,154.8 Q873.0,160.5 872.5,166.1" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="395.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">what submit() returns</text>
+<text x="745" y="395.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">supplyAsync / runAsync / new CompletableFuture&lt;&gt;()</text>
+<text x="875" y="185.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">the chaining API:</text>
+<text x="875" y="201.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">thenApply, thenCompose,</text>
+<text x="875" y="218.8" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">thenCombine, exceptionally…</text></svg>

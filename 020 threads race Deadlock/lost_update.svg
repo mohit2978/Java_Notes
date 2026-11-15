@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 450" width="1180" height="450"><defs><pattern id="h0" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><line x1="0" y1="0" x2="0" y2="9" stroke="#ff8787" stroke-width="1.3" opacity="0.45"/></pattern></defs><rect width="1180" height="450" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Why count++ loses updates</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">count++ is three steps: READ, ADD, WRITE</text>
+<text x="40" y="160.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">T1</text>
+<polygon points="121.0,129.8 359.3,130.9 360.6,180.2 120.8,180.3" fill="#74c0fc" opacity="0.16"/>
+<path d="M120.3,129.6 Q263.8,129.0 361.6,129.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119.7,129.7 Q252.1,129.2 360.8,130.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M359.2,128.3 Q360.8,151.6 359.9,182.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359.5,130.5 Q360.6,158.6 359.4,180.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M362.0,179.5 Q248.5,179.4 119.2,179.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359.6,179.7 Q261.4,178.8 120.8,180.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M120.2,181.6 Q119.7,160.0 120.8,129.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120.5,180.2 Q119.5,150.5 120.3,129.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="240.0" y="160.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">READ 500</text>
+<polygon points="409.9,129.4 650.2,129.1 650.1,179.6 409.8,180.9" fill="#74c0fc" opacity="0.16"/>
+<path d="M409.6,130.4 Q518.3,130.0 650.7,129.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409.5,129.4 Q519.1,128.3 650.8,130.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M650.5,129.3 Q650.0,152.1 650.5,180.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M649.5,130.5 Q650.1,151.5 650.0,179.9" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M652.1,180.9 Q547.2,178.0 410.1,180.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M649.4,179.6 Q509.2,179.7 410.2,179.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M410.5,181.6 Q410.6,153.3 409.9,128.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409.7,179.1 Q410.2,153.5 409.4,130.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="530.0" y="160.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">ADD → 501</text>
+<polygon points="700.5,129.2 939.7,130.9 940.0,179.8 700.4,179.9" fill="#74c0fc" opacity="0.16"/>
+<path d="M699.7,129.9 Q837.9,128.5 940.4,130.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M699.4,130.7 Q816.5,128.8 939.9,130.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M940.9,127.6 Q939.2,154.4 939.8,183.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M939.7,129.8 Q940.0,156.7 940.9,180.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M942.0,180.5 Q809.1,178.9 699.5,179.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940.9,180.3 Q838.7,182.0 699.2,180.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M699.9,180.9 Q700.1,150.1 699.2,128.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700.3,179.2 Q700.1,158.6 700.0,130.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="820.0" y="160.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">WRITE 501</text>
+<text x="40" y="270.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#ffa94d" text-anchor="start" font-weight="bold" xml:space="preserve">T2</text>
+<polygon points="229.7,240.0 470.4,240.3 469.1,290.2 230.8,291.0" fill="#ffa94d" opacity="0.16"/>
+<path d="M229.2,240.3 Q338.4,241.4 470.1,239.5" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230.5,240.2 Q371.9,241.8 469.3,240.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M470.3,237.2 Q469.6,267.1 469.5,291.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.4,240.3 Q470.9,262.6 469.8,290.9" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M472.7,289.9 Q342.5,288.6 227.9,289.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.8,290.3 Q367.9,291.7 229.2,290.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M229.6,291.1 Q229.9,267.4 229.9,237.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229.4,289.5 Q230.4,260.2 230.0,240.0" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="350.0" y="270.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">READ 500</text>
+<polygon points="520.9,239.8 759.9,240.5 760.0,290.0 520.4,290.3" fill="#ffa94d" opacity="0.16"/>
+<path d="M517.7,239.6 Q645.0,239.9 763.1,239.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M519.4,240.7 Q640.9,239.0 760.2,240.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M759.6,237.9 Q760.6,269.2 759.7,292.8" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.3,240.4 Q760.3,265.4 760.6,290.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M761.8,290.9 Q626.3,290.3 519.5,290.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.1,290.4 Q620.5,288.2 519.4,290.9" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M520.1,291.9 Q519.7,269.8 519.7,237.9" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M519.8,290.8 Q519.9,262.6 520.8,240.2" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="640.0" y="270.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">ADD → 501</text>
+<polygon points="809.4,239.3 1050.1,239.4 1049.0,291.0 809.5,289.7" fill="#ffa94d" opacity="0.16"/>
+<path d="M808.2,239.8 Q920.4,239.3 1049.7,239.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M810.4,239.2 Q938.4,241.4 1050.5,240.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1049.4,239.3 Q1050.7,261.3 1049.5,292.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1050.8,239.4 Q1049.8,262.3 1050.1,289.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1051.4,290.5 Q936.5,288.6 808.7,289.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1049.8,289.8 Q947.5,288.0 810.0,289.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M809.5,292.2 Q810.5,265.0 810.1,239.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M810.0,289.1 Q810.8,262.5 809.3,239.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="930.0" y="270.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">WRITE 501</text>
+<polygon points="859.7,359.4 1140.5,360.0 1140.2,415.5 860.9,415.6" fill="#ff8787" opacity="0.16"/>
+<polygon points="860.0,360.0 1140.0,360.0 1140.0,416.0 860.0,416.0" fill="url(#h0)"/>
+<path d="M859.0,360.6 Q1005.5,361.0 1141.7,360.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.4,360.5 Q1010.6,360.2 1139.8,359.9" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1139.8,358.6 Q1139.2,386.4 1140.7,417.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1139.2,359.5 Q1140.5,386.9 1140.8,415.1" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1143.2,415.6 Q1028.3,415.4 858.3,415.8" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1139.2,415.7 Q988.8,415.2 860.2,416.6" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M859.2,416.4 Q860.8,388.0 860.5,358.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.6,416.8 Q859.6,387.7 860.0,360.8" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="1000.0" y="386.1" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">count = 501</text>
+<text x="1000.0" y="410.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">expected 502: one update lost</text>
+<text x="450" y="385.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">both read 500 before either wrote</text>
+<text x="450" y="415.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">fix: AtomicInteger.incrementAndGet() or synchronized</text></svg>

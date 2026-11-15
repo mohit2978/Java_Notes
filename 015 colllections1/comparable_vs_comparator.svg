@@ -1,67 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
-  <defs>
-    <style>
-      .bg { fill: #1e1e2e; }
-      .title { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 700; fill: #cdd6f4; font-size: 18px; }
-      .subtitle { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 13px; fill: #a6adc8; }
-      .card-comp { fill: #181825; stroke: #89b4fa; stroke-width: 1.5; rx: 10px; }
-      .card-cmpr { fill: #181825; stroke: #f9e2af; stroke-width: 1.5; rx: 10px; }
-      .section-title { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 700; font-size: 14.5px; }
-      .code-line { font-family: 'Consolas', 'Fira Code', monospace; font-size: 11.5px; fill: #cdd6f4; }
-      .code-kw { fill: #cba6f7; font-weight: 600; }
-      .code-fn { fill: #89b4fa; }
-      .code-str { fill: #a6e3a1; }
-      .code-cmt { fill: #6c7086; font-style: italic; }
-      .desc-text { font-family: 'Segoe UI', sans-serif; font-size: 11.5px; fill: #bac2de; }
-    </style>
-  </defs>
-
-  <rect width="920" height="380" rx="14" class="bg"/>
-
-  <text x="30" y="38" class="title">Comparable vs Comparator in Java</text>
-  <text x="30" y="58" class="subtitle">Internal single natural ordering vs external multiple customized sort strategies</text>
-
-  <!-- Left: Comparable -->
-  <g transform="translate(30, 80)">
-    <rect width="420" height="275" class="card-comp"/>
-    <text x="20" y="28" class="section-title" fill="#89b4fa">1. Comparable&lt;T&gt; (Natural Ordering)</text>
-    <line x1="20" y1="40" x2="400" y2="40" stroke="#313244" stroke-width="1.5"/>
-
-    <g transform="translate(20, 60)">
-      <text x="0" y="0" class="code-line"><tspan class="code-kw">class</tspan> Car <tspan class="code-kw">implements</tspan> <tspan fill="#89b4fa">Comparable&lt;Car&gt;</tspan> {</text>
-      <text x="15" y="18" class="code-line">  String name; <tspan class="code-kw">int</tspan> price;</text>
-      <text x="15" y="40" class="code-line">  <tspan class="code-kw">public int</tspan> <tspan class="code-fn">compareTo</tspan>(Car other) {</text>
-      <text x="30" y="58" class="code-line">    <tspan class="code-kw">return</tspan> <tspan class="code-kw">this</tspan>.price - other.price;</text>
-      <text x="15" y="76" class="code-line">  }</text>
-      <text x="0" y="94" class="code-line">}</text>
-
-      <line x1="0" y1="110" x2="380" y2="110" stroke="#313244" stroke-width="1"/>
-      <text x="0" y="132" class="desc-text">• Package: <tspan fill="#89b4fa" font-weight="600">java.lang</tspan></text>
-      <text x="0" y="152" class="desc-text">• Defined <tspan fill="#89b4fa" font-weight="600">inside</tspan> the domain class itself.</text>
-      <text x="0" y="172" class="desc-text">• Single sort sequence (natural order).</text>
-      <text x="0" y="192" class="desc-text">• Usage: <tspan class="code-line" fill="#89b4fa">Collections.sort(cars);</tspan></text>
-    </g>
-  </g>
-
-  <!-- Right: Comparator -->
-  <g transform="translate(470, 80)">
-    <rect width="420" height="275" class="card-cmpr"/>
-    <text x="20" y="28" class="section-title" fill="#f9e2af">2. Comparator&lt;T&gt; (Custom Sort Strategy)</text>
-    <line x1="20" y1="40" x2="400" y2="40" stroke="#313244" stroke-width="1.5"/>
-
-    <g transform="translate(20, 60)">
-      <text x="0" y="0" class="code-line"><tspan class="code-cmt">// Defined externally via Lambdas / Classes</tspan></text>
-      <text x="0" y="20" class="code-line">Comparator&lt;Car&gt; byPrice =</text>
-      <text x="20" y="38" class="code-line">(c1, c2) -&gt; c1.price - c2.price;</text>
-
-      <text x="0" y="62" class="code-line">Comparator&lt;Car&gt; byName =</text>
-      <text x="20" y="80" class="code-line">(c1, c2) -&gt; c1.name.compareTo(c2.name);</text>
-
-      <line x1="0" y1="110" x2="380" y2="110" stroke="#313244" stroke-width="1"/>
-      <text x="0" y="132" class="desc-text">• Package: <tspan fill="#f9e2af" font-weight="600">java.util</tspan></text>
-      <text x="0" y="152" class="desc-text">• Defined <tspan fill="#f9e2af" font-weight="600">outside</tspan> without modifying original class.</text>
-      <text x="0" y="172" class="desc-text">• Multiple sort criteria possible (price, name, rating).</text>
-      <text x="0" y="192" class="desc-text">• Usage: <tspan class="code-line" fill="#f9e2af">Collections.sort(cars, byName);</tspan></text>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600"><rect width="1120" height="600" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Comparable vs Comparator</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">One natural order written inside the class vs any number of orders written outside it</text>
+<polygon points="30.6,95.6 530.0,94.5 529.0,345.3 29.9,345.5" fill="#74c0fc" opacity="0.06"/>
+<path d="M29.1,95.3 Q271.2,96.0 530.1,95.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.5,95.3 Q256.6,96.3 530.6,94.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M530.2,92.6 Q531.7,204.2 530.8,346.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M529.7,95.8 Q531.3,227.8 530.7,345.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M531.8,344.6 Q293.8,347.1 28.1,344.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M529.3,345.3 Q277.5,343.3 29.7,344.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M30.5,344.5 Q30.8,243.7 29.7,93.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.8,344.8 Q30.5,229.7 29.3,95.9" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="50" y="128.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">Comparable&lt;T&gt;  (java.lang)</text>
+<polygon points="59.1,149.8 500.5,149.8 501.0,259.5 61.0,260.8" fill="#b197fc" opacity="0.16"/>
+<path d="M58.3,150.4 Q281.2,151.3 501.0,149.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.0,150.5 Q259.4,151.1 499.4,149.1" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M499.6,148.4 Q500.1,214.2 500.7,260.8" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500.0,149.4 Q500.6,204.4 499.8,259.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M502.2,259.7 Q291.2,258.1 58.2,260.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M499.6,259.1 Q241.6,258.7 59.9,259.2" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M60.6,261.1 Q59.6,195.1 59.4,149.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.5,260.6 Q60.3,206.7 60.0,149.9" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="280.0" y="186.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">class Car implements Comparable&lt;Car&gt;</text>
+<text x="280.0" y="208.3" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">public int compareTo(Car other) {</text>
+<text x="280.0" y="223.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">  return carName.compareTo(other.carName);</text>
+<text x="280.0" y="239.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">}</text>
+<polygon points="59.2,279.7 499.3,280.3 500.2,324.3 60.3,324.2" fill="#74c0fc" opacity="0.16"/>
+<path d="M59.1,280.6 Q298.2,280.6 500.4,280.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.7,279.9 Q315.9,281.8 500.3,280.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M499.6,278.0 Q499.5,301.4 499.2,326.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500.8,279.3 Q499.2,300.6 500.6,324.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M502.7,325.1 Q251.9,326.8 56.9,324.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500.9,325.5 Q319.4,325.6 60.8,325.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M60.0,324.4 Q60.1,302.8 59.2,279.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.4,324.6 Q59.2,302.3 59.4,280.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="280.0" y="307.1" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Collections.sort(cars)  → ONE natural order</text>
+<polygon points="589.8,94.4 1089.4,95.1 1090.8,344.8 589.3,344.6" fill="#ffa94d" opacity="0.06"/>
+<path d="M589.2,94.9 Q823.1,93.6 1091.8,95.9" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M590.4,95.3 Q856.2,95.2 1090.5,94.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1089.2,93.0 Q1090.5,197.3 1089.3,346.9" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1089.2,95.1 Q1091.7,213.4 1090.5,344.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1090.8,345.3 Q803.8,344.0 588.6,344.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1090.8,345.5 Q885.0,342.9 590.3,345.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M590.5,345.2 Q591.5,206.1 590.2,94.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M590.9,345.4 Q591.2,207.8 590.3,95.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="610" y="128.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#ffa94d" text-anchor="start" font-weight="bold" xml:space="preserve">Comparator&lt;T&gt;  (java.util)</text>
+<polygon points="614.2,160.2 764.1,159.7 764.2,220.9 614.1,220.8" fill="#9a9aa6" opacity="0.16"/>
+<path d="M611.9,159.1 Q674.7,158.9 767.7,159.3" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614.3,159.9 Q683.2,160.3 764.4,160.9" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M764.3,159.2 Q765.0,187.1 764.4,221.5" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765.8,160.6 Q764.4,190.9 765.0,219.3" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M766.4,220.6 Q680.1,219.4 613.6,219.4" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765.6,219.7 Q678.9,218.7 614.6,219.3" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M615.2,222.6 Q614.6,196.3 615.8,159.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615.7,220.6 Q614.8,194.5 615.0,160.8" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="690.0" y="187.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">class Car</text>
+<text x="690.0" y="209.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">untouched</text>
+<polygon points="830.0,150.6 1060.0,149.7 1061.0,184.7 830.2,184.7" fill="#ffa94d" opacity="0.16"/>
+<path d="M828.8,149.4 Q949.1,148.4 1060.2,149.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M829.3,150.9 Q957.8,150.7 1060.3,149.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1060.2,150.3 Q1060.5,165.6 1060.4,186.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1059.9,150.5 Q1060.6,167.8 1060.1,184.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1061.6,184.9 Q927.1,186.0 827.6,183.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1059.8,184.2 Q934.8,184.9 829.3,184.6" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M829.1,186.1 Q829.9,167.9 830.6,147.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.9,184.8 Q829.9,170.3 830.3,150.0" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="945.0" y="171.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">byNameDesc</text>
+<path d="M828.0,167.0 Q799.1,178.7 772.0,192.0" fill="none" stroke="#ffa94d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M772.7,191.9 Q777.4,192.3 780.6,192.3" fill="none" stroke="#ffa94d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M771.9,192.9 Q775.3,188.0 778.0,184.2" fill="none" stroke="#ffa94d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="830.5,192.3 1060.2,191.0 1060.8,226.0 830.1,225.3" fill="#ffd43b" opacity="0.16"/>
+<path d="M830.3,192.4 Q924.8,190.6 1061.2,191.5" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M829.3,192.7 Q949.3,192.9 1059.7,191.4" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1060.3,188.9 Q1059.9,207.3 1059.9,227.1" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1059.6,192.2 Q1059.8,209.7 1060.8,226.0" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1061.5,225.8 Q954.7,224.1 830.3,226.1" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1059.6,226.3 Q960.5,224.4 829.7,226.3" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M829.6,225.3 Q830.1,210.8 829.6,190.6" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.6,226.4 Q829.8,208.4 830.4,191.6" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="945.0" y="213.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">byType</text>
+<path d="M828.0,209.0 Q800.0,201.0 772.0,192.0" fill="none" stroke="#ffd43b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M771.2,192.0 Q774.7,194.5 778.9,197.9" fill="none" stroke="#ffd43b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M772.7,191.3 Q777.1,191.2 781.4,189.8" fill="none" stroke="#ffd43b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="829.2,233.8 1060.0,233.1 1059.6,267.4 829.3,267.2" fill="#f783ac" opacity="0.16"/>
+<path d="M829.9,233.7 Q950.6,234.8 1061.0,233.4" fill="none" stroke="#f783ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.3,233.4 Q927.2,232.7 1059.5,233.7" fill="none" stroke="#f783ac" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1060.4,232.2 Q1060.5,254.0 1059.8,269.6" fill="none" stroke="#f783ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1060.7,233.8 Q1060.6,252.0 1060.0,267.6" fill="none" stroke="#f783ac" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1062.1,268.2 Q926.8,268.5 828.7,268.2" fill="none" stroke="#f783ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1060.7,267.4 Q963.2,268.1 830.1,268.3" fill="none" stroke="#f783ac" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M830.2,268.8 Q829.2,247.3 830.2,231.8" fill="none" stroke="#f783ac" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.0,267.7 Q830.5,247.8 829.8,234.7" fill="none" stroke="#f783ac" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="945.0" y="255.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">byNameLength</text>
+<path d="M828.0,251.0 Q800.0,220.6 772.0,192.0" fill="none" stroke="#f783ac" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M772.3,192.2 Q773.6,195.9 774.8,201.2" fill="none" stroke="#f783ac" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M771.6,192.5 Q776.7,194.0 780.3,195.7" fill="none" stroke="#f783ac" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="615.2,279.8 1059.4,280.7 1059.7,324.0 615.6,324.0" fill="#ffa94d" opacity="0.16"/>
+<path d="M614.8,279.5 Q877.1,279.9 1062.5,279.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615.9,279.9 Q812.8,278.0 1059.7,279.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1060.1,278.1 Q1060.5,304.9 1059.5,326.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1060.3,280.2 Q1060.0,306.3 1059.1,325.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1063.0,324.3 Q865.9,324.3 614.9,325.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1059.9,325.5 Q822.5,325.7 615.5,324.1" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M615.0,325.8 Q614.2,306.2 614.5,278.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M615.2,325.0 Q615.2,301.1 614.9,280.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="837.5" y="307.1" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Collections.sort(cars, byType)  → pick any</text>
+<text x="560" y="400.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="17" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">compare(a, b) / a.compareTo(b) returns…</text>
+<path d="M110.0,455.0 Q560.7,455.8 1010.0,455.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1010.4,454.6 Q1005.4,452.4 999.1,449.1" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1009.5,454.9 Q1005.2,457.1 999.4,460.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M109.7,454.8 Q115.2,457.6 120.5,459.4" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110.2,455.0 Q115.6,452.0 120.8,448.3" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219.9,440.1 Q220.7,455.2 219.5,468.6" fill="none" stroke="#69db7c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219.2,440.8 Q219.3,456.9 219.7,468.3" fill="none" stroke="#69db7c" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<text x="220" y="431.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#69db7c" text-anchor="middle" font-weight="bold" xml:space="preserve">negative</text>
+<text x="220" y="493.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">a goes BEFORE b</text>
+<path d="M560.8,440.6 Q560.3,457.7 560.5,468.3" fill="none" stroke="#ffd43b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.3,441.2 Q559.8,452.7 560.9,469.1" fill="none" stroke="#ffd43b" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<text x="560" y="431.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#ffd43b" text-anchor="middle" font-weight="bold" xml:space="preserve">0</text>
+<text x="560" y="493.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">equal (keep order)</text>
+<path d="M900.2,440.5 Q899.4,453.6 899.2,469.9" fill="none" stroke="#ff8787" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M899.7,440.5 Q900.7,454.2 900.6,469.5" fill="none" stroke="#ff8787" stroke-width="1.44" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+<text x="900" y="431.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="16" fill="#ff8787" text-anchor="middle" font-weight="bold" xml:space="preserve">positive</text>
+<text x="900" y="493.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">a goes AFTER b</text>
+<text x="560" y="545.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">(a, b) -&gt; a - b  ascending     (a, b) -&gt; b - a  descending</text>
+<text x="560" y="572.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">prefer Integer.compare(a, b) — subtraction can overflow</text></svg>

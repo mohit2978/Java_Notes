@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470"><rect width="1120" height="470" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">try-with-resources (Java 7)</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Anything AutoCloseable declared in try ( … ) is closed automatically</text>
+<polygon points="39.3,90.6 560.8,89.8 559.6,289.4 39.2,289.4" fill="#74c0fc" opacity="0.16"/>
+<path d="M38.8,89.7 Q343.5,91.9 561.4,89.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.3,89.2 Q319.9,90.6 560.4,90.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M560.5,89.1 Q558.4,178.7 560.9,293.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.7,89.3 Q560.1,206.1 559.8,290.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M560.8,290.1 Q332.7,288.7 37.6,290.5" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.4,290.1 Q263.4,288.7 39.4,290.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.3,291.6 Q38.4,173.5 40.4,89.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.4,290.0 Q39.6,178.7 39.6,89.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="56" y="116.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">code</text>
+<text x="56" y="144.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">try (Res a = new Res("A");</text>
+<text x="56" y="160.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">     Res b = new Res("B")) {</text>
+<text x="56" y="177.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    work();          // throws X</text>
+<text x="56" y="194.7" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">} catch (Exception e) {</text>
+<text x="56" y="211.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    e                // X</text>
+<text x="56" y="228.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">    e.getSuppressed()// [close() failure of B, A]</text>
+<text x="56" y="245.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">}</text>
+<polygon points="639.8,89.4 859.3,90.1 860.9,122.2 639.8,121.1" fill="#69db7c" opacity="0.16"/>
+<path d="M636.9,89.5 Q731.8,91.5 861.6,90.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.0,89.3 Q756.6,88.5 859.2,89.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M860.2,88.3 Q860.3,103.2 860.8,123.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.0,90.3 Q860.8,106.8 860.2,121.3" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M860.4,121.8 Q764.1,121.2 640.0,122.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.1,121.4 Q745.8,123.5 640.0,122.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M640.7,122.1 Q640.8,104.9 639.4,88.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.4,121.2 Q639.6,103.7 639.7,90.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="750.0" y="110.5" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">open A</text>
+<polygon points="639.1,129.4 859.1,130.4 860.9,162.4 640.8,161.4" fill="#69db7c" opacity="0.16"/>
+<path d="M638.3,129.8 Q769.7,129.2 861.6,129.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.4,129.3 Q754.3,131.1 860.9,130.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M859.8,130.4 Q859.4,146.3 859.7,163.9" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.8,130.8 Q859.6,143.6 859.3,162.1" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M861.1,162.3 Q735.9,160.5 638.8,161.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.7,161.7 Q752.9,161.0 640.1,161.9" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M639.3,163.2 Q640.7,143.8 639.9,127.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.7,162.2 Q640.7,145.1 640.3,130.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="750.0" y="150.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">open B</text>
+<path d="M750.0,123.0 Q750.8,126.1 750.0,129.0" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.2,129.4 Q751.5,127.4 753.7,124.5" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.4,128.8 Q749.4,127.0 748.8,124.5" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="640.6,169.6 860.1,169.5 859.5,201.5 639.6,201.4" fill="#ffd43b" opacity="0.16"/>
+<path d="M639.2,170.7 Q769.7,170.0 860.9,169.1" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.8,169.3 Q740.1,171.8 859.3,170.3" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M859.7,167.8 Q860.1,187.4 860.1,204.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.1,169.4 Q859.9,184.9 859.7,201.7" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M861.8,202.2 Q735.6,201.3 637.0,202.3" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.4,202.4 Q765.9,202.4 639.5,201.6" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M639.2,203.4 Q639.5,184.9 640.8,168.7" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.5,202.8 Q640.2,183.8 639.7,169.2" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="750.0" y="190.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">body</text>
+<path d="M750.0,163.0 Q749.1,165.6 750.0,169.0" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.6,169.2 Q750.6,166.5 750.6,163.3" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.2,168.5 Q747.9,167.0 747.3,165.8" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="639.2,210.4 860.7,210.4 860.5,241.5 639.9,242.6" fill="#ffa94d" opacity="0.16"/>
+<path d="M637.7,210.7 Q741.5,208.6 860.1,210.9" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.5,210.7 Q741.6,211.2 859.8,210.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M860.6,209.1 Q859.9,223.9 859.3,243.5" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.7,209.6 Q860.5,226.1 859.4,242.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M861.2,242.4 Q730.5,242.3 638.1,241.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.2,241.1 Q761.9,241.3 640.8,241.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M639.5,244.9 Q639.3,224.2 640.7,207.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.6,241.7 Q640.2,227.6 639.7,210.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="750.0" y="230.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">close B</text>
+<path d="M750.0,203.0 Q750.9,206.4 750.0,209.0" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.7,208.5 Q751.7,207.4 752.8,206.1" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.6,209.3 Q750.0,207.0 750.1,204.3" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="640.7,249.6 860.6,251.0 859.6,281.9 640.5,282.9" fill="#ffa94d" opacity="0.16"/>
+<path d="M638.1,250.1 Q760.1,249.7 859.7,249.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.1,250.5 Q749.6,249.5 860.2,250.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M860.1,248.3 Q859.5,264.2 860.3,283.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.7,249.4 Q859.8,263.9 859.8,282.1" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M862.8,282.8 Q736.4,281.9 639.9,282.8" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.5,282.6 Q733.7,281.2 640.0,282.1" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M640.4,285.3 Q640.5,264.2 640.7,250.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.2,282.1 Q639.2,263.8 639.2,250.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="750.0" y="270.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">close A</text>
+<path d="M750.0,243.0 Q749.9,246.7 750.0,249.0" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.8,249.4 Q750.9,246.4 752.1,243.6" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.8,248.2 Q749.0,246.5 747.7,244.4" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="639.7,289.3 860.8,289.4 859.6,322.6 640.6,322.2" fill="#74c0fc" opacity="0.16"/>
+<path d="M638.5,290.5 Q768.1,291.2 862.3,290.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.2,290.0 Q763.5,291.7 860.6,290.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M860.1,289.7 Q859.6,303.6 859.6,321.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M859.2,289.2 Q859.7,304.4 860.2,322.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M862.2,321.2 Q748.7,323.3 638.6,321.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.5,322.7 Q728.7,323.0 639.4,322.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M639.8,324.4 Q640.7,309.5 640.1,289.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M639.1,322.4 Q640.0,305.4 639.8,289.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="750.0" y="310.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">catch / finally</text>
+<path d="M750.0,283.0 Q749.8,285.3 750.0,289.0" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M749.1,289.2 Q751.1,287.0 752.8,283.8" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.1,289.0 Q749.2,286.9 746.9,285.0" fill="none" stroke="#e3e3e8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900" y="190.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffa94d" text-anchor="start" font-weight="normal" xml:space="preserve">closed in REVERSE</text>
+<text x="900" y="208.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffa94d" text-anchor="start" font-weight="normal" xml:space="preserve">order, before</text>
+<text x="900" y="226.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffa94d" text-anchor="start" font-weight="normal" xml:space="preserve">catch/finally run</text>
+<text x="560" y="360.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">body throws X and close() throws Y  →  X is thrown, Y is attached as a suppressed exception</text>
+<text x="560" y="392.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">(with a hand-written finally { close(); }, Y would REPLACE X and the real error is lost)</text>
+<text x="560" y="435.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">Java 9: an effectively final variable can be listed directly: try (reader) { … }</text></svg>

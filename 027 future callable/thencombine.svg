@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450"><rect width="1120" height="450" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">thenCombine: run two tasks in parallel, merge the results</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Total time ≈ max(t1, t2), not t1 + t2</text>
+<polygon points="40.0,109.5 370.3,109.5 369.9,174.9 39.2,173.6" fill="#74c0fc" opacity="0.16"/>
+<path d="M37.7,110.9 Q192.3,112.1 370.1,110.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.7,110.8 Q213.9,110.5 370.3,110.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M370.4,107.7 Q370.5,147.2 370.7,174.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.6,109.5 Q369.6,141.5 370.1,173.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M371.6,174.7 Q173.6,173.4 38.5,174.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370.0,173.3 Q200.4,175.6 39.8,174.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.6,174.6 Q40.9,136.9 39.5,109.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.8,173.5 Q39.2,146.6 39.2,110.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="205.0" y="146.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">task1 = supplyAsync(() -&gt; 10)</text>
+<polygon points="40.9,269.2 369.5,270.9 370.1,333.9 39.8,334.6" fill="#b197fc" opacity="0.16"/>
+<path d="M39.1,269.1 Q201.1,267.9 370.6,269.7" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.0,269.6 Q206.3,270.6 369.9,270.8" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M370.4,270.6 Q370.7,299.5 369.1,334.1" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370.9,270.4 Q370.5,307.1 369.1,334.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M370.8,333.8 Q183.6,333.5 38.6,334.1" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.3,333.3 Q206.3,332.6 40.6,334.4" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.0,335.2 Q39.1,304.6 39.6,268.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.6,334.1 Q39.5,298.4 40.8,269.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="205.0" y="306.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">task2 = supplyAsync(() -&gt; "k")</text>
+<polygon points="401.0,127.1 620.1,127.4 619.2,155.6 399.8,155.0" fill="#74c0fc" opacity="0.3"/>
+<path d="M399.8,128.7 Q510.0,129.8 622.1,128.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.7,127.5 Q529.2,126.7 619.5,128.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M619.5,125.5 Q619.5,145.2 619.2,157.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620.4,127.9 Q620.6,140.0 619.6,156.0" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M620.3,156.2 Q492.4,154.3 398.2,155.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.3,156.0 Q513.4,155.6 399.5,156.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M400.3,157.4 Q399.4,138.7 400.0,126.6" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.8,156.1 Q399.7,141.1 400.2,128.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="510" y="148.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="12" fill="#74c0fc" text-anchor="middle" font-weight="normal" xml:space="preserve">thread A · 2 s</text>
+<polygon points="400.2,287.1 549.4,287.8 549.7,315.7 399.6,315.6" fill="#b197fc" opacity="0.3"/>
+<path d="M398.5,288.7 Q483.8,288.5 550.1,288.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.2,288.5 Q466.3,286.6 549.7,288.6" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M550.3,287.7 Q550.0,300.2 549.3,319.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549.7,288.7 Q550.2,303.0 550.2,315.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M551.0,316.9 Q476.7,317.0 398.9,315.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M549.7,315.8 Q467.3,314.8 400.1,316.9" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M400.4,317.8 Q400.1,301.7 399.2,288.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.0,315.6 Q400.0,303.3 399.5,288.7" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="475" y="308.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="12" fill="#b197fc" text-anchor="middle" font-weight="normal" xml:space="preserve">thread B · 1 s</text>
+<path d="M624.0,142.0 Q662.2,172.7 700.0,205.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M699.8,204.2 Q697.3,200.0 694.3,194.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M699.3,205.6 Q693.1,203.7 687.6,202.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M554.0,302.0 Q626.3,271.8 700.0,240.0" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700.4,239.2 Q692.8,239.6 688.7,238.8" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700.8,240.4 Q696.5,244.1 692.6,249.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="704.5,180.4 985.5,179.7 985.3,260.2 705.8,260.0" fill="#ffa94d" opacity="0.16"/>
+<path d="M704.8,180.3 Q850.2,179.5 987.4,179.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.6,180.1 Q846.3,179.9 984.3,179.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M984.8,177.8 Q984.1,226.5 984.5,260.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M984.4,180.5 Q984.4,217.5 985.4,259.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M987.4,260.6 Q828.4,260.8 703.7,259.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M984.8,260.4 Q826.4,258.3 705.1,260.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M704.6,261.6 Q705.3,219.4 705.9,177.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.7,259.2 Q704.8,226.1 704.6,179.9" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="845.0" y="216.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">task1.thenCombine(task2,</text>
+<text x="845.0" y="240.7" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">(a, b) -&gt; a + b)</text>
+<path d="M988.0,220.0 Q1005.1,219.2 1022.0,220.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1022.7,220.3 Q1016.5,216.5 1010.9,214.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1022.2,220.5 Q1017.4,221.7 1010.6,224.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1062" y="228.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="17" fill="#69db7c" text-anchor="middle" font-weight="bold" xml:space="preserve">"10k"</text>
+<text x="560" y="390.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">the BiFunction runs once BOTH have completed (if either fails, the combined future fails)</text>
+<text x="560" y="418.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">typical use: price service + stock service → one product response</text></svg>

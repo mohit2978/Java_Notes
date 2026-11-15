@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500"><rect width="1120" height="500" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">execute() vs the three submit() overloads</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Every submit() wraps your task in a FutureTask and hands it to execute()</text>
+<polygon points="40.3,99.1 399.6,99.4 400.5,172.4 40.8,171.2" fill="#9a9aa6" opacity="0.16"/>
+<path d="M39.2,100.1 Q198.0,97.9 400.0,100.2" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.6,100.4 Q184.5,101.4 399.7,99.4" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M400.6,99.6 Q399.3,137.2 400.1,173.1" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.6,100.2 Q400.3,136.7 400.7,172.1" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M401.0,171.6 Q240.0,173.8 39.7,171.8" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.6,172.8 Q240.9,172.6 40.3,172.2" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.1,174.2 Q41.0,134.3 40.6,99.5" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.7,171.6 Q39.4,142.7 39.5,100.8" fill="none" stroke="#9a9aa6" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="220.0" y="133.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">execute(Runnable)</text>
+<text x="220.0" y="155.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">returns void · no way to get status</text>
+<polygon points="40.8,191.6 400.3,191.8 400.8,263.9 39.5,263.5" fill="#74c0fc" opacity="0.16"/>
+<path d="M39.5,192.0 Q199.7,191.6 400.7,191.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.5,191.9 Q229.2,190.3 399.2,191.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M400.3,190.7 Q401.0,231.7 399.6,266.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.9,192.8 Q400.8,227.1 400.7,263.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M401.4,263.4 Q209.4,264.9 38.2,264.1" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.1,263.7 Q217.8,262.8 39.1,264.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.3,266.1 Q40.8,222.3 39.2,192.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.0,264.1 Q40.5,233.4 39.6,192.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="220.0" y="225.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">submit(Runnable)</text>
+<text x="220.0" y="247.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Future&lt;?&gt; · get() → null</text>
+<polygon points="39.8,283.4 400.1,284.5 399.4,355.6 41.0,356.3" fill="#b197fc" opacity="0.16"/>
+<path d="M38.4,283.5 Q226.0,283.3 399.5,284.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.6,283.2 Q249.2,282.8 399.5,284.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M400.6,283.1 Q400.1,324.7 399.3,357.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.4,284.3 Q400.2,319.5 400.9,355.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M400.9,355.6 Q223.2,357.4 37.4,356.8" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.1,355.2 Q194.0,356.3 40.9,356.6" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.8,357.5 Q40.0,325.2 39.8,284.5" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.9,355.9 Q39.5,315.9 40.8,284.9" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="220.0" y="317.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">submit(Runnable, T result)</text>
+<text x="220.0" y="339.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Future&lt;T&gt; · get() → result you passed</text>
+<polygon points="40.1,376.4 399.3,375.6 400.9,448.2 40.1,448.5" fill="#69db7c" opacity="0.16"/>
+<path d="M39.1,375.4 Q253.9,374.5 401.4,376.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.7,375.5 Q192.6,374.8 400.2,376.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M399.5,374.4 Q400.6,415.7 400.3,450.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M399.2,375.9 Q400.4,415.6 400.9,448.9" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M399.9,447.4 Q192.4,446.3 39.9,448.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400.3,447.1 Q184.9,447.5 40.6,447.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.6,450.5 Q39.2,412.2 40.4,375.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.0,448.7 Q40.3,415.4 40.6,375.3" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="220.0" y="409.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">submit(Callable&lt;T&gt;)</text>
+<text x="220.0" y="431.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Future&lt;T&gt; · get() → value returned by call()</text>
+<polygon points="469.8,219.6 719.0,220.5 720.3,349.5 470.5,350.1" fill="#ffa94d" opacity="0.16"/>
+<path d="M469.5,220.1 Q596.9,221.7 719.6,219.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.5,220.6 Q614.9,219.2 720.7,219.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M719.4,220.5 Q720.3,289.2 720.7,353.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.1,220.4 Q719.1,294.9 719.7,350.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M722.7,350.6 Q614.9,348.8 467.5,350.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720.5,349.5 Q604.7,350.2 469.1,349.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M470.9,352.2 Q470.4,288.4 470.8,218.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.8,349.6 Q471.3,293.4 469.3,219.9" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="595.0" y="266.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">newTaskFor(...)</text>
+<text x="595.0" y="289.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">new FutureTask&lt;&gt;(task)</text>
+<text x="595.0" y="305.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">(Runnable is adapted</text>
+<text x="595.0" y="320.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">with Executors.callable)</text>
+<path d="M404.0,228.0 Q435.5,256.1 466.0,285.0" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466.1,284.6 Q464.5,281.0 463.3,275.6" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466.4,285.3 Q461.3,283.7 457.1,281.9" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,320.0 Q435.3,302.2 466.0,285.0" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M465.6,284.7 Q461.1,285.1 456.9,285.5" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466.8,285.3 Q463.7,288.7 461.4,292.5" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,412.0 Q434.6,348.6 466.0,285.0" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466.1,285.3 Q462.8,288.0 459.1,290.8" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466.5,284.4 Q465.8,290.2 464.9,294.0" fill="none" stroke="#e3e3e8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="790.3,219.7 1080.6,220.5 1080.3,349.4 789.4,349.0" fill="#38d9a9" opacity="0.16"/>
+<path d="M788.8,220.4 Q943.4,219.6 1082.1,219.5" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.5,220.5 Q906.3,220.7 1079.3,219.9" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1079.9,218.1 Q1080.7,293.1 1080.3,351.0" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.7,220.2 Q1079.7,296.7 1080.4,350.0" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1081.6,350.2 Q949.1,350.1 788.2,350.0" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.2,349.6 Q948.1,349.4 789.6,349.7" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M789.8,350.4 Q790.6,295.8 789.8,217.7" fill="none" stroke="#38d9a9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.2,350.4 Q789.8,274.5 790.6,220.5" fill="none" stroke="#38d9a9" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="935.0" y="274.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">execute(ftask)</text>
+<text x="935.0" y="297.1" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">queued or run by a worker</text>
+<text x="935.0" y="312.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">returns ftask AS the Future</text>
+<path d="M722.0,285.0 Q753.8,284.0 786.0,285.0" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M786.8,284.9 Q780.0,281.7 775.7,279.7" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M785.9,284.2 Q781.3,287.4 774.8,290.4" fill="none" stroke="#e3e3e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,136.0 Q675.3,135.8 935.0,216.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M934.1,215.8 Q930.2,211.9 926.3,207.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M934.2,215.8 Q929.2,217.3 922.7,217.7" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="700" y="120.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">no FutureTask, no Future</text>
+<text x="560" y="470.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">Exceptions: execute() → thrown in the worker (uncaught handler) · submit() → stored, rethrown by get()</text></svg>

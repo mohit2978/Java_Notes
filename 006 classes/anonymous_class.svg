@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 450" width="1120" height="450"><rect width="1120" height="450" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Anonymous inner class: what the compiler does</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Override behaviour once, without writing a named subclass</text>
+<polygon points="39.1,100.5 460.9,99.8 460.9,269.9 40.2,270.8" fill="#74c0fc" opacity="0.16"/>
+<path d="M38.8,99.7 Q218.2,99.7 460.3,100.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.7,100.4 Q262.6,97.9 459.4,99.4" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M460.9,99.8 Q459.0,191.1 459.2,271.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459.1,100.6 Q460.2,195.5 459.7,269.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M460.7,270.7 Q258.8,270.3 38.6,269.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.3,270.8 Q246.8,271.4 39.9,270.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.6,269.5 Q41.6,171.8 39.9,99.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.6,270.2 Q39.4,185.6 40.4,100.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="60" y="128.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#74c0fc" text-anchor="start" font-weight="bold" xml:space="preserve">you write</text>
+<text x="60" y="158.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">Car audi = new Car() {</text>
+<text x="60" y="176.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">    @Override</text>
+<text x="60" y="194.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">    public void brake() {</text>
+<text x="60" y="212.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">        print("Audi brake");</text>
+<text x="60" y="230.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">    }</text>
+<text x="60" y="249.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">};</text>
+<path d="M465.0,185.0 Q513.1,185.6 560.0,185.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M559.2,185.3 Q554.0,182.1 549.0,179.4" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.1,185.7 Q554.1,187.6 549.3,189.3" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="512" y="170.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">javac</text>
+<polygon points="565.3,100.0 1080.6,100.2 1080.5,269.1 565.4,269.4" fill="#b197fc" opacity="0.16"/>
+<path d="M564.9,100.3 Q870.1,99.3 1082.6,100.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M565.2,100.3 Q835.1,98.1 1079.7,100.8" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1079.2,97.5 Q1081.3,197.8 1080.4,269.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1079.9,100.3 Q1078.6,196.4 1080.6,270.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1082.0,269.1 Q798.3,272.1 563.7,270.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1080.7,270.2 Q841.7,271.9 564.2,270.5" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M565.3,270.8 Q563.5,199.4 564.5,97.3" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M565.2,270.0 Q566.4,194.6 564.7,99.9" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="585" y="128.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#b197fc" text-anchor="start" font-weight="bold" xml:space="preserve">compiler generates</text>
+<text x="585" y="158.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">final class Test$1 extends Car {</text>
+<text x="585" y="176.2" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">    public void brake() {</text>
+<text x="585" y="194.4" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">        print("Audi brake");</text>
+<text x="585" y="212.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">    }</text>
+<text x="585" y="230.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">}</text>
+<text x="585" y="249.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve">Car audi = new Test$1();</text>
+<text x="560" y="320.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">1. a subclass with a generated name (Test$1) is created     2. one object of it is assigned to a Car reference</text>
+<text x="560" y="352.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">works with abstract classes, concrete classes and interfaces · can't have a constructor</text>
+<text x="560" y="395.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">single-method interface? use a lambda instead:  Runnable r = () -&gt; print("hi");</text></svg>

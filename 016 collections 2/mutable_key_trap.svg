@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470"><rect width="1100" height="470" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">The mutable-key trap</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Change a key's fields after put() and the entry becomes unreachable</text>
+<path d="M79.6,189.5 Q115.1,189.2 151.3,190.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M79.2,189.5 Q110.6,189.2 149.3,190.9" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M150.3,187.1 Q150.0,211.6 149.5,232.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150.5,190.2 Q150.6,206.1 149.6,230.0" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M151.4,230.5 Q117.9,230.7 80.2,229.8" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150.8,230.7 Q118.4,230.2 80.3,229.4" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M79.5,232.7 Q79.9,214.2 79.7,188.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80.0,230.6 Q80.4,210.8 80.4,190.0" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="115" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">0</text>
+<path d="M156.3,189.5 Q198.1,189.5 229.9,189.1" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157.9,190.6 Q193.7,189.8 228.3,190.0" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M227.3,186.9 Q228.5,206.6 228.3,230.5" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227.2,190.5 Q228.0,211.2 227.4,230.5" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M230.6,229.8 Q186.7,229.2 157.0,230.4" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227.7,230.1 Q188.9,230.3 158.0,230.0" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M157.9,232.9 Q157.8,211.3 158.4,187.7" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157.6,230.6 Q157.6,213.5 158.2,189.1" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="193" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">1</text>
+<path d="M234.8,189.8 Q264.4,189.0 306.4,190.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.8,189.5 Q268.8,190.0 305.2,190.5" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M305.3,188.9 Q306.8,214.9 305.2,231.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305.9,190.2 Q306.6,208.0 306.0,230.4" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M309.0,230.0 Q278.5,230.6 234.9,230.3" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305.4,229.9 Q272.8,230.5 235.7,230.1" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M236.8,231.4 Q236.6,213.2 236.7,188.5" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235.2,229.7 Q236.3,206.2 235.3,189.7" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="271" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">2</text>
+<path d="M312.6,189.4 Q344.2,189.8 385.3,190.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M314.5,189.5 Q351.6,189.6 383.9,190.2" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M384.5,188.6 Q383.2,214.4 383.5,231.4" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.2,190.8 Q384.1,207.6 383.6,230.2" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M385.4,230.0 Q352.3,230.0 313.2,230.5" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.3,230.2 Q351.5,229.2 313.2,230.6" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M314.6,230.5 Q313.3,211.9 314.4,188.7" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M313.5,229.4 Q314.2,207.5 314.8,189.7" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="349" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">3</text>
+<path d="M389.5,190.6 Q432.3,189.4 463.6,189.7" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M391.6,190.1 Q432.0,189.0 462.5,189.6" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M462.6,187.7 Q462.2,210.0 462.4,229.9" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M461.3,190.3 Q462.4,206.4 462.8,230.7" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M464.1,229.7 Q426.8,231.0 392.1,229.6" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462.2,230.5 Q432.5,230.3 392.6,230.6" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M392.8,231.6 Q392.3,209.4 392.7,188.4" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392.7,229.3 Q391.5,209.8 392.8,190.2" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="427" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">4</text>
+<path d="M468.7,189.3 Q499.5,190.1 541.7,190.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.7,190.6 Q511.6,189.7 540.4,189.3" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M540.0,190.0 Q539.4,214.8 539.5,231.5" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540.4,190.3 Q539.7,213.6 540.4,229.4" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M540.2,229.7 Q511.2,230.7 467.1,229.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.3,230.0 Q510.7,230.8 470.3,230.5" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M470.2,230.8 Q469.7,205.5 469.5,187.9" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470.1,230.1 Q469.4,206.1 470.3,189.3" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="505" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">5</text>
+<path d="M546.0,189.2 Q580.5,189.1 618.8,190.5" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M547.3,190.0 Q588.0,189.2 617.8,189.4" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M618.0,188.6 Q617.5,209.4 618.5,232.7" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M618.1,190.3 Q618.1,209.3 618.8,230.7" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M619.8,229.2 Q585.7,230.4 546.8,230.7" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M617.4,230.6 Q578.8,230.4 547.4,229.9" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M547.6,232.4 Q548.2,213.3 548.7,188.4" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M548.2,229.2 Q547.7,210.5 547.7,190.2" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="583" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">6</text>
+<path d="M624.3,189.2 Q665.7,189.7 697.7,190.0" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M625.1,190.9 Q667.8,189.2 695.2,190.7" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M696.6,188.8 Q696.3,211.4 696.2,230.3" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M695.2,189.9 Q695.3,211.0 696.0,229.9" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M699.0,230.0 Q655.2,229.4 623.8,229.9" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M696.7,230.9 Q656.3,229.2 626.7,229.5" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M626.7,230.2 Q625.7,212.7 625.2,189.2" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M626.8,229.5 Q626.3,209.0 626.8,190.1" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="661" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">7</text>
+<path d="M704.1,189.4 Q739.5,189.8 775.3,190.3" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.4,190.5 Q733.4,190.5 774.3,190.0" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M774.5,188.5 Q774.5,210.0 774.7,233.1" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M773.9,189.1 Q774.5,206.1 774.8,229.7" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M775.5,229.9 Q739.9,229.4 702.6,229.7" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M774.9,230.1 Q736.2,230.0 703.2,230.3" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M704.9,232.4 Q703.9,213.6 703.6,189.3" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.2,230.0 Q704.7,213.1 704.3,190.3" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="739" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">8</text>
+<path d="M781.4,189.3 Q816.8,190.5 852.2,190.4" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M781.5,190.3 Q821.2,189.0 851.4,189.6" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M851.4,188.0 Q851.2,212.0 851.5,231.3" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M852.6,190.8 Q851.6,209.5 852.2,230.0" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M854.3,230.5 Q814.1,229.5 782.4,229.1" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M851.7,229.7 Q810.5,229.2 781.5,230.8" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M781.4,230.9 Q781.5,210.8 782.2,188.1" fill="none" stroke="#e3e3e8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M781.5,229.3 Q782.0,208.9 781.3,189.4" fill="none" stroke="#e3e3e8" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="817" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">9</text>
+<path d="M857.5,189.3 Q887.3,190.6 931.5,189.6" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.1,189.9 Q900.1,190.4 930.4,189.8" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M930.3,188.3 Q930.8,208.3 929.6,230.1" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930.2,190.7 Q930.6,206.0 929.5,230.4" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M930.7,230.5 Q892.1,229.4 858.0,229.2" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930.3,230.8 Q888.1,229.7 859.2,229.7" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M859.9,231.2 Q859.4,209.1 860.5,189.1" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860.5,230.1 Q859.6,207.5 860.6,189.4" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="895" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">10</text>
+<path d="M936.2,189.8 Q974.3,190.1 1010.2,190.4" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M937.7,189.5 Q970.1,191.0 1007.7,190.8" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1008.7,189.7 Q1008.6,209.0 1007.6,230.2" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1008.3,190.1 Q1007.4,212.4 1007.9,229.6" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1009.8,229.9 Q974.9,230.8 937.1,230.5" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1007.9,229.9 Q978.4,229.2 938.9,230.6" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M938.8,231.1 Q937.4,209.6 938.5,188.2" fill="none" stroke="#9a9aa6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M938.6,229.5 Q937.8,206.5 937.7,189.2" fill="none" stroke="#9a9aa6" stroke-width="0.7150000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="973" y="250.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">11</text>
+<text x="40" y="125.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#69db7c" text-anchor="start" font-weight="normal" xml:space="preserve">1. map.put(key, "A") with key.id = 1  → hash says bucket 4</text>
+<path d="M427.0,135.0 Q427.2,161.4 427.0,186.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426.9,185.9 Q429.8,180.6 433.2,175.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426.8,186.2 Q424.5,179.8 421.5,174.9" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="351.8,270.8 501.5,269.3 502.4,316.5 351.2,315.4" fill="#ffa94d" opacity="0.16"/>
+<path d="M351.1,269.5 Q441.0,270.5 503.7,269.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.8,269.4 Q440.2,269.5 501.3,269.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M501.9,269.2 Q502.5,295.5 502.3,317.5" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M501.4,270.1 Q502.6,294.0 501.8,316.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M502.6,315.1 Q414.5,314.5 349.8,316.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M502.7,316.3 Q430.7,315.7 352.9,315.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M352.9,317.7 Q351.9,296.8 352.7,267.8" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.3,316.7 Q351.5,295.6 352.1,270.0" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="427.0" y="297.6" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Key(id=2) → A</text>
+<path d="M452.0,234.0 Q451.7,249.5 452.0,266.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452.1,266.0 Q453.6,262.3 455.5,258.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452.9,265.8 Q450.6,262.9 448.1,259.5" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="427" y="340.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ffa94d" text-anchor="middle" font-weight="normal" xml:space="preserve">2. key.id = 2  (node stays in bucket 4)</text>
+<path d="M817.0,150.0 Q816.0,167.7 817.0,186.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M816.9,186.6 Q819.9,180.3 821.8,174.9" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M817.2,186.7 Q814.1,180.8 810.6,175.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="817" y="142.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">3. get(key) → hash(id=2) → bucket 9</text>
+<text x="817" y="290.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#ff8787" text-anchor="middle" font-weight="normal" xml:space="preserve">empty → null</text>
+<text x="550" y="395.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">get(new Key(1)) → bucket 4, but equals() fails (stored key is now id=2) → null too</text>
+<text x="550" y="428.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">Use immutable keys: String, Integer, enums, records with final fields</text></svg>

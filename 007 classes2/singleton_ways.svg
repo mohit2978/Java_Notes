@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560"><rect width="1180" height="560" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Six ways to write a singleton</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">Goal: exactly ONE object, a global access point, nobody else can new it</text>
+<polygon points="39.4,100.2 384.2,100.8 384.4,279.9 40.5,280.8" fill="#ffa94d" opacity="0.16"/>
+<path d="M38.7,99.9 Q225.2,98.8 386.2,99.1" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.2,99.9 Q207.7,100.3 385.8,100.3" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M384.8,98.8 Q385.5,178.6 385.6,282.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.9,99.7 Q385.9,206.0 385.7,279.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M385.2,279.8 Q234.9,279.8 38.2,280.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.9,279.4 Q236.9,278.8 40.4,279.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.3,282.9 Q41.5,180.6 39.3,100.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.1,279.2 Q39.3,198.6 40.4,100.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="212" y="134.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">1. Eager</text>
+<text x="212" y="170.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">static final OBJ = new X();</text>
+<text x="212" y="212.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ thread-safe</text>
+<text x="212" y="230.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✘ created even if never used</text>
+<polygon points="414.1,100.5 760.0,100.0 760.1,280.5 416.0,280.2" fill="#ff8787" opacity="0.16"/>
+<path d="M414.0,100.6 Q596.9,99.3 760.9,100.3" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M415.3,99.7 Q574.5,99.1 760.0,99.4" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M759.5,98.3 Q761.0,174.3 759.7,280.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.3,100.5 Q758.6,201.6 759.8,279.3" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M759.5,280.9 Q565.7,279.0 413.4,279.6" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.7,279.4 Q557.7,282.0 414.7,279.4" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M415.7,282.4 Q414.0,171.5 414.4,98.1" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M414.3,280.5 Q413.4,191.3 415.8,99.5" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="587" y="134.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">2. Lazy</text>
+<text x="587" y="170.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">if (obj == null) obj = new X();</text>
+<text x="587" y="212.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ created on demand</text>
+<text x="587" y="230.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✘ NOT thread-safe</text>
+<polygon points="790.6,100.5 1135.6,100.5 1134.9,279.4 789.1,279.9" fill="#ffa94d" opacity="0.16"/>
+<path d="M789.8,99.9 Q953.8,99.9 1135.2,100.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M790.3,99.9 Q975.6,100.2 1135.9,99.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1135.2,99.2 Q1135.4,181.6 1135.9,281.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1135.8,100.4 Q1134.8,179.7 1135.1,279.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1136.3,280.2 Q991.2,281.9 787.1,279.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1134.5,279.1 Q949.9,281.7 789.6,280.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M790.1,280.1 Q788.4,190.9 789.6,97.3" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M789.8,279.7 Q789.7,180.1 790.0,99.8" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="962" y="134.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">3. synchronized method</text>
+<text x="962" y="170.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">synchronized getInstance()</text>
+<text x="962" y="212.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ thread-safe, lazy</text>
+<text x="962" y="230.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✘ locks on every call</text>
+<polygon points="40.5,310.5 384.4,310.9 384.7,490.2 40.7,489.7" fill="#ffd43b" opacity="0.16"/>
+<path d="M37.0,309.5 Q194.9,309.4 384.7,310.0" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.8,310.4 Q218.3,311.4 384.4,309.1" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M384.5,307.6 Q384.5,414.5 384.8,493.2" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M384.4,310.5 Q383.9,405.3 385.3,490.4" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M385.0,490.8 Q185.5,491.5 39.4,490.7" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M385.5,490.3 Q186.8,492.0 39.7,489.5" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.5,490.1 Q40.1,405.3 39.3,308.6" fill="none" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.9,490.8 Q41.5,410.3 40.3,309.8" fill="none" stroke="#ffd43b" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="212" y="344.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">4. Double-checked locking</text>
+<text x="212" y="380.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">volatile + 2 null checks</text>
+<text x="212" y="422.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ lock only on first call</text>
+<text x="212" y="440.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✘ easy to get wrong</text>
+<polygon points="415.1,309.5 760.5,310.0 759.8,489.9 414.8,490.2" fill="#69db7c" opacity="0.16"/>
+<path d="M413.5,310.5 Q567.1,309.2 761.6,309.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M415.0,309.2 Q592.2,310.4 759.7,310.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M759.8,309.3 Q758.5,400.6 760.0,491.1" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759.9,310.3 Q761.6,411.3 760.8,489.9" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M762.0,489.9 Q616.5,491.5 413.0,489.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M759.2,490.0 Q612.5,487.9 415.0,490.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M414.4,491.1 Q414.9,409.1 415.1,308.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M414.6,489.5 Q414.5,394.9 415.8,310.1" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="587" y="344.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">5. Bill Pugh holder</text>
+<text x="587" y="380.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">static nested Helper class</text>
+<text x="587" y="422.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ lazy, thread-safe, no locks</text>
+<text x="587" y="440.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ recommended</text>
+<polygon points="790.5,309.7 1134.1,309.6 1135.5,490.0 789.4,489.0" fill="#69db7c" opacity="0.16"/>
+<path d="M788.8,310.4 Q972.5,311.7 1135.1,309.9" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M789.8,310.2 Q953.7,311.8 1134.5,310.4" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1134.7,310.1 Q1135.5,415.7 1134.8,491.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1134.4,310.3 Q1134.4,395.7 1135.8,489.9" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1136.7,490.4 Q987.2,491.4 788.6,489.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1134.3,489.5 Q934.6,492.1 790.3,490.9" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M789.5,489.6 Q788.5,390.7 790.5,307.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M789.7,489.2 Q788.8,398.7 789.4,310.1" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="962" y="344.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="18" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">6. Enum</text>
+<text x="962" y="380.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">enum X { INSTANCE; }</text>
+<text x="962" y="422.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">✔ simplest, reflection- and</text>
+<text x="962" y="440.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">   serialization-proof</text>
+<text x="590" y="540.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">Use case: one DB connection pool, one config, one logger shared by the whole app</text></svg>

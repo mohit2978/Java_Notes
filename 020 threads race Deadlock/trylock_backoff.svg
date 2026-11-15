@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430"><rect width="1180" height="430" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Fix 2: tryLock with a timeout, then back off</text>
+<polygon points="60.4,101.0 280.9,99.2 279.8,156.5 59.7,156.3" fill="#74c0fc" opacity="0.16"/>
+<path d="M58.6,100.4 Q150.8,98.2 280.3,99.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60.3,99.3 Q150.4,100.5 279.7,100.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M280.5,98.5 Q280.7,129.2 280.4,158.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280.7,99.7 Q280.3,128.6 279.6,156.3" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M282.6,155.9 Q176.6,155.3 57.7,156.0" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M279.9,156.5 Q188.6,157.2 59.4,155.2" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M59.9,156.8 Q60.8,125.9 60.8,97.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.2,156.6 Q59.3,133.0 60.8,100.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="170.0" y="132.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">tryLock(A, 50ms)</text>
+<path d="M284.0,128.0 Q311.7,127.2 340.0,128.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340.2,127.8 Q334.7,125.5 329.0,122.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M339.4,127.5 Q333.8,131.1 329.9,132.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="118.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="12" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">got</text>
+<polygon points="344.7,100.1 564.6,99.2 564.7,156.9 344.1,156.5" fill="#74c0fc" opacity="0.16"/>
+<path d="M344.1,99.9 Q461.1,100.8 565.9,100.4" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M345.5,99.8 Q447.4,101.5 565.6,100.6" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M564.4,99.3 Q565.8,124.4 564.6,156.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M565.6,99.5 Q564.1,130.5 564.8,155.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M566.8,155.8 Q441.0,154.2 342.4,156.2" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M564.1,155.8 Q474.5,155.8 345.5,155.1" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M344.6,156.6 Q345.4,127.8 344.5,98.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M345.8,155.8 Q344.6,127.1 345.4,100.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="455.0" y="132.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve" style="font-variant-ligatures:none">tryLock(B, 50ms)</text>
+<path d="M569.0,128.0 Q597.5,128.4 625.0,128.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M625.1,128.2 Q618.5,125.3 614.7,122.7" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M624.9,128.4 Q619.3,131.2 613.7,132.9" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="597" y="118.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="12" fill="#69db7c" text-anchor="middle" font-weight="normal" xml:space="preserve">got</text>
+<polygon points="629.6,99.8 850.7,100.3 850.9,155.1 630.0,156.2" fill="#69db7c" opacity="0.16"/>
+<path d="M627.5,99.2 Q724.6,98.2 851.1,100.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630.4,99.3 Q724.2,99.2 849.8,99.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M849.6,99.7 Q849.7,129.5 850.2,156.3" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M849.9,100.4 Q850.7,130.4 849.5,156.0" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M852.4,156.8 Q734.8,156.7 628.3,155.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M849.7,155.3 Q721.2,154.8 629.9,156.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M629.9,156.9 Q629.2,129.2 630.7,98.5" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M629.7,156.1 Q630.8,129.7 630.4,99.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="740.0" y="132.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">do work, unlock both</text>
+<path d="M455.0,160.0 Q454.8,195.7 455.0,230.0" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M455.9,229.7 Q457.7,225.5 460.8,219.9" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.5,229.7 Q451.8,223.7 449.7,219.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="470" y="200.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ff8787" text-anchor="start" font-weight="normal" xml:space="preserve">timed out</text>
+<polygon points="329.2,234.9 580.6,234.2 579.3,289.2 330.4,290.4" fill="#ffa94d" opacity="0.16"/>
+<path d="M329.8,233.6 Q443.8,232.9 579.7,234.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330.7,233.2 Q477.0,234.3 580.8,234.1" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M579.4,233.1 Q579.2,264.0 580.7,289.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580.5,233.4 Q579.1,266.4 579.4,290.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M581.1,290.1 Q479.2,292.0 329.9,290.7" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580.0,290.1 Q457.2,291.1 330.6,290.5" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M329.1,290.6 Q330.5,258.5 330.8,233.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M329.3,290.2 Q330.9,267.5 329.9,233.4" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="455.0" y="266.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">unlock A (give it back)</text>
+<path d="M330.0,262.0 Q233.2,237.3 170.0,162.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.2,161.6 Q171.2,167.7 173.5,174.4" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.5,162.5 Q175.0,164.4 180.5,166.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="250.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ffa94d" text-anchor="middle" font-weight="normal" xml:space="preserve">sleep a little,</text>
+<text x="150" y="266.9" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#ffa94d" text-anchor="middle" font-weight="normal" xml:space="preserve">retry</text>
+<text x="590" y="350.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">the thread never waits forever while holding a lock → no permanent deadlock</text>
+<text x="590" y="380.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve">risk: livelock if both retry in lockstep; add a random back-off</text></svg>
