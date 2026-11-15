@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" width="1180" height="430"><rect width="1180" height="430" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Gotcha: a bound receiver is evaluated immediately</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">String name = null;</text>
+<polygon points="40.9,90.0 560.2,90.4 560.6,259.1 40.7,260.7" fill="#ff8787" opacity="0.16"/>
+<path d="M37.8,90.6 Q257.4,89.0 562.4,89.7" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.9,89.9 Q286.4,89.6 560.6,89.8" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M559.4,89.7 Q560.9,183.2 559.2,261.7" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.5,89.7 Q558.7,170.3 559.7,259.7" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M561.5,260.3 Q329.8,259.6 37.8,259.4" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560.0,260.8 Q291.9,259.6 40.2,260.6" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M39.1,260.4 Q40.4,181.8 40.6,88.2" fill="none" stroke="#ff8787" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.4,260.2 Q40.6,159.7 39.6,89.2" fill="none" stroke="#ff8787" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="56" y="116.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#ff8787" text-anchor="start" font-weight="bold" xml:space="preserve">method reference</text>
+<text x="56" y="144.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">Supplier&lt;Integer&gt; s = name::length;</text>
+<text x="56" y="160.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">// ✘ NullPointerException HERE,</text>
+<text x="56" y="177.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">//   when the reference is created</text>
+<polygon points="600.3,90.9 1139.5,89.4 1140.6,260.9 600.5,260.6" fill="#69db7c" opacity="0.16"/>
+<path d="M597.3,89.4 Q901.8,87.9 1142.1,90.1" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M599.5,90.4 Q875.5,88.6 1139.2,89.6" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1139.6,90.3 Q1138.5,181.1 1140.5,260.8" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1139.7,90.8 Q1139.0,159.7 1139.1,260.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1140.2,259.3 Q857.9,261.8 598.6,259.2" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1140.0,260.8 Q829.6,258.8 599.3,259.8" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M599.9,261.0 Q598.7,190.8 600.1,90.0" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M599.7,260.6 Q599.6,172.5 600.3,90.7" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="616" y="116.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="15" fill="#69db7c" text-anchor="start" font-weight="bold" xml:space="preserve">lambda</text>
+<text x="616" y="144.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">Supplier&lt;Integer&gt; s = () -&gt; name.length();</text>
+<text x="616" y="160.9" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">// ✔ nothing happens yet</text>
+<text x="616" y="177.8" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="13" fill="#e3e3e8" text-anchor="start" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">s.get();   // NPE only when called</text>
+<text x="590" y="310.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">obj::method captures the CURRENT value of obj once; a lambda re-reads the variable each call</text>
+<text x="590" y="345.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="middle" font-weight="normal" xml:space="preserve">(and the variable must be effectively final either way)</text></svg>
