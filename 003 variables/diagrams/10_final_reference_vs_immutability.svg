@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="21" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="510" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Does `final` Make an Object Immutable? (NO — Only Locks Reference!)</text>
+  <path filter="url(#sketch)" d="M 135 42 Q 460 48 785 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP DIAGRAM: Stack Arrow Locked vs Mutable Heap Object -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="60" width="864" height="154" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="2" />
+    <rect x="64" y="88" width="236" height="68" rx="8" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="468" y="80" width="388" height="94" rx="10" fill="#121212" stroke="#b2f2bb" stroke-width="1.8" />
+    <path d="M 300 122 L 462 122" fill="none" stroke="#ffec99" stroke-width="2.6" />
+    <path d="M 454 116 L 462 122 L 454 128" fill="none" stroke="#ffec99" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+  <text x="182" y="114" text-anchor="middle" fill="#ffec99" class="mono" font-size="13" font-weight="700">final Person p (Stack)</text>
+  <text x="182" y="138" text-anchor="middle" fill="#f8f9fa" class="mono" font-size="11.5">Holds address 0x100</text>
+  <text x="381" y="110" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">Arrow is LOCKED</text>
+  <text x="381" y="144" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">(cannot point elsewhere)</text>
+
+  <text x="662" y="104" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="13" font-weight="700">Person Object in Heap (0x100)</text>
+  <text x="662" y="130" text-anchor="middle" fill="#dee2e6" class="mono" font-size="12">name = "Mohit"  →  p.setName("Rohit") ✓</text>
+  <text x="662" y="156" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">Target fields inside Heap CAN still change!</text>
+  <text x="460" y="198" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11.5">Analogy: A dog tied to a pole — you can't swap the dog (locked leash), but the dog can still move/bark!</text>
+
+  <!-- MIDDLE TABLE: final on Primitives vs Reference -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="228" width="864" height="114" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="28" y="228" width="864" height="32" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.5" />
+    <line x1="210" y1="228" x2="210" y2="342" stroke="#495057" stroke-width="1.2" />
+    <line x1="454" y1="228" x2="454" y2="342" stroke="#495057" stroke-width="1.2" />
+    <line x1="712" y1="228" x2="712" y2="342" stroke="#495057" stroke-width="1.2" />
+    <line x1="28" y1="300" x2="892" y2="300" stroke="#343a40" stroke-width="1" />
+  </g>
+  <text x="44" y="249" fill="#a5d8ff" class="hand" font-size="12" font-weight="700">Type</text>
+  <text x="226" y="249" fill="#a5d8ff" class="hand" font-size="12" font-weight="700">Stored in Variable</text>
+  <text x="470" y="249" fill="#a5d8ff" class="hand" font-size="12" font-weight="700">What `final` Does</text>
+  <text x="728" y="249" fill="#a5d8ff" class="hand" font-size="12" font-weight="700">Truly Immutable?</text>
+
+  <text x="44" y="284" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">Primitive (int, etc.)</text>
+  <text x="226" y="284" fill="#dee2e6" class="hand" font-size="11.5">Raw value / bits</text>
+  <text x="470" y="284" fill="#dee2e6" class="hand" font-size="11.5">Blocks reassigning value</text>
+  <text x="728" y="284" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">YES</text>
+
+  <text x="44" y="325" fill="#ffec99" class="hand" font-size="12" font-weight="700">Reference (List, etc.)</text>
+  <text x="226" y="325" fill="#dee2e6" class="hand" font-size="11.5">Heap memory address</text>
+  <text x="470" y="325" fill="#dee2e6" class="hand" font-size="11.5">Blocks pointing to new object</text>
+  <text x="728" y="325" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">NO (fields mutate)</text>
+
+  <!-- BOTTOM TABLE: final Scope Summary -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="356" width="864" height="140" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="28" y="356" width="864" height="30" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.5" />
+    <line x1="202" y1="356" x2="202" y2="496" stroke="#495057" stroke-width="1.2" />
+    <line x1="560" y1="356" x2="560" y2="496" stroke="#495057" stroke-width="1.2" />
+    <line x1="28" y1="414" x2="892" y2="414" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="442" x2="892" y2="442" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="470" x2="892" y2="470" stroke="#343a40" stroke-width="1" />
+  </g>
+  <text x="44" y="376" fill="#a5d8ff" class="hand" font-size="12" font-weight="700">Keyword / Concept</text>
+  <text x="218" y="376" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">What It Guarantees</text>
+  <text x="576" y="376" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">What It Does NOT Guarantee</text>
+
+  <text x="44" y="405" fill="#ffec99" class="mono" font-size="11.5">final variable</text>
+  <text x="218" y="405" fill="#dee2e6" class="hand" font-size="11">Cannot reassign variable to a new address</text>
+  <text x="576" y="405" fill="#adb5bd" class="hand" font-size="11">Does not stop mutating target fields</text>
+
+  <text x="44" y="433" fill="#ffec99" class="mono" font-size="11.5">final method</text>
+  <text x="218" y="433" fill="#dee2e6" class="hand" font-size="11">Cannot be overridden by subclasses</text>
+  <text x="576" y="433" fill="#adb5bd" class="hand" font-size="11">Does not affect object mutability</text>
+
+  <text x="44" y="461" fill="#ffec99" class="mono" font-size="11.5">final class</text>
+  <text x="218" y="461" fill="#dee2e6" class="hand" font-size="11">Class cannot be extended (subclassed)</text>
+  <text x="576" y="461" fill="#adb5bd" class="hand" font-size="11">Does not stop fields from mutating</text>
+
+  <text x="44" y="488" fill="#b2f2bb" class="hand" font-size="11.5" font-weight="700">Immutable Object</text>
+  <text x="218" y="488" fill="#b2f2bb" class="hand" font-size="11">State can never change after creation</text>
+  <text x="576" y="488" fill="#adb5bd" class="hand" font-size="11">Requires all 5 Immutability Rules</text>
+</svg>

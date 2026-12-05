@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchTeal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99e9f2" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="390" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Final Method vs Abstract Method</text>
+  <path filter="url(#sketch)" d="M 290 44 Q 460 50 630 43" fill="none" stroke="#99e9f2" stroke-width="2" stroke-linecap="round" />
+
+  <!-- LEFT: Final Method -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="66" width="418" height="296" rx="12" fill="#18181b" stroke="#ffa8a8" stroke-width="2" />
+    <rect x="28" y="66" width="418" height="36" rx="10" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.6" />
+    <rect x="48" y="122" width="378" height="80" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.5" />
+    <rect x="48" y="232" width="378" height="70" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.6" />
+    <path d="M 237 202 L 237 228" fill="none" stroke="#ffa8a8" stroke-width="2" />
+    <path d="M 231 220 L 237 228 L 243 220" fill="none" stroke="#ffa8a8" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <text x="237" y="89" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">6. Final Method (Locked Implementation)</text>
+  <text x="64" y="146" fill="#a5d8ff" class="mono" font-size="12">class Parent {</text>
+  <text x="80" y="168" fill="#ffec99" class="mono" font-size="12" font-weight="700">final void show() { /* fixed */ }</text>
+  <text x="64" y="188" fill="#a5d8ff" class="mono" font-size="12">}</text>
+
+  <text x="64" y="256" fill="#dee2e6" class="mono" font-size="12">class Child extends Parent {</text>
+  <text x="80" y="278" fill="#ffa8a8" class="mono" font-size="12">void show() { } // ✕ COMPILE ERROR!</text>
+  <text x="64" y="294" fill="#dee2e6" class="mono" font-size="12">}</text>
+  <text x="237" y="334" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12.5" font-weight="700">Cannot be changed in child → Cannot be overridden!</text>
+
+  <!-- RIGHT: Abstract Method -->
+  <g filter="url(#sketch)">
+    <rect x="474" y="66" width="418" height="296" rx="12" fill="#18181b" stroke="#99e9f2" stroke-width="2" />
+    <rect x="474" y="66" width="418" height="36" rx="10" fill="url(#hatchTeal)" stroke="#99e9f2" stroke-width="1.6" />
+    <rect x="494" y="122" width="378" height="84" rx="8" fill="#121212" stroke="#99e9f2" stroke-width="1.5" />
+    <rect x="494" y="236" width="378" height="78" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.6" />
+    <path d="M 683 206 L 683 232" fill="none" stroke="#b2f2bb" stroke-width="2" />
+    <path d="M 677 224 L 683 232 L 689 224" fill="none" stroke="#b2f2bb" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <text x="683" y="89" text-anchor="middle" fill="#99e9f2" class="hand" font-size="14" font-weight="700">7. Abstract Method (Child Implements)</text>
+  <text x="510" y="146" fill="#99e9f2" class="mono" font-size="12">public abstract class Person {</text>
+  <text x="524" y="168" fill="#ffec99" class="mono" font-size="12" font-weight="700">public abstract int compute();</text>
+  <text x="510" y="190" fill="#99e9f2" class="mono" font-size="12">}  // only declared, no body</text>
+
+  <text x="510" y="260" fill="#b2f2bb" class="mono" font-size="12">public class Doctor extends Person {</text>
+  <text x="524" y="282" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">public int compute() { return 10 * 10; }</text>
+  <text x="510" y="302" fill="#b2f2bb" class="mono" font-size="12">}</text>
+  <text x="683" y="342" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Declared in abstract class → Implemented in child!</text>
+</svg>

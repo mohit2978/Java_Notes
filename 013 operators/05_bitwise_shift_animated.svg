@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 515" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="19" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" />
+    </filter>
+    <pattern id="hatchTeal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99e9f2" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      @keyframes slideRight1 {
+        0%, 30%   { transform: translateX(0px); opacity: 1; }
+        45%, 88%  { transform: translateX(34px); opacity: 1; }
+        95%, 100% { transform: translateX(0px); opacity: 0.4; }
+      }
+      @keyframes dropRight {
+        0%, 30%   { transform: translateX(0px); opacity: 1; }
+        45%, 88%  { transform: translateX(34px); opacity: 0; }
+        95%, 100% { transform: translateX(0px); opacity: 0.4; }
+      }
+      @keyframes enterLeft {
+        0%, 36%   { transform: translateX(-20px); opacity: 0; }
+        48%, 88%  { transform: translateX(0px); opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes slideLeft1 {
+        0%, 30%   { transform: translateX(0px); opacity: 1; }
+        45%, 88%  { transform: translateX(-34px); opacity: 1; }
+        95%, 100% { transform: translateX(0px); opacity: 0.4; }
+      }
+      @keyframes dropLeft {
+        0%, 30%   { transform: translateX(0px); opacity: 1; }
+        45%, 88%  { transform: translateX(-34px); opacity: 0; }
+        95%, 100% { transform: translateX(0px); opacity: 0.4; }
+      }
+      @keyframes enterRight {
+        0%, 36%   { transform: translateX(20px); opacity: 0; }
+        48%, 88%  { transform: translateX(0px); opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes resultFade {
+        0%, 42% { opacity: 0.28; }
+        50%, 88% { opacity: 1; }
+        95%, 100% { opacity: 0.28; }
+      }
+      @keyframes prog {
+        0% { width: 0px; }
+        100% { width: 856px; }
+      }
+
+      .sr  { animation: slideRight1 8s ease-in-out infinite; }
+      .dr  { animation: dropRight 8s ease-in-out infinite; }
+      .el  { animation: enterLeft 8s ease-in-out infinite; }
+      .sl  { animation: slideLeft1 8s ease-in-out infinite; }
+      .dl  { animation: dropLeft 8s ease-in-out infinite; }
+      .er  { animation: enterRight 8s ease-in-out infinite; }
+      .res { animation: resultFade 8s ease-in-out infinite; }
+      .pbar { animation: prog 8s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="515" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Animated Bitwise Shifts: &lt;&lt; vs &gt;&gt; vs &gt;&gt;&gt;</text>
+  <path filter="url(#sketch)" d="M 240 46 Q 460 52 680 45" fill="none" stroke="#99e9f2" stroke-width="2" stroke-linecap="round" />
+  <text x="460" y="65" text-anchor="middle" fill="#adb5bd" class="hand" font-size="12.5">Watch MSB (left sign bit) &amp; LSB (right bit) slide across boxes</text>
+
+  <!-- PANEL 1: Signed Left Shift << -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="78" width="864" height="108" rx="10" fill="url(#hatchTeal)" stroke="#99e9f2" stroke-width="2" />
+  </g>
+  <text x="46" y="102" fill="#99e9f2" class="hand" font-size="14" font-weight="700">1. Signed Left Shift (&lt;&lt;)  |  Formula: x &lt;&lt; k = x × 2ᵏ  (4 &lt;&lt; 1 = 8, 4 &lt;&lt; 2 = 16)</text>
+  <text x="46" y="122" fill="#dee2e6" class="hand" font-size="12">Shifts left &amp; fills LSB with 0. Why no &lt;&lt;&lt;? Because &lt;&lt; and &lt;&lt;&lt; would behave identically!</text>
+
+  <g transform="translate(46, 134)">
+    <g filter="url(#sketch)">
+      <rect class="dl" x="0" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sl" x="34" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sl" x="68" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sl" x="102" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sl" x="136" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sl" x="170" y="0" width="30" height="32" rx="6" fill="#1b4332" stroke="#b2f2bb" stroke-width="1.8" />
+      <rect class="sl" x="204" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sl" x="238" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="er" x="238" y="0" width="30" height="32" rx="6" fill="#0c8599" stroke="#99e9f2" stroke-width="1.8" />
+    </g>
+    <text class="dl mono" x="15" y="21" text-anchor="middle" fill="#adb5bd" font-size="14">0</text>
+    <text class="sl mono" x="49" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sl mono" x="83" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sl mono" x="117" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sl mono" x="151" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sl mono" x="185" y="21" text-anchor="middle" fill="#b2f2bb" font-size="14" font-weight="700">1</text>
+    <text class="sl mono" x="219" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sl mono" x="253" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="er mono" x="253" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">0</text>
+  </g>
+  <text class="res hand" x="380" y="155" fill="#99e9f2" font-size="13.5" font-weight="700">00000100 (4) &lt;&lt; 1 → 00001000 (8) | Fill LSB with 0</text>
+
+  <!-- PANEL 2: Signed Right Shift >> -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="200" width="864" height="122" rx="10" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="2" />
+  </g>
+  <text x="46" y="224" fill="#ffec99" class="hand" font-size="14" font-weight="700">2. Signed Right Shift (&gt;&gt;)  |  Formula: x &gt;&gt; k = x / 2ᵏ  (Fills MSB with Sign Bit)</text>
+  <text x="46" y="244" fill="#dee2e6" class="hand" font-size="12">If MSB was 1 → fills 1 on left; if MSB was 0 → fills 0 on left (sign preserved)</text>
+
+  <g transform="translate(46, 260)">
+    <g filter="url(#sketch)">
+      <rect class="el" x="0" y="0" width="30" height="32" rx="6" fill="#78350f" stroke="#ffec99" stroke-width="1.8" />
+      <rect class="sr" x="0" y="0" width="30" height="32" rx="6" fill="#9f1239" stroke="#ffa8a8" stroke-width="1.6" />
+      <rect class="sr" x="34" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="68" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="102" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="136" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="170" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="204" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="dr" x="238" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+    </g>
+    <text class="el mono" x="15" y="21" text-anchor="middle" fill="#ffec99" font-size="14" font-weight="700">1</text>
+    <text class="sr mono" x="15" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">1</text>
+    <text class="sr mono" x="49" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">1</text>
+    <text class="sr mono" x="83" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sr mono" x="117" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sr mono" x="151" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sr mono" x="185" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">1</text>
+    <text class="sr mono" x="219" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">1</text>
+    <text class="dr mono" x="253" y="21" text-anchor="middle" fill="#adb5bd" font-size="14">0</text>
+  </g>
+  <text class="res mono" x="380" y="274" fill="#ffec99" font-size="12.5" font-weight="700">11000110 &gt;&gt; 1 → 11100011 (MSB=1 copied)</text>
+  <text class="res mono" x="380" y="296" fill="#adb5bd" font-size="12">01000110 &gt;&gt; 1 → 00100011 (MSB=0 copied) | 4&gt;&gt;1=2, 4&gt;&gt;2=1</text>
+
+  <!-- PANEL 3: Unsigned Right Shift >>> -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="336" width="864" height="114" rx="10" fill="url(#hatchBlue)" stroke="#a5d8ff" stroke-width="2" />
+  </g>
+  <text x="46" y="360" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">3. Unsigned Right Shift (&gt;&gt;&gt;)  |  ALWAYS fills MSB with 0</text>
+  <text x="46" y="380" fill="#dee2e6" class="hand" font-size="12">Ignores sign bit — shifts right and always pushes 0 into the Most Significant Bit</text>
+
+  <g transform="translate(46, 396)">
+    <g filter="url(#sketch)">
+      <rect class="el" x="0" y="0" width="30" height="32" rx="6" fill="#1864ab" stroke="#a5d8ff" stroke-width="1.8" />
+      <rect class="sr" x="0" y="0" width="30" height="32" rx="6" fill="#9f1239" stroke="#ffa8a8" stroke-width="1.6" />
+      <rect class="sr" x="34" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="68" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="102" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="136" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="170" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="sr" x="204" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+      <rect class="dr" x="238" y="0" width="30" height="32" rx="6" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+    </g>
+    <text class="el mono" x="15" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">0</text>
+    <text class="sr mono" x="15" y="21" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">1</text>
+    <text class="sr mono" x="49" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">1</text>
+    <text class="sr mono" x="83" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sr mono" x="117" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sr mono" x="151" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">0</text>
+    <text class="sr mono" x="185" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">1</text>
+    <text class="sr mono" x="219" y="21" text-anchor="middle" fill="#f8f9fa" font-size="14">1</text>
+    <text class="dr mono" x="253" y="21" text-anchor="middle" fill="#adb5bd" font-size="14">0</text>
+  </g>
+  <text class="res mono" x="380" y="411" fill="#a5d8ff" font-size="12.5" font-weight="700">11000110 &gt;&gt;&gt; 1 → 01100011 (Always 0 at MSB)</text>
+  <text class="res mono" x="380" y="431" fill="#adb5bd" font-size="12">01000110 &gt;&gt;&gt; 1 → 00100011</text>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="464" width="864" height="38" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="46" y="481" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">8s LOOP:  Original bits  →  Slide left/right by 1  →  Fill bit enters (0 for &lt;&lt; &amp; &gt;&gt;&gt;, sign bit for &gt;&gt;)</text>
+  <rect x="32" y="489" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="489" width="0" height="6" rx="3" fill="#99e9f2" />
+</svg>

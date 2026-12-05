@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="rootGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="430" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">Types of Constructors in Java</text>
+  <text x="460" y="58" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">All 6 constructor patterns and when each applies</text>
+
+  <!-- Root Box -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="76" width="260" height="48" rx="10" fill="url(#rootGrad)" stroke="#60a5fa" stroke-width="1.5" />
+    <text x="460" y="106" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">Java Constructors</text>
+  </g>
+
+  <!-- Connector Bus -->
+  <line x1="460" y1="124" x2="460" y2="148" stroke="#64748b" stroke-width="2" />
+  <line x1="165" y1="148" x2="755" y2="148" stroke="#64748b" stroke-width="2" />
+  <line x1="165" y1="148" x2="165" y2="170" stroke="#64748b" stroke-width="2" />
+  <line x1="460" y1="148" x2="460" y2="170" stroke="#64748b" stroke-width="2" />
+  <line x1="755" y1="148" x2="755" y2="170" stroke="#64748b" stroke-width="2" />
+
+  <!-- Row 1 Cards -->
+  <!-- 1. Default -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="170" width="260" height="106" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <rect x="35" y="170" width="260" height="30" rx="10" fill="#065f46" />
+    <rect x="35" y="188" width="260" height="12" fill="#065f46" />
+    <text x="165" y="190" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">1. Default Constructor</text>
+    <text x="49" y="219" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Compiler adds it if NO constructor</text>
+    <text x="49" y="236" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">is explicitly defined. Sets instance</text>
+    <text x="49" y="253" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">variables to default values (0, null).</text>
+  </g>
+
+  <!-- 2. No-Arg -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="170" width="260" height="106" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <rect x="330" y="170" width="260" height="30" rx="10" fill="#075985" />
+    <rect x="330" y="188" width="260" height="12" fill="#075985" />
+    <text x="460" y="190" text-anchor="middle" fill="#f0f9ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">2. No-Arg Constructor</text>
+    <text x="344" y="219" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Same signature as default, but</text>
+    <text x="344" y="236" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">manually written by the developer:</text>
+    <text x="344" y="256" fill="#7dd3fc" font-family="Consolas, monospace" font-size="12">Emp() { /* custom init */ }</text>
+  </g>
+
+  <!-- 3. Parameterized -->
+  <g filter="url(#shadow)">
+    <rect x="625" y="170" width="260" height="106" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+    <rect x="625" y="170" width="260" height="30" rx="10" fill="#92400e" />
+    <rect x="625" y="188" width="260" height="12" fill="#92400e" />
+    <text x="755" y="190" text-anchor="middle" fill="#fffbeb" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">3. Parameterized Constructor</text>
+    <text x="639" y="219" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Accepts arguments to initialize fields.</text>
+    <text x="639" y="236" fill="#fcd34d" font-family="Consolas, monospace" font-size="11.5">Emp(int id, String name)</text>
+    <text x="639" y="255" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">Note: Disables compiler's default!</text>
+  </g>
+
+  <!-- Row 2 Connectors -->
+  <line x1="165" y1="276" x2="165" y2="298" stroke="#64748b" stroke-width="2" />
+  <line x1="460" y1="276" x2="460" y2="298" stroke="#64748b" stroke-width="2" />
+  <line x1="755" y1="276" x2="755" y2="298" stroke="#64748b" stroke-width="2" />
+
+  <!-- 4. Overloaded -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="298" width="260" height="106" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" />
+    <rect x="35" y="298" width="260" height="30" rx="10" fill="#6b21a8" />
+    <rect x="35" y="316" width="260" height="12" fill="#6b21a8" />
+    <text x="165" y="318" text-anchor="middle" fill="#faf5ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">4. Constructor Overloading</text>
+    <text x="49" y="347" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Multiple constructors in the same</text>
+    <text x="49" y="364" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">class with different parameter lists.</text>
+    <text x="49" y="383" fill="#d8b4fe" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">(No constructor overriding exists!)</text>
+  </g>
+
+  <!-- 5. Private -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="298" width="260" height="106" rx="10" fill="#0f172a" stroke="#ec4899" stroke-width="1.5" />
+    <rect x="330" y="298" width="260" height="30" rx="10" fill="#9d174d" />
+    <rect x="330" y="316" width="260" height="12" fill="#9d174d" />
+    <text x="460" y="318" text-anchor="middle" fill="#fdf2f8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">5. Private Constructor</text>
+    <text x="344" y="347" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Blocks external `new Emp()` calls.</text>
+    <text x="344" y="364" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Only the class itself creates instances</text>
+    <text x="344" y="383" fill="#f9a8d4" font-family="Consolas, monospace" font-size="11.5">via static createInstance()</text>
+  </g>
+
+  <!-- 6. Chaining -->
+  <g filter="url(#shadow)">
+    <rect x="625" y="298" width="260" height="106" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5" />
+    <rect x="625" y="298" width="260" height="30" rx="10" fill="#115e59" />
+    <rect x="625" y="316" width="260" height="12" fill="#115e59" />
+    <text x="755" y="318" text-anchor="middle" fill="#f0fdfa" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">6. Constructor Chaining</text>
+    <text x="639" y="347" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">One constructor delegates to another:</text>
+    <text x="639" y="366" fill="#5eead4" font-family="Consolas, monospace" font-size="11.5">this(...)  → same class</text>
+    <text x="639" y="384" fill="#5eead4" font-family="Consolas, monospace" font-size="11.5">super(...) → parent class</text>
+  </g>
+</svg>

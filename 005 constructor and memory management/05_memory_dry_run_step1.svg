@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowRose" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f43f5e" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="430" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">Memory Dry Run — Step 1: Before Line 7 (obj1.test(obj))</text>
+  <text x="460" y="58" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">Execution inside main() after lines 3–6 have run</text>
+
+  <!-- LEFT: Code Trace -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="80" width="330" height="320" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+    <rect x="28" y="80" width="330" height="34" rx="12" fill="#1e293b" />
+    <rect x="28" y="100" width="330" height="14" fill="#1e293b" />
+    <text x="46" y="102" fill="#e2e8f0" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Mem.java (Lines 1–8)</text>
+
+    <text x="42" y="136" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">1. public class Mem {</text>
+    <text x="42" y="158" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">2.   public static void main(...) {</text>
+
+    <rect x="38" y="170" width="310" height="22" rx="4" fill="#064e3b" fill-opacity="0.6" />
+    <text x="42" y="185" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">3.     int var = 10;</text>
+
+    <rect x="38" y="196" width="310" height="22" rx="4" fill="#064e3b" fill-opacity="0.6" />
+    <text x="42" y="211" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">4.     Person obj = new Person();</text>
+
+    <rect x="38" y="222" width="310" height="22" rx="4" fill="#064e3b" fill-opacity="0.6" />
+    <text x="42" y="237" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">5.     String str = "abc";</text>
+
+    <rect x="38" y="248" width="310" height="22" rx="4" fill="#064e3b" fill-opacity="0.6" />
+    <text x="42" y="263" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11.5">6.     Mem obj1 = new Mem();</text>
+
+    <rect x="38" y="276" width="310" height="24" rx="4" fill="#78350f" stroke="#f59e0b" stroke-width="1" />
+    <text x="42" y="292" fill="#fef3c7" font-family="Consolas, monospace" font-size="11.5">7.     obj1.test(obj);   ← NEXT</text>
+
+    <text x="42" y="318" fill="#64748b" font-family="Consolas, monospace" font-size="11.5">8.   }</text>
+
+    <text x="44" y="355" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">• `var = 10` is a primitive → stored directly</text>
+    <text x="52" y="372" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">inside Stack (`main()` frame).</text>
+    <text x="44" y="391" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">• `"abc"` literal goes to String Pool in Heap.</text>
+  </g>
+
+  <!-- MIDDLE: Stack -->
+  <g filter="url(#shadow)">
+    <rect x="386" y="80" width="210" height="320" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="491" y="105" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="15" font-weight="700">STACK</text>
+
+    <!-- main() frame -->
+    <rect x="404" y="186" width="174" height="196" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+    <text x="491" y="208" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="13" font-weight="700">main() frame</text>
+
+    <!-- var = 10 -->
+    <rect x="418" y="222" width="146" height="30" rx="5" fill="#075985" />
+    <text x="491" y="241" text-anchor="middle" fill="#f0f9ff" font-family="Consolas, monospace" font-size="12">var = 10</text>
+
+    <!-- obj -->
+    <text x="424" y="275" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">obj</text>
+    <rect x="488" y="260" width="76" height="22" rx="4" fill="#334155" stroke="#f59e0b" />
+    <text x="526" y="275" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">ref</text>
+
+    <!-- str -->
+    <text x="424" y="311" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">str</text>
+    <rect x="488" y="296" width="76" height="22" rx="4" fill="#334155" stroke="#f43f5e" />
+    <text x="526" y="311" text-anchor="middle" fill="#fecdd3" font-family="Consolas, monospace" font-size="10.5">ref</text>
+
+    <!-- obj1 -->
+    <text x="424" y="347" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">obj1</text>
+    <rect x="488" y="332" width="76" height="22" rx="4" fill="#334155" stroke="#f59e0b" />
+    <text x="526" y="347" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">ref</text>
+  </g>
+
+  <!-- RIGHT: Heap -->
+  <g filter="url(#shadow)">
+    <rect x="650" y="80" width="242" height="320" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <text x="771" y="105" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="15" font-weight="700">HEAP</text>
+
+    <!-- String Pool -->
+    <rect x="670" y="122" width="202" height="84" rx="8" fill="#4c0519" fill-opacity="0.45" stroke="#f43f5e" stroke-width="1.2" />
+    <text x="771" y="142" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">String Pool</text>
+    <rect x="726" y="156" width="90" height="32" rx="5" fill="#881337" stroke="#fb7185" />
+    <text x="771" y="177" text-anchor="middle" fill="#fff1f2" font-family="Consolas, monospace" font-size="13">"abc"</text>
+
+    <!-- Person object -->
+    <rect x="706" y="238" width="130" height="50" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.3" />
+    <text x="771" y="268" text-anchor="middle" fill="#ecfdf5" font-family="Consolas, monospace" font-size="13" font-weight="700">Person obj</text>
+
+    <!-- Mem object -->
+    <rect x="706" y="318" width="130" height="50" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.3" />
+    <text x="771" y="348" text-anchor="middle" fill="#ecfdf5" font-family="Consolas, monospace" font-size="13" font-weight="700">Mem obj</text>
+  </g>
+
+  <!-- Reference Arrows -->
+  <!-- str -> "abc" -->
+  <path d="M 564 307 C 618 307, 622 172, 722 172" fill="none" stroke="#f43f5e" stroke-width="2.2" marker-end="url(#arrowRose)" />
+  <!-- obj -> Person -->
+  <path d="M 564 271 C 624 271, 636 263, 702 263" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+  <!-- obj1 -> Mem -->
+  <path d="M 564 343 C 624 343, 636 343, 702 343" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowAmber)" />
+</svg>

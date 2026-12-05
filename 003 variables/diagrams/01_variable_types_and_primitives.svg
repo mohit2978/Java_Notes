@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#eebefa" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="620" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Java Variables: Type Hierarchy &amp; All 8 Primitive Data Types</text>
+  <path filter="url(#sketch)" d="M 155 42 Q 460 48 765 41" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP: Variable Classification Tree -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="58" width="864" height="174" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="360" y="70" width="200" height="34" rx="8" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.8" />
+    <path d="M 460 104 L 260 132 M 460 104 L 710 132" fill="none" stroke="#868e96" stroke-width="1.8" />
+
+    <rect x="46" y="132" width="460" height="84" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="536" y="132" width="338" height="84" rx="8" fill="url(#hatchPurple)" stroke="#eebefa" stroke-width="1.8" />
+  </g>
+  <text x="460" y="92" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Types of Variables</text>
+  <text x="276" y="154" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">Primitive Types (8 built-in)</text>
+  <text x="64" y="178" fill="#f8f9fa" class="mono" font-size="11.5">Integral (int literals): char, byte, short, int, long</text>
+  <text x="64" y="200" fill="#ffec99" class="mono" font-size="11.5">Fractional: float, double   |   Boolean: boolean</text>
+
+  <text x="705" y="154" text-anchor="middle" fill="#eebefa" class="hand" font-size="13.5" font-weight="700">Reference / Non-Primitive Types</text>
+  <text x="705" y="182" text-anchor="middle" fill="#f8f9fa" class="mono" font-size="12.5">Class  |  Interface  |  Array  |  String</text>
+  <text x="705" y="203" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">Store Heap addresses, default = null (for fields)</text>
+
+  <!-- BOTTOM: All 8 Primitives Table -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="248" width="864" height="354" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="28" y="248" width="864" height="36" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="142" y1="248" x2="142" y2="602" stroke="#495057" stroke-width="1.3" />
+    <line x1="278" y1="248" x2="278" y2="602" stroke="#495057" stroke-width="1.3" />
+    <line x1="518" y1="248" x2="518" y2="602" stroke="#495057" stroke-width="1.3" />
+    <line x1="628" y1="248" x2="628" y2="602" stroke="#495057" stroke-width="1.3" />
+
+    <line x1="28" y1="322" x2="892" y2="322" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="362" x2="892" y2="362" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="402" x2="892" y2="402" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="442" x2="892" y2="442" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="482" x2="892" y2="482" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="522" x2="892" y2="522" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="562" x2="892" y2="562" stroke="#343a40" stroke-width="1" />
+  </g>
+
+  <text x="46" y="271" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Type</text>
+  <text x="158" y="271" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Size</text>
+  <text x="294" y="271" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Range</text>
+  <text x="534" y="271" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Default*</text>
+  <text x="644" y="271" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Example &amp; Key Note</text>
+
+  <!-- 1. char -->
+  <text x="46" y="307" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">1. char</text>
+  <text x="158" y="307" fill="#dee2e6" class="mono" font-size="12">2B (16 bit)</text>
+  <text x="294" y="307" fill="#ffec99" class="mono" font-size="11.5">0 to 65,535 (2¹⁶-1)</text>
+  <text x="534" y="307" fill="#adb5bd" class="mono" font-size="12">'\u0000'</text>
+  <text x="644" y="307" fill="#dee2e6" class="mono" font-size="11">char ch = 97; // 'a' (unsigned)</text>
+
+  <!-- 2. byte -->
+  <text x="46" y="347" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">2. byte</text>
+  <text x="158" y="347" fill="#dee2e6" class="mono" font-size="12">1B (8 bit)</text>
+  <text x="294" y="347" fill="#ffec99" class="mono" font-size="11.5">-128 to 127 (-2⁷..2⁷-1)</text>
+  <text x="534" y="347" fill="#adb5bd" class="mono" font-size="12">0</text>
+  <text x="644" y="347" fill="#dee2e6" class="hand" font-size="11.5">Signed 2's comp (+3=0011, -3=1101)</text>
+
+  <!-- 3. short -->
+  <text x="46" y="387" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">3. short</text>
+  <text x="158" y="387" fill="#dee2e6" class="mono" font-size="12">2B (16 bit)</text>
+  <text x="294" y="387" fill="#ffec99" class="mono" font-size="11.5">-32,768 to 32,767</text>
+  <text x="534" y="387" fill="#adb5bd" class="mono" font-size="12">0</text>
+  <text x="644" y="387" fill="#dee2e6" class="hand" font-size="11.5">Signed 2's complement</text>
+
+  <!-- 4. int -->
+  <text x="46" y="427" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">4. int</text>
+  <text x="158" y="427" fill="#dee2e6" class="mono" font-size="12">4B (32 bit)</text>
+  <text x="294" y="427" fill="#ffec99" class="mono" font-size="11.5">-2³¹ to 2³¹ - 1</text>
+  <text x="534" y="427" fill="#adb5bd" class="mono" font-size="12">0</text>
+  <text x="644" y="427" fill="#dee2e6" class="mono" font-size="11">int var = 32; (default integer)</text>
+
+  <!-- 5. long -->
+  <text x="46" y="467" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">5. long</text>
+  <text x="158" y="467" fill="#dee2e6" class="mono" font-size="12">8B (64 bit)</text>
+  <text x="294" y="467" fill="#ffec99" class="mono" font-size="11.5">-2⁶³ to 2⁶³ - 1</text>
+  <text x="534" y="467" fill="#adb5bd" class="mono" font-size="12">0L</text>
+  <text x="644" y="467" fill="#dee2e6" class="mono" font-size="11">long v = 100L; // put 'L' at end</text>
+
+  <!-- 6. float -->
+  <text x="46" y="507" fill="#a5d8ff" class="mono" font-size="12.5" font-weight="700">6. float</text>
+  <text x="158" y="507" fill="#dee2e6" class="mono" font-size="12">4B (32 bit)</text>
+  <text x="294" y="507" fill="#a5d8ff" class="mono" font-size="11.5">IEEE 754 Single</text>
+  <text x="534" y="507" fill="#adb5bd" class="mono" font-size="12">0.0f</text>
+  <text x="644" y="507" fill="#ffa8a8" class="mono" font-size="11">63.20f; (avoid for money → BigDecimal)</text>
+
+  <!-- 7. double -->
+  <text x="46" y="547" fill="#a5d8ff" class="mono" font-size="12.5" font-weight="700">7. double</text>
+  <text x="158" y="547" fill="#dee2e6" class="mono" font-size="12">8B (64 bit)</text>
+  <text x="294" y="547" fill="#a5d8ff" class="mono" font-size="11.5">IEEE 754 Double</text>
+  <text x="534" y="547" fill="#adb5bd" class="mono" font-size="12">0.0d</text>
+  <text x="644" y="547" fill="#ffa8a8" class="mono" font-size="11">63.20;  (avoid for money → BigDecimal)</text>
+
+  <!-- 8. boolean -->
+  <text x="46" y="587" fill="#eebefa" class="mono" font-size="12.5" font-weight="700">8. boolean</text>
+  <text x="158" y="587" fill="#dee2e6" class="mono" font-size="12">1 bit (flag)</text>
+  <text x="294" y="587" fill="#eebefa" class="mono" font-size="11.5">true / false</text>
+  <text x="534" y="587" fill="#adb5bd" class="mono" font-size="12">false</text>
+  <text x="644" y="587" fill="#ffec99" class="hand" font-size="11">*Defaults apply to class fields only!</text>
+</svg>

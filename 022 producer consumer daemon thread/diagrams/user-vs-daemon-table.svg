@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="28" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="880" height="300" fill="#121212" rx="14" />
+
+  <text x="440" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">User Thread vs Daemon Thread</text>
+  <path filter="url(#sketch)" d="M 270 42 Q 440 48 610 41" fill="none" stroke="#eebefa" stroke-width="2" stroke-linecap="round" />
+
+  <g filter="url(#sketch)">
+    <rect x="28" y="60" width="824" height="218" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="28" y="60" width="824" height="36" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="252" y1="60" x2="252" y2="278" stroke="#495057" stroke-width="1.4" />
+    <line x1="552" y1="60" x2="552" y2="278" stroke="#495057" stroke-width="1.4" />
+    <line x1="28" y1="132" x2="852" y2="132" stroke="#343a40" stroke-width="1.1" />
+    <line x1="28" y1="168" x2="852" y2="168" stroke="#343a40" stroke-width="1.1" />
+    <line x1="28" y1="204" x2="852" y2="204" stroke="#343a40" stroke-width="1.1" />
+    <line x1="28" y1="240" x2="852" y2="240" stroke="#343a40" stroke-width="1.1" />
+  </g>
+
+  <text x="46" y="83" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">Feature</text>
+  <text x="270" y="83" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">User Thread</text>
+  <text x="570" y="83" fill="#eebefa" class="hand" font-size="13" font-weight="700">Daemon Thread</text>
+
+  <text x="46" y="118" fill="#dee2e6" class="hand" font-size="12.5" font-weight="700">Purpose</text>
+  <text x="270" y="118" fill="#f8f9fa" class="hand" font-size="12">Performs core application work</text>
+  <text x="570" y="118" fill="#f8f9fa" class="hand" font-size="12">Background / support housekeeping</text>
+
+  <text x="46" y="154" fill="#dee2e6" class="hand" font-size="12.5" font-weight="700">JVM waits before exit?</text>
+  <text x="270" y="154" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">✓ Yes (JVM stays alive)</text>
+  <text x="570" y="154" fill="#ffa8a8" class="hand" font-size="12.5" font-weight="700">✕ No (killed on JVM exit)</text>
+
+  <text x="46" y="190" fill="#dee2e6" class="hand" font-size="12.5" font-weight="700">Keeps app alive?</text>
+  <text x="270" y="190" fill="#b2f2bb" class="hand" font-size="12.5">✓ Yes</text>
+  <text x="570" y="190" fill="#ffa8a8" class="hand" font-size="12.5">✕ No</text>
+
+  <text x="46" y="226" fill="#dee2e6" class="hand" font-size="12.5" font-weight="700">Examples</text>
+  <text x="270" y="226" fill="#adb5bd" class="hand" font-size="11.5">main thread, request handling, DB ops</text>
+  <text x="570" y="226" fill="#adb5bd" class="hand" font-size="11.5">Garbage Collector, logging, cache cleanup</text>
+
+  <text x="46" y="263" fill="#dee2e6" class="hand" font-size="12.5" font-weight="700">How created</text>
+  <text x="270" y="263" fill="#b2f2bb" class="hand" font-size="11.5">Default for `new Thread(...)`</text>
+  <text x="570" y="263" fill="#eebefa" class="mono" font-size="11.5">t.setDaemon(true); // before start()</text>
+</svg>

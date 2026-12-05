@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="360" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">Versions / Types of Garbage Collectors in Java</text>
+  <text x="460" y="58" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">Evolution from single-threaded Serial GC to low-latency compacting G1 GC</text>
+
+  <!-- Table Container -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="78" width="864" height="258" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+    <rect x="28" y="78" width="864" height="42" rx="12" fill="url(#hdr)" />
+    <rect x="28" y="106" width="864" height="14" fill="url(#hdr)" />
+
+    <text x="46" y="104" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">GC Version</text>
+    <text x="195" y="104" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">GC Threads</text>
+    <text x="325" y="104" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Compaction?</text>
+    <text x="455" y="104" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Pause Time / Behavior &amp; Notes</text>
+
+    <line x1="180" y1="78" x2="180" y2="336" stroke="#334155" stroke-width="1" />
+    <line x1="310" y1="78" x2="310" y2="336" stroke="#334155" stroke-width="1" />
+    <line x1="438" y1="78" x2="438" y2="336" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 1: Serial GC -->
+    <rect x="29" y="120" width="862" height="54" fill="#1e293b" fill-opacity="0.45" />
+    <text x="46" y="151" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">1. Serial GC</text>
+    <text x="195" y="151" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">1 GC thread</text>
+    <text x="325" y="151" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Yes</text>
+    <text x="455" y="143" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Slow &amp; expensive: stops all application threads ("Stop-the-World")</text>
+    <text x="455" y="161" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">when GC runs. Frequent pauses slow down the application.</text>
+    <line x1="28" y1="174" x2="892" y2="174" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 2: Parallel GC -->
+    <text x="46" y="199" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">2. Parallel GC</text>
+    <text x="46" y="216" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">(Default in Java 8)</text>
+    <text x="195" y="205" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Multiple threads</text>
+    <text x="325" y="205" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Yes</text>
+    <text x="455" y="199" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Uses multiple GC threads → less pause time and faster collection</text>
+    <text x="455" y="217" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">compared to Serial GC (still pauses app threads during GC).</text>
+    <line x1="28" y1="228" x2="892" y2="228" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 3: CMS -->
+    <rect x="29" y="228" width="862" height="54" fill="#1e293b" fill-opacity="0.45" />
+    <text x="46" y="253" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">3. CMS</text>
+    <text x="46" y="270" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">(Concurrent M&amp;S)</text>
+    <text x="195" y="259" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Concurrent</text>
+    <text x="325" y="259" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">No compaction</text>
+    <text x="455" y="253" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">App &amp; GC threads try to run concurrently (minimal pause),</text>
+    <text x="455" y="271" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">but JVM gives NO guarantee of concurrency &amp; NO memory compaction.</text>
+    <line x1="28" y1="282" x2="892" y2="282" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 4: G1 GC -->
+    <rect x="29" y="282" width="862" height="53" rx="12" fill="#064e3b" fill-opacity="0.35" />
+    <text x="46" y="313" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">4. G1 GC</text>
+    <text x="195" y="313" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Concurrent + ||el</text>
+    <text x="325" y="313" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Yes (Compacts)</text>
+    <text x="455" y="305" fill="#ecfdf5" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Guaranteed concurrent app &amp; GC execution + Memory Compaction!</text>
+    <text x="455" y="323" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Throughput ↑  |  Pause Time ↓  |  Latency ↓</text>
+  </g>
+</svg>

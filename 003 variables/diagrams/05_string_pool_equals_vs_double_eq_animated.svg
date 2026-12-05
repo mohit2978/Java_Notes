@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 445" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="29" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#eebefa" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 12s single-board loop:
+         0-25%  : String s1 = "hello"; -> "hello" in SCP @123, s1 holds 123
+         25-50% : String s2 = "hello"; -> SCP hit! s2 reuses @123
+         50-75% : String s3 = new String("hello"); -> outside SCP @456!
+         75-100%: Compare: s1 == s2 (true), s1 == s3 (false), s1.equals(s3) (true)
+      */
+      @keyframes m1 { 0%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
+      @keyframes m2 { 0%, 24% { opacity: 0; } 25%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes m3 { 0%, 49% { opacity: 0; } 50%, 74% { opacity: 1; } 75%, 100% { opacity: 0; } }
+      @keyframes m4 { 0%, 74% { opacity: 0; } 75%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes shS2 { 0%, 24% { opacity: 0; } 28%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes shS3 { 0%, 49% { opacity: 0; } 53%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes shCmp{ 0%, 74% { opacity: 0; } 78%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .ms1 { animation: m1 12s infinite; } .ms2 { animation: m2 12s infinite; }
+      .ms3 { animation: m3 12s infinite; } .ms4 { animation: m4 12s infinite; }
+      .s2v { animation: shS2 12s infinite; }
+      .s3v { animation: shS3 12s infinite; }
+      .cmp { animation: shCmp 12s infinite; }
+      .pbar { animation: prog 12s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="445" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated: String Constant Pool vs `new String()` (== vs .equals())</text>
+  <path filter="url(#sketch)" d="M 125 42 Q 460 48 795 41" fill="none" stroke="#eebefa" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Banner -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="ms1 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13" font-weight="700">Step 1: String s1 = "hello"; → Literal placed in String Constant Pool @123</text>
+  <text class="ms2 hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Step 2: String s2 = "hello"; → Found in SCP! s2 points to the SAME @123</text>
+  <text class="ms3 hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">Step 3: String s3 = new String("hello"); → Allocated OUTSIDE SCP in Heap @456</text>
+  <text class="ms4 hand" x="460" y="75" text-anchor="middle" fill="#ffec99" font-size="13" font-weight="700">Step 4: == compares addresses (s1 == s3 is false); .equals() compares text (true!)</text>
+
+  <!-- STACK (Left) -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="240" height="274" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="2" />
+    <rect x="52" y="138" width="196" height="44" rx="7" fill="#121212" stroke="#a5d8ff" stroke-width="1.8" />
+    <g class="s2v"><rect x="52" y="204" width="196" height="44" rx="7" fill="#121212" stroke="#b2f2bb" stroke-width="1.8" /></g>
+    <g class="s3v"><rect x="52" y="270" width="196" height="44" rx="7" fill="#121212" stroke="#ffa8a8" stroke-width="1.8" /></g>
+  </g>
+  <text x="150" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">STACK (References)</text>
+  <text x="150" y="165" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="13" font-weight="700">s1 = [ 123 ]</text>
+  <g class="s2v"><text x="150" y="231" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="13" font-weight="700">s2 = [ 123 ]</text></g>
+  <g class="s3v"><text x="150" y="297" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="13" font-weight="700">s3 = [ 456 ]</text></g>
+
+  <!-- HEAP (Middle) -->
+  <g filter="url(#sketch)">
+    <rect x="320" y="98" width="320" height="274" rx="12" fill="#18181b" stroke="#eebefa" stroke-width="2" />
+    <!-- String Constant Pool -->
+    <rect x="342" y="132" width="276" height="122" rx="10" fill="url(#hatchPurple)" stroke="#eebefa" stroke-width="1.8" />
+    <rect x="394" y="176" width="172" height="54" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.8" />
+    <!-- Outside SCP -->
+    <g class="s3v">
+      <rect x="394" y="286" width="172" height="58" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+    </g>
+  </g>
+  <text x="480" y="120" text-anchor="middle" fill="#eebefa" class="hand" font-size="14" font-weight="700">HEAP MEMORY</text>
+  <text x="480" y="156" text-anchor="middle" fill="#eebefa" class="hand" font-size="13" font-weight="700">String Constant Pool (SCP)</text>
+  <text x="480" y="199" text-anchor="middle" fill="#ffffff" class="mono" font-size="14" font-weight="700">"hello"</text>
+  <text x="480" y="219" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="11.5">@123</text>
+
+  <g class="s3v">
+    <text x="480" y="311" text-anchor="middle" fill="#ffffff" class="mono" font-size="14" font-weight="700">"hello"</text>
+    <text x="480" y="331" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="11">@456 (Outside SCP)</text>
+  </g>
+
+  <!-- Links -->
+  <g filter="url(#sketch)">
+    <path d="M 248 160 C 310 160, 320 194, 390 194" fill="none" stroke="#a5d8ff" stroke-width="2.2" />
+    <g class="s2v"><path d="M 248 226 C 310 226, 320 212, 390 212" fill="none" stroke="#b2f2bb" stroke-width="2.2" /></g>
+    <g class="s3v"><path d="M 248 292 C 310 292, 320 315, 390 315" fill="none" stroke="#ffa8a8" stroke-width="2.2" /></g>
+  </g>
+
+  <!-- RIGHT: Comparison Output -->
+  <g class="cmp">
+    <g filter="url(#sketch)">
+      <rect x="658" y="98" width="232" height="274" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="2" />
+    </g>
+    <text x="774" y="126" text-anchor="middle" fill="#ffec99" class="hand" font-size="14" font-weight="700">Checks</text>
+
+    <text x="676" y="164" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">s1 == s2  →  true</text>
+    <text x="676" y="182" fill="#adb5bd" class="hand" font-size="11">(123 == 123 same addr)</text>
+
+    <text x="676" y="218" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">s1.equals(s2) → true</text>
+    <text x="676" y="236" fill="#adb5bd" class="hand" font-size="11">(checks text content)</text>
+
+    <text x="676" y="274" fill="#ffa8a8" class="mono" font-size="12" font-weight="700">s1 == s3  →  false</text>
+    <text x="676" y="292" fill="#adb5bd" class="hand" font-size="11">(123 != 456 diff addr)</text>
+
+    <text x="676" y="328" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">s1.equals(s3) → true</text>
+    <text x="676" y="346" fill="#ffec99" class="hand" font-size="11">Always use .equals() for String!</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="388" width="860" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="407" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">12s LOOP:  1. s1="hello" (@123)  →  2. s2="hello" (SCP hit @123)  →  3. s3=new String (@456)  →  4. == vs .equals()</text>
+  <rect x="32" y="416" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="416" width="0" height="6" rx="3" fill="#eebefa" />
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="19" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="450" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">java.lang.Object: Default Behavior &amp; Official Contract</text>
+  <path filter="url(#sketch)" d="M 165 42 Q 460 48 755 41" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Table 1: Default Behavior -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="60" width="864" height="148" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="28" y="60" width="864" height="36" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="196" y1="60" x2="196" y2="208" stroke="#495057" stroke-width="1.3" />
+    <line x1="416" y1="60" x2="416" y2="208" stroke="#495057" stroke-width="1.3" />
+    <line x1="658" y1="60" x2="658" y2="208" stroke="#495057" stroke-width="1.3" />
+    <line x1="28" y1="152" x2="892" y2="152" stroke="#343a40" stroke-width="1.1" />
+  </g>
+  <text x="44" y="83" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Default Method</text>
+  <text x="212" y="83" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Implementation</text>
+  <text x="432" y="83" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Derives From</text>
+  <text x="674" y="83" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">2 Distinct `new` Objects</text>
+
+  <text x="44" y="128" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">equals(Object)</text>
+  <text x="212" y="128" fill="#f8f9fa" class="mono" font-size="11.5">return (this == obj);</text>
+  <text x="432" y="128" fill="#dee2e6" class="hand" font-size="12">Memory address (ref identity)</text>
+  <text x="674" y="128" fill="#ffa8a8" class="mono" font-size="12" font-weight="700">false (same as ==)</text>
+
+  <text x="44" y="182" fill="#ffec99" class="mono" font-size="12" font-weight="700">hashCode()</text>
+  <text x="212" y="182" fill="#f8f9fa" class="mono" font-size="11.5">public native int hashCode();</text>
+  <text x="432" y="182" fill="#dee2e6" class="hand" font-size="12">JVM object identity</text>
+  <text x="674" y="182" fill="#ffec99" class="hand" font-size="12" font-weight="700">Different integer hashes</text>
+
+  <!-- Table 2: Official Contract (3 Rules) -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="226" width="864" height="206" rx="10" fill="#18181b" stroke="#b2f2bb" stroke-width="2" />
+    <rect x="28" y="226" width="864" height="36" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+    <line x1="254" y1="226" x2="254" y2="432" stroke="#495057" stroke-width="1.3" />
+    <line x1="600" y1="226" x2="600" y2="432" stroke="#495057" stroke-width="1.3" />
+    <line x1="28" y1="316" x2="892" y2="316" stroke="#343a40" stroke-width="1.1" />
+    <line x1="28" y1="374" x2="892" y2="374" stroke="#343a40" stroke-width="1.1" />
+  </g>
+  <text x="44" y="249" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Contract Rule</text>
+  <text x="270" y="249" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Requirement</text>
+  <text x="616" y="249" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Implication</text>
+
+  <text x="44" y="294" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">1. Consistency</text>
+  <text x="270" y="286" fill="#dee2e6" class="hand" font-size="11.5">If object fields don't change, repeated</text>
+  <text x="270" y="303" fill="#dee2e6" class="hand" font-size="11.5">hashCode() calls return the same int</text>
+  <text x="616" y="286" fill="#ffa8a8" class="hand" font-size="11.5">Mutating a Map key after `put()`</text>
+  <text x="616" y="303" fill="#ffa8a8" class="hand" font-size="11.5">breaks retrieval!</text>
+
+  <text x="44" y="346" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">2. Equal → Same Hash</text>
+  <text x="270" y="340" fill="#b2f2bb" class="mono" font-size="11" font-weight="700">o1.equals(o2) == true  ⇒</text>
+  <text x="270" y="358" fill="#b2f2bb" class="mono" font-size="11" font-weight="700">o1.hashCode() == o2.hashCode()</text>
+  <text x="616" y="346" fill="#ffec99" class="hand" font-size="11.5">MANDATORY! Equal objects must</text>
+  <text x="616" y="362" fill="#ffec99" class="hand" font-size="11.5">always land in the same bucket.</text>
+
+  <text x="44" y="402" fill="#eebefa" class="hand" font-size="12.5" font-weight="700">3. Same Hash ≠ Equal</text>
+  <text x="270" y="396" fill="#dee2e6" class="mono" font-size="11">o1.hashCode() == o2.hashCode()</text>
+  <text x="270" y="414" fill="#adb5bd" class="hand" font-size="11.5">does NOT require equals() == true</text>
+  <text x="616" y="402" fill="#eebefa" class="hand" font-size="11.5">Hash Collision: unequal objects can</text>
+  <text x="616" y="418" fill="#eebefa" class="hand" font-size="11.5">share a bucket (resolved by equals).</text>
+</svg>

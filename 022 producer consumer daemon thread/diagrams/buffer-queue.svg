@@ -1,15 +1,41 @@
-<svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-  <rect x="1" y="1" width="418" height="128" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="60" y="30" font-size="13" font-weight="600" fill="#334155">Front</text>
-  <text x="330" y="30" font-size="13" font-weight="600" fill="#334155">Rear</text>
-  <path d="M50 45 H30" stroke="#334155" stroke-width="1.5" marker-end="url(#a1)"/>
-  <path d="M370 45 H390" stroke="#334155" stroke-width="1.5" marker-end="url(#a1)"/>
-  <rect x="130" y="55" width="50" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <rect x="180" y="55" width="50" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <rect x="230" y="55" width="50" height="40" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="155" y="80" text-anchor="middle" font-size="15" fill="#1e3a8a">1</text>
-  <text x="205" y="80" text-anchor="middle" font-size="15" fill="#1e3a8a">2</text>
-  <text x="255" y="80" text-anchor="middle" font-size="15" fill="#1e3a8a">3</text>
-  <text x="205" y="115" text-anchor="middle" font-size="11" fill="#64748b">capacity = 3</text>
-  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 175" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="9" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="540" height="175" fill="#121212" rx="14" />
+
+  <text x="270" y="30" text-anchor="middle" fill="#ffec99" class="hand" font-size="16" font-weight="700">Shared Buffer Queue (FIFO, capacity = 3)</text>
+
+  <g filter="url(#sketch)">
+    <rect x="165" y="66" width="70" height="52" rx="6" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="235" y="66" width="70" height="52" rx="6" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="305" y="66" width="70" height="52" rx="6" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+
+    <!-- Front poll arrow -->
+    <path d="M 155 92 L 100 92" fill="none" stroke="#b2f2bb" stroke-width="2" />
+    <path d="M 108 86 L 100 92 L 108 98" fill="none" stroke="#b2f2bb" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Rear add arrow -->
+    <path d="M 440 92 L 382 92" fill="none" stroke="#a5d8ff" stroke-width="2" />
+    <path d="M 390 86 L 382 92 L 390 98" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <text x="200" y="98" text-anchor="middle" fill="#f8f9fa" class="mono" font-size="18" font-weight="700">1</text>
+  <text x="270" y="98" text-anchor="middle" fill="#f8f9fa" class="mono" font-size="18" font-weight="700">2</text>
+  <text x="340" y="98" text-anchor="middle" fill="#f8f9fa" class="mono" font-size="18" font-weight="700">3</text>
+
+  <text x="90" y="66" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Front (poll)</text>
+  <text x="445" y="66" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Rear (add)</text>
+  <text x="270" y="148" text-anchor="middle" fill="#adb5bd" class="mono" font-size="12">size = 3  |  capacity = 3  (Queue Full!)</text>
 </svg>

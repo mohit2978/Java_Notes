@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="16" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="350" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Memory: String Immutability vs StringBuilder In-Place Mutation</text>
+  <path filter="url(#sketch)" d="M 155 42 Q 460 48 765 41" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- LEFT: String Immutability -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="62" width="420" height="266" rx="12" fill="#18181b" stroke="#ffa8a8" stroke-width="2" />
+    <rect x="48" y="138" width="128" height="44" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+    <rect x="242" y="128" width="176" height="44" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.6" />
+    <rect x="242" y="196" width="176" height="48" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+    <path d="M 176 156 L 238 150" fill="none" stroke="#a5d8ff" stroke-width="1.8" />
+    <path d="M 176 168 L 238 216" fill="none" stroke="#ffa8a8" stroke-width="1.8" stroke-dasharray="5,4" />
+  </g>
+  <text x="238" y="88" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">1. String (Creates New Heap Objects)</text>
+  <text x="238" y="112" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11.5">String s = "Java";  s = s + " 21";</text>
+
+  <text x="112" y="165" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="13" font-weight="700">s (Stack)</text>
+  <text x="330" y="155" text-anchor="middle" fill="#adb5bd" class="mono" font-size="13">"Java" (SCP)</text>
+  <text x="330" y="225" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="13" font-weight="700">"Java 21" (New Heap!)</text>
+  <text x="238" y="280" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="11.5">Original "Java" stays unchanged; loops create</text>
+  <text x="238" y="300" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="11.5">thousands of throwaway objects!</text>
+
+  <!-- RIGHT: StringBuilder In-Place -->
+  <g filter="url(#sketch)">
+    <rect x="468" y="62" width="424" height="266" rx="12" fill="#18181b" stroke="#b2f2bb" stroke-width="2" />
+    <rect x="488" y="138" width="120" height="44" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.6" />
+    <rect x="646" y="128" width="224" height="72" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <path d="M 608 160 L 642 160" fill="none" stroke="#b2f2bb" stroke-width="2" />
+    <rect x="488" y="224" width="382" height="84" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.5" />
+  </g>
+  <text x="680" y="88" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">2. StringBuilder / StringBuffer (In-Place)</text>
+  <text x="680" y="112" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11.5">sb.append(" 21");</text>
+
+  <text x="548" y="165" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="13" font-weight="700">sb (Stack)</text>
+  <text x="758" y="156" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">['J','a','v','a',' ','2','1',...]</text>
+  <text x="758" y="182" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11">Mutates internal array in-place (0 extra objects)</text>
+
+  <text x="679" y="248" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">Buffer Capacity &amp; Resizing Formula:</text>
+  <text x="679" y="272" text-anchor="middle" fill="#f8f9fa" class="mono" font-size="12">Default = 16 chars  |  New = (Old × 2) + 2</text>
+  <text x="679" y="294" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">Pre-allocate: new StringBuilder(1000);</text>
+</svg>

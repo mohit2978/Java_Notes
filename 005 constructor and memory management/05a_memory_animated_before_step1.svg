@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowRose" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f43f5e" />
+    </marker>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+    <style>
+      /* 12-second looping timeline:
+         0-16%   (0-2s)  : Line 2 - Push main() frame
+         16-33%  (2-4s)  : Line 3 - int var = 10
+         33-50%  (4-6s)  : Line 4 - Person obj = new Person() @0x10A0
+         50-67%  (6-8s)  : Line 5 - String str = "abc" @0x20B4
+         67-84%  (8-10s) : Line 6 - Mem obj1 = new Mem() @0x30C8
+         84-100% (10-12s): Line 7 Ready (Step 1 complete)
+      */
+
+      @keyframes hlLine2 {
+        0%, 15% { opacity: 1; }
+        16%, 100% { opacity: 0; }
+      }
+      @keyframes hlLine3 {
+        0%, 15% { opacity: 0; }
+        16%, 32% { opacity: 1; }
+        33%, 100% { opacity: 0; }
+      }
+      @keyframes hlLine4 {
+        0%, 32% { opacity: 0; }
+        33%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes hlLine5 {
+        0%, 49% { opacity: 0; }
+        50%, 66% { opacity: 1; }
+        67%, 100% { opacity: 0; }
+      }
+      @keyframes hlLine6 {
+        0%, 66% { opacity: 0; }
+        67%, 83% { opacity: 1; }
+        84%, 100% { opacity: 0; }
+      }
+      @keyframes hlLine7 {
+        0%, 83% { opacity: 0; }
+        84%, 98% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes appearMain {
+        0%, 2% { opacity: 0; transform: translateY(10px); }
+        5%, 97% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; }
+      }
+      @keyframes appearVar {
+        0%, 16% { opacity: 0; }
+        20%, 97% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes appearObj {
+        0%, 33% { opacity: 0; }
+        37%, 97% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes appearStr {
+        0%, 50% { opacity: 0; }
+        54%, 97% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes appearObj1 {
+        0%, 67% { opacity: 0; }
+        71%, 97% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes drawLinkObj {
+        0%, 34% { stroke-dashoffset: 260; opacity: 0; }
+        36% { opacity: 1; }
+        43%, 97% { stroke-dashoffset: 0; opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes drawLinkStr {
+        0%, 51% { stroke-dashoffset: 340; opacity: 0; }
+        53% { opacity: 1; }
+        60%, 97% { stroke-dashoffset: 0; opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes drawLinkObj1 {
+        0%, 68% { stroke-dashoffset: 260; opacity: 0; }
+        70% { opacity: 1; }
+        77%, 97% { stroke-dashoffset: 0; opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes progressFill {
+        0% { width: 0px; }
+        16% { width: 143px; }
+        33% { width: 286px; }
+        50% { width: 430px; }
+        67% { width: 573px; }
+        84% { width: 716px; }
+        98%, 100% { width: 860px; }
+      }
+
+      .hl2 { animation: hlLine2 12s infinite; }
+      .hl3 { animation: hlLine3 12s infinite; }
+      .hl4 { animation: hlLine4 12s infinite; }
+      .hl5 { animation: hlLine5 12s infinite; }
+      .hl6 { animation: hlLine6 12s infinite; }
+      .hl7 { animation: hlLine7 12s infinite; }
+
+      .p-main { animation: appearMain 12s infinite; }
+      .p-var  { animation: appearVar 12s infinite; }
+      .p-obj  { animation: appearObj 12s infinite; }
+      .p-str  { animation: appearStr 12s infinite; }
+      .p-obj1 { animation: appearObj1 12s infinite; }
+
+      .link-obj  { stroke-dasharray: 260; animation: drawLinkObj 12s infinite; }
+      .link-str  { stroke-dasharray: 340; animation: drawLinkStr 12s infinite; }
+      .link-obj1 { stroke-dasharray: 260; animation: drawLinkObj1 12s infinite; }
+      .prog-bar  { animation: progressFill 12s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="490" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="20" font-weight="700">Animated Dry Run (Before Step 1): How Addresses &amp; Links Build Up (Lines 2–6)</text>
+  <text x="460" y="55" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Watch each line allocate Heap/String-Pool objects, write addresses into Stack slots, and form reference links</text>
+
+  <!-- LEFT: Code Panel -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="74" width="322" height="328" rx="12" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+    <rect x="28" y="74" width="322" height="34" rx="12" fill="#1e293b" />
+    <rect x="28" y="94" width="322" height="14" fill="#1e293b" />
+    <text x="46" y="96" fill="#e2e8f0" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Mem.java — Execution Trace</text>
+
+    <!-- Animated Highlight Bars -->
+    <rect class="hl2" x="36" y="143" width="306" height="24" rx="5" fill="#075985" stroke="#38bdf8" stroke-width="1" />
+    <rect class="hl3" x="36" y="173" width="306" height="24" rx="5" fill="#075985" stroke="#38bdf8" stroke-width="1" />
+    <rect class="hl4" x="36" y="203" width="306" height="24" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="1" />
+    <rect class="hl5" x="36" y="233" width="306" height="24" rx="5" fill="#4c0519" stroke="#f43f5e" stroke-width="1" />
+    <rect class="hl6" x="36" y="263" width="306" height="24" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="1" />
+    <rect class="hl7" x="36" y="293" width="306" height="24" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+
+    <!-- Code Text -->
+    <text x="44" y="130" fill="#64748b" font-family="Consolas, monospace" font-size="11.5">1. public class Mem {</text>
+    <text x="44" y="159" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">2.   public static void main(...) {</text>
+    <text x="44" y="189" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">3.     int var = 10;</text>
+    <text x="44" y="219" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">4.     Person obj = new Person();</text>
+    <text x="44" y="249" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">5.     String str = "abc";</text>
+    <text x="44" y="279" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">6.     Mem obj1 = new Mem();</text>
+    <text x="44" y="309" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">7.     obj1.test(obj);  // Step 1</text>
+    <text x="44" y="339" fill="#64748b" font-family="Consolas, monospace" font-size="11.5">8.   }</text>
+
+    <!-- Live Step Status Message inside Code Box -->
+    <rect x="38" y="352" width="302" height="38" rx="6" fill="#1e293b" stroke="#334155" />
+    <text class="hl2" x="189" y="375" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Line 2: JVM pushes main() frame onto Stack</text>
+    <text class="hl3" x="189" y="375" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Line 3: var = 10 stored directly in Stack</text>
+    <text class="hl4" x="189" y="375" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Line 4: Person @0x10A0 → obj holds 0x10A0</text>
+    <text class="hl5" x="189" y="375" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Line 5: "abc" @0x20B4 in Pool → str holds 0x20B4</text>
+    <text class="hl6" x="189" y="375" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Line 6: Mem @0x30C8 → obj1 holds 0x30C8</text>
+    <text class="hl7" x="189" y="375" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="600">Ready for Line 7: Step 1 state complete!</text>
+  </g>
+
+  <!-- MIDDLE: STACK -->
+  <g filter="url(#shadow)">
+    <rect x="374" y="74" width="218" height="328" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="483" y="99" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="15" font-weight="700">STACK (Address Slots)</text>
+
+    <!-- main() frame -->
+    <g class="p-main">
+      <rect x="390" y="168" width="186" height="218" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="483" y="190" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="13" font-weight="700">main() frame</text>
+    </g>
+
+    <!-- var = 10 -->
+    <g class="p-var">
+      <rect x="404" y="204" width="158" height="32" rx="5" fill="#075985" stroke="#38bdf8" />
+      <text x="483" y="224" text-anchor="middle" fill="#f0f9ff" font-family="Consolas, monospace" font-size="12" font-weight="700">var = 10 (val)</text>
+    </g>
+
+    <!-- obj -> 0x10A0 -->
+    <g class="p-obj">
+      <text x="408" y="264" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12" font-weight="700">obj</text>
+      <rect x="476" y="247" width="86" height="24" rx="4" fill="#334155" stroke="#f59e0b" stroke-width="1.2" />
+      <text x="519" y="263" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="11.5" font-weight="700">0x10A0</text>
+    </g>
+
+    <!-- str -> 0x20B4 -->
+    <g class="p-str">
+      <text x="408" y="306" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12" font-weight="700">str</text>
+      <rect x="476" y="289" width="86" height="24" rx="4" fill="#334155" stroke="#f43f5e" stroke-width="1.2" />
+      <text x="519" y="305" text-anchor="middle" fill="#fecdd3" font-family="Consolas, monospace" font-size="11.5" font-weight="700">0x20B4</text>
+    </g>
+
+    <!-- obj1 -> 0x30C8 -->
+    <g class="p-obj1">
+      <text x="408" y="348" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12" font-weight="700">obj1</text>
+      <rect x="476" y="331" width="86" height="24" rx="4" fill="#334155" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="519" y="347" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="11.5" font-weight="700">0x30C8</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: HEAP -->
+  <g filter="url(#shadow)">
+    <rect x="646" y="74" width="246" height="328" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <text x="769" y="99" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="15" font-weight="700">HEAP (Objects &amp; Addresses)</text>
+
+    <!-- String Pool -->
+    <rect x="664" y="114" width="210" height="92" rx="8" fill="#4c0519" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1.2" />
+    <text x="769" y="134" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">String Pool (inside Heap)</text>
+
+    <g class="p-str">
+      <rect x="708" y="146" width="122" height="44" rx="6" fill="#881337" stroke="#fb7185" stroke-width="1.2" />
+      <text x="769" y="165" text-anchor="middle" fill="#fff1f2" font-family="Consolas, monospace" font-size="13" font-weight="700">"abc"</text>
+      <text x="769" y="183" text-anchor="middle" fill="#fda4af" font-family="Consolas, monospace" font-size="10.5">@0x20B4</text>
+    </g>
+
+    <!-- Person @0x10A0 -->
+    <g class="p-obj">
+      <rect x="694" y="230" width="150" height="58" rx="8" fill="#064e3b" stroke="#f59e0b" stroke-width="1.4" />
+      <text x="769" y="255" text-anchor="middle" fill="#ecfdf5" font-family="Consolas, monospace" font-size="13" font-weight="700">Person obj</text>
+      <text x="769" y="276" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="11">@0x10A0</text>
+    </g>
+
+    <!-- Mem @0x30C8 -->
+    <g class="p-obj1">
+      <rect x="694" y="312" width="150" height="58" rx="8" fill="#064e3b" stroke="#38bdf8" stroke-width="1.4" />
+      <text x="769" y="337" text-anchor="middle" fill="#ecfdf5" font-family="Consolas, monospace" font-size="13" font-weight="700">Mem obj</text>
+      <text x="769" y="358" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="11">@0x30C8</text>
+    </g>
+  </g>
+
+  <!-- Animated Link Arrows -->
+  <!-- obj (0x10A0) -> Person @0x10A0 -->
+  <path class="link-obj" d="M 562 259 C 618 259, 632 259, 690 259" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+  <!-- str (0x20B4) -> "abc" @0x20B4 -->
+  <path class="link-str" d="M 562 301 C 615 301, 618 168, 704 168" fill="none" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arrowRose)" />
+  <!-- obj1 (0x30C8) -> Mem @0x30C8 -->
+  <path class="link-obj1" d="M 562 343 C 618 343, 632 341, 690 341" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)" />
+
+  <!-- Bottom Timeline Bar -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="418" width="864" height="54" rx="10" fill="#0f172a" stroke="#334155" />
+    <text x="48" y="439" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">TIMELINE (12s loop):</text>
+    <text x="195" y="439" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11">L2: main()</text>
+    <text x="315" y="439" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11">L3: var=10</text>
+    <text x="440" y="439" fill="#fcd34d" font-family="Consolas, monospace" font-size="11">L4: 0x10A0</text>
+    <text x="565" y="439" fill="#fda4af" font-family="Consolas, monospace" font-size="11">L5: 0x20B4</text>
+    <text x="690" y="439" fill="#bae6fd" font-family="Consolas, monospace" font-size="11">L6: 0x30C8</text>
+    <text x="805" y="439" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">L7 Ready</text>
+
+    <rect x="30" y="451" width="860" height="8" rx="4" fill="#1e293b" />
+    <rect class="prog-bar" x="30" y="451" width="0" height="8" rx="4" fill="#38bdf8" />
+  </g>
+</svg>

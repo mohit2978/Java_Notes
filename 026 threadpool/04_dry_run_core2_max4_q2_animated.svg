@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 495" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="21" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 24s slow single-board transition loop:
+         0-10%  : T1 glides to Core Thread-0
+         10-20% : T2 glides to Core Thread-1
+         20-30% : T3 glides to Queue Slot 1
+         30-40% : T4 glides to Queue Slot 2 (Queue FULL)
+         40-52% : T5 spawns Thread-2 and glides to Thread-2
+         52-64% : T6 spawns Thread-3 and glides to Thread-3
+         64-78% : T7 rejected -> glides to CustomRejectHandler
+         78-96% : T1 and T5 finish; T3 glides Queue->Thread-0, T4 glides Queue->Thread-2
+         96-100%: Fade to restart cleanly
+      */
+
+      @keyframes m1 { 0%, 9% { opacity: 1; } 10%, 100% { opacity: 0; } }
+      @keyframes m2 { 0%, 9% { opacity: 0; } 10%, 19% { opacity: 1; } 20%, 100% { opacity: 0; } }
+      @keyframes m3 { 0%, 19% { opacity: 0; } 20%, 29% { opacity: 1; } 30%, 100% { opacity: 0; } }
+      @keyframes m4 { 0%, 29% { opacity: 0; } 30%, 39% { opacity: 1; } 40%, 100% { opacity: 0; } }
+      @keyframes m5 { 0%, 39% { opacity: 0; } 40%, 51% { opacity: 1; } 52%, 100% { opacity: 0; } }
+      @keyframes m6 { 0%, 51% { opacity: 0; } 52%, 63% { opacity: 1; } 64%, 100% { opacity: 0; } }
+      @keyframes m7 { 0%, 63% { opacity: 0; } 64%, 77% { opacity: 1; } 78%, 100% { opacity: 0; } }
+      @keyframes m8 { 0%, 77% { opacity: 0; } 78%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+      /* T1: Incoming(50,225) -> Thread-0(526,128) [dx:+476, dy:-97], completes at 78% */
+      @keyframes moveT1 {
+        0%, 1%   { transform: translate(0px, 0px); opacity: 0; }
+        3%       { transform: translate(0px, 0px); opacity: 1; }
+        9%, 75%  { transform: translate(476px, -97px); opacity: 1; }
+        80%, 100%{ transform: translate(476px, -97px); opacity: 0; }
+      }
+
+      /* T2: Incoming -> Thread-1(526,194) [dx:+476, dy:-31] */
+      @keyframes moveT2 {
+        0%, 10%  { transform: translate(0px, 0px); opacity: 0; }
+        12%      { transform: translate(0px, 0px); opacity: 1; }
+        19%, 95% { transform: translate(476px, -31px); opacity: 1; }
+        99%, 100%{ transform: translate(476px, -31px); opacity: 0; }
+      }
+
+      /* T3: Incoming -> Queue1(232,162) [dx:+182, dy:-63] -> Thread-0(526,128) [dx:+476, dy:-97] */
+      @keyframes moveT3 {
+        0%, 20%  { transform: translate(0px, 0px); opacity: 0; }
+        22%      { transform: translate(0px, 0px); opacity: 1; }
+        29%, 79% { transform: translate(182px, -63px); opacity: 1; }
+        87%, 95% { transform: translate(476px, -97px); opacity: 1; }
+        99%, 100%{ transform: translate(476px, -97px); opacity: 0; }
+      }
+
+      /* T4: Incoming -> Queue2(232,224) [dx:+182, dy:-1] -> Thread-2(526,286) [dx:+476, dy:+61] */
+      @keyframes moveT4 {
+        0%, 30%  { transform: translate(0px, 0px); opacity: 0; }
+        32%      { transform: translate(0px, 0px); opacity: 1; }
+        39%, 82% { transform: translate(182px, -1px); opacity: 1; }
+        90%, 95% { transform: translate(476px, 61px); opacity: 1; }
+        99%, 100%{ transform: translate(476px, 61px); opacity: 0; }
+      }
+
+      /* T5: Incoming -> Thread-2(526,286) [dx:+476, dy:+61], completes at 78% */
+      @keyframes moveT5 {
+        0%, 40%  { transform: translate(0px, 0px); opacity: 0; }
+        42%      { transform: translate(0px, 0px); opacity: 1; }
+        50%, 75% { transform: translate(476px, 61px); opacity: 1; }
+        80%, 100%{ transform: translate(476px, 61px); opacity: 0; }
+      }
+
+      /* T6: Incoming -> Thread-3(526,352) [dx:+476, dy:+127] */
+      @keyframes moveT6 {
+        0%, 52%  { transform: translate(0px, 0px); opacity: 0; }
+        54%      { transform: translate(0px, 0px); opacity: 1; }
+        62%, 95% { transform: translate(476px, 127px); opacity: 1; }
+        99%, 100%{ transform: translate(476px, 127px); opacity: 0; }
+      }
+
+      /* T7: Incoming -> RejectBox(744,336) [dx:+694, dy:+111] */
+      @keyframes moveT7 {
+        0%, 64%  { transform: translate(0px, 0px); opacity: 0; }
+        66%      { transform: translate(0px, 0px); opacity: 1; }
+        75%, 95% { transform: translate(694px, 111px); opacity: 1; }
+        99%, 100%{ transform: translate(694px, 111px); opacity: 0; }
+      }
+
+      /* Thread-2 and Thread-3 active state */
+      @keyframes spawnT2Box {
+        0%, 39% { opacity: 0.25; }
+        42%, 96% { opacity: 1; }
+        100% { opacity: 0.25; }
+      }
+      @keyframes spawnT3Box {
+        0%, 51% { opacity: 0.25; }
+        54%, 96% { opacity: 1; }
+        100% { opacity: 0.25; }
+      }
+      @keyframes qFullBadge {
+        0%, 37% { opacity: 0; }
+        40%, 78% { opacity: 1; }
+        84%, 100% { opacity: 0; }
+      }
+      @keyframes prog {
+        0% { width: 0px; }
+        100% { width: 856px; }
+      }
+
+      .ms1 { animation: m1 24s infinite; }
+      .ms2 { animation: m2 24s infinite; }
+      .ms3 { animation: m3 24s infinite; }
+      .ms4 { animation: m4 24s infinite; }
+      .ms5 { animation: m5 24s infinite; }
+      .ms6 { animation: m6 24s infinite; }
+      .ms7 { animation: m7 24s infinite; }
+      .ms8 { animation: m8 24s infinite; }
+
+      .t1 { animation: moveT1 24s ease-in-out infinite; }
+      .t2 { animation: moveT2 24s ease-in-out infinite; }
+      .t3 { animation: moveT3 24s ease-in-out infinite; }
+      .t4 { animation: moveT4 24s ease-in-out infinite; }
+      .t5 { animation: moveT5 24s ease-in-out infinite; }
+      .t6 { animation: moveT6 24s ease-in-out infinite; }
+      .t7 { animation: moveT7 24s ease-in-out infinite; }
+
+      .th2-box { animation: spawnT2Box 24s infinite; }
+      .th3-box { animation: spawnT3Box 24s infinite; }
+      .qfull   { animation: qFullBadge 24s infinite; }
+      .pbar    { animation: prog 24s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="495" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated Dry Run: 7 Tasks on core=2, max=4, queue=2</text>
+  <path filter="url(#sketch)" d="M 190 42 Q 460 48 730 41" fill="none" stroke="#b2f2bb" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Live Step Banner -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="34" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.6" />
+  </g>
+  <text class="ms1 hand" x="460" y="76" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Step 1: Task 1 arrives → Core Thread-0 is free → assigned to Thread-0</text>
+  <text class="ms2 hand" x="460" y="76" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Step 2: Task 2 arrives → Core Thread-1 is free → assigned to Thread-1 (Core busy!)</text>
+  <text class="ms3 hand" x="460" y="76" text-anchor="middle" fill="#ffec99" font-size="13" font-weight="700">Step 3: Task 3 arrives → Core threads busy → waits in Queue Slot 1</text>
+  <text class="ms4 hand" x="460" y="76" text-anchor="middle" fill="#ffec99" font-size="13" font-weight="700">Step 4: Task 4 arrives → enters Queue Slot 2 → ArrayBlockingQueue(2) is NOW FULL!</text>
+  <text class="ms5 hand" x="460" y="76" text-anchor="middle" fill="#a5d8ff" font-size="13" font-weight="700">Step 5: Task 5 arrives → Queue FULL! → Pool spawns Extra Thread-2 (3 &lt; max 4)</text>
+  <text class="ms6 hand" x="460" y="76" text-anchor="middle" fill="#a5d8ff" font-size="13" font-weight="700">Step 6: Task 6 arrives → Queue FULL! → Pool spawns Extra Thread-3 (max=4 reached)</text>
+  <text class="ms7 hand" x="460" y="76" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">Step 7: Task 7 arrives → Queue FULL &amp; Max=4 FULL → REJECTED by CustomRejectHandler!</text>
+  <text class="ms8 hand" x="460" y="76" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Step 8: Thread-0 &amp; Thread-2 finish T1, T5 → immediately pull T3 &amp; T4 from Queue!</text>
+
+  <!-- SINGLE LIVE BOARD -->
+  <!-- Column 1: Incoming Task Launcher -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="102" width="136" height="316" rx="10" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <path d="M 168 244 L 198 244" fill="none" stroke="#868e96" stroke-width="2" />
+    <path d="M 190 238 L 198 244 L 190 250" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <text x="98" y="126" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">Incoming Tasks</text>
+  <text x="98" y="144" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">submit(i=1..7)</text>
+
+  <!-- Column 2: Work Queue (Capacity 2) -->
+  <g filter="url(#sketch)">
+    <rect x="204" y="102" width="150" height="316" rx="10" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="2" />
+    <rect x="220" y="152" width="118" height="52" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.5" stroke-dasharray="5,4" />
+    <rect x="220" y="214" width="118" height="52" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.5" stroke-dasharray="5,4" />
+    <path d="M 356 244 L 386 244" fill="none" stroke="#868e96" stroke-width="2" />
+    <path d="M 378 238 L 386 244 L 378 250" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <text x="279" y="126" text-anchor="middle" fill="#ffec99" class="hand" font-size="13" font-weight="700">Work Queue (cap 2)</text>
+  <text x="279" y="144" text-anchor="middle" fill="#adb5bd" class="hand" font-size="10.5">ArrayBlockingQueue</text>
+  <text x="279" y="182" text-anchor="middle" fill="#495057" class="hand" font-size="11">Slot 1</text>
+  <text x="279" y="244" text-anchor="middle" fill="#495057" class="hand" font-size="11">Slot 2</text>
+  <text class="qfull hand" x="279" y="294" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">QUEUE FULL!</text>
+
+  <!-- Column 3: ThreadPool (Core 2 + Extra 2) -->
+  <g filter="url(#sketch)">
+    <rect x="392" y="102" width="268" height="316" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="2" />
+    <!-- Core Threads -->
+    <rect x="410" y="120" width="232" height="52" rx="8" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="410" y="186" width="232" height="52" rx="8" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+    <line x1="410" y1="256" x2="642" y2="256" stroke="#495057" stroke-width="1.4" stroke-dasharray="6,4" />
+    <!-- Extra Threads -->
+    <g class="th2-box">
+      <rect x="410" y="278" width="232" height="52" rx="8" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" stroke-dasharray="6,3" />
+    </g>
+    <g class="th3-box">
+      <rect x="410" y="344" width="232" height="52" rx="8" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" stroke-dasharray="6,3" />
+    </g>
+  </g>
+  <text x="526" y="114" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11.5" font-weight="700">ThreadPool (Core = 2, Max = 4)</text>
+  <text x="424" y="150" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">Thread-0</text>
+  <text x="424" y="216" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">Thread-1</text>
+  <text x="526" y="271" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="11">Extra Threads (created ONLY if queue full)</text>
+  <text class="th2-box mono" x="424" y="308" fill="#a5d8ff" font-size="12.5" font-weight="700">Thread-2</text>
+  <text class="th3-box mono" x="424" y="374" fill="#a5d8ff" font-size="12.5" font-weight="700">Thread-3</text>
+
+  <!-- Column 4: Rejected Handler -->
+  <g filter="url(#sketch)">
+    <rect x="684" y="278" width="206" height="140" rx="10" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="2" />
+    <rect x="706" y="328" width="162" height="56" rx="8" fill="#18181b" stroke="#ffa8a8" stroke-width="1.5" stroke-dasharray="5,4" />
+  </g>
+  <text x="787" y="302" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">CustomRejectHandler</text>
+  <text x="787" y="319" text-anchor="middle" fill="#adb5bd" class="mono" font-size="10.5">rejectedExecution()</text>
+  <text x="787" y="404" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="11">When Queue + Max=4 full</text>
+
+  <!-- MOVING TASK PILLS (origin at Incoming (50, 225), width 92, height 36) -->
+  <!-- T1 -->
+  <g class="t1">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#1b4332" stroke="#b2f2bb" stroke-width="1.8" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 1</text>
+  </g>
+  <!-- T2 -->
+  <g class="t2">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#1b4332" stroke="#b2f2bb" stroke-width="1.8" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 2</text>
+  </g>
+  <!-- T3 -->
+  <g class="t3">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#4a2c10" stroke="#ffec99" stroke-width="1.8" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 3</text>
+  </g>
+  <!-- T4 -->
+  <g class="t4">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#4a2c10" stroke="#ffec99" stroke-width="1.8" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 4</text>
+  </g>
+  <!-- T5 -->
+  <g class="t5">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 5</text>
+  </g>
+  <!-- T6 -->
+  <g class="t6">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 6</text>
+  </g>
+  <!-- T7 -->
+  <g class="t7">
+    <g filter="url(#sketch)"><rect x="50" y="225" width="92" height="36" rx="7" fill="#7f1d1d" stroke="#ffa8a8" stroke-width="2" /></g>
+    <text x="96" y="248" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">Task 7 ✕</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="434" width="860" height="44" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="454" fill="#adb5bd" class="hand" font-size="11" font-weight="700">24s SLOW TRANSITION:  T1→Th0  |  T2→Th1  |  T3→Q1  |  T4→Q2 (Full)  |  T5→Th2  |  T6→Th3  |  T7→Reject  |  Q→Threads</text>
+  <rect x="32" y="463" width="856" height="7" rx="3.5" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="463" width="0" height="7" rx="3.5" fill="#b2f2bb" />
+</svg>

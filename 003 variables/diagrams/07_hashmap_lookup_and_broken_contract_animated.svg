@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 465" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="31" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 14s single-board loop:
+         0-50%  : Scenario A (Broken: equals() ONLY -> s1 in Bucket 3, s2 hashes to Bucket 7 -> returns null!)
+         50-100%: Scenario B (Fixed: both equals() and hashCode() -> s1 and s2 both hash to Bucket 4 -> FOUND!)
+      */
+      @keyframes broken { 0%, 47% { opacity: 1; } 50%, 97% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes fixed  { 0%, 47% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog   { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .brk  { animation: broken 14s infinite; }
+      .fix  { animation: fixed 14s infinite; }
+      .pbar { animation: prog 14s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="465" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated HashMap 2-Step Lookup: Broken Contract vs Fixed Contract</text>
+  <path filter="url(#sketch)" d="M 115 42 Q 460 48 805 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Banner -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="brk hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">Broken (Overrode equals() ONLY): s1 &amp; s2 get DIFFERENT identity hashes → s2 searches wrong bucket → null!</text>
+  <text class="fix hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Fixed (Overrode BOTH equals &amp; hashCode): Same hash (45892) → Bucket 4 → equals() matches → FOUND!</text>
+
+  <!-- LEFT: Keys s1 & s2 -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="276" height="296" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="2" />
+    <rect x="48" y="136" width="240" height="84" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+    <rect x="48" y="246" width="240" height="84" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.6" />
+  </g>
+  <text x="168" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Student Keys (Logically Equal)</text>
+
+  <text x="168" y="160" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">s1 = Student(101, "Mohit")</text>
+  <text class="brk mono" x="168" y="184" text-anchor="middle" fill="#ffa8a8" font-size="11.5">hashCode() = 1111 → Bucket 3</text>
+  <text class="fix mono" x="168" y="184" text-anchor="middle" fill="#b2f2bb" font-size="11.5">hashCode() = 45892 → Bucket 4</text>
+  <text x="168" y="206" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">map.put(s1, "Passed");</text>
+
+  <text x="168" y="270" text-anchor="middle" fill="#ffec99" class="mono" font-size="12" font-weight="700">s2 = Student(101, "Mohit")</text>
+  <text class="brk mono" x="168" y="294" text-anchor="middle" fill="#ffa8a8" font-size="11.5">hashCode() = 9999 → Bucket 7</text>
+  <text class="fix mono" x="168" y="294" text-anchor="middle" fill="#b2f2bb" font-size="11.5">hashCode() = 45892 → Bucket 4</text>
+  <text x="168" y="316" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">map.get(s2);</text>
+
+  <text x="168" y="366" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">s1.equals(s2) == true</text>
+
+  <!-- RIGHT: HashMap Bucket Array -->
+  <g filter="url(#sketch)">
+    <rect x="330" y="98" width="560" height="296" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <!-- Buckets 3, 4, 7 -->
+    <rect x="352" y="138" width="120" height="58" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.5" />
+    <rect x="352" y="216" width="120" height="58" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.5" />
+    <rect x="352" y="294" width="120" height="58" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text x="610" y="122" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">HashMap `table[]` Buckets (Step 1: Hash → Step 2: equals)</text>
+  <text x="412" y="172" text-anchor="middle" fill="#adb5bd" class="mono" font-size="13" font-weight="700">Bucket [3]</text>
+  <text x="412" y="250" text-anchor="middle" fill="#adb5bd" class="mono" font-size="13" font-weight="700">Bucket [4]</text>
+  <text x="412" y="328" text-anchor="middle" fill="#adb5bd" class="mono" font-size="13" font-weight="700">Bucket [7]</text>
+
+  <!-- BROKEN STATE -->
+  <g class="brk">
+    <g filter="url(#sketch)">
+      <path d="M 288 178 L 348 166" fill="none" stroke="#a5d8ff" stroke-width="2" />
+      <path d="M 288 288 L 348 320" fill="none" stroke="#ffa8a8" stroke-width="2" />
+      <rect x="504" y="138" width="360" height="58" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+      <rect x="504" y="294" width="360" height="58" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+    </g>
+    <text x="684" y="172" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="12.5">Stored: [s1 → "Passed"]</text>
+    <text x="684" y="318" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="12.5" font-weight="700">Bucket 7 is EMPTY! → returns null ✕</text>
+    <text x="684" y="340" text-anchor="middle" fill="#ffc9c9" class="hand" font-size="11.5">HashSet also stores BOTH s1 &amp; s2 (broken!)</text>
+  </g>
+
+  <!-- FIXED STATE -->
+  <g class="fix">
+    <g filter="url(#sketch)">
+      <path d="M 288 178 L 348 238" fill="none" stroke="#b2f2bb" stroke-width="2" />
+      <path d="M 288 288 L 348 252" fill="none" stroke="#b2f2bb" stroke-width="2" />
+      <rect x="504" y="216" width="360" height="66" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="2" />
+    </g>
+    <text x="684" y="242" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">[s1 → "Passed"]  ←  s2.equals(s1) == true!</text>
+    <text x="684" y="266" text-anchor="middle" fill="#ffffff" class="hand" font-size="12.5" font-weight="700">✓ map.get(s2) returns "Passed"!</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="408" width="860" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="427" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">14s LOOP:  0–7s: Broken Contract (s1 in Bucket 3, s2 misses in Bucket 7 → null)  ↔  7–14s: Fixed (both in Bucket 4 → Found!)</text>
+  <rect x="32" y="436" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="436" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s loop:
+         0-50%  : Example A -> float 4.125f (Exact!)
+         50-100%: Example B -> float 0.7f (Repeating -> 0.699999988079071!)
+      */
+      @keyframes exA { 0%, 47% { opacity: 1; } 50%, 97% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes exB { 0%, 47% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .exa { animation: exA 16s infinite; }
+      .exb { animation: exB 16s infinite; }
+      .pbar { animation: prog 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="460" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated IEEE 754 (32-bit float): Why 4.125f is Exact but 0.7f Loses Precision</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Live Banner -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="34" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="exa hand" x="460" y="76" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Example 1: float a = 4.125f → Terminates cleanly in binary → Stored &amp; read back PERFECTLY (4.125)!</text>
+  <text class="exb hand" x="460" y="76" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">Example 2: float a = 0.7f → Infinite repeating binary 0.101100110... → Truncated → 0.699999988079071!</text>
+
+  <!-- 32-bit IEEE 754 Bit Strip -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="102" width="860" height="106" rx="10" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="52" y="138" width="66" height="48" rx="6" fill="#121212" stroke="#ffa8a8" stroke-width="1.8" />
+    <rect x="130" y="138" width="214" height="48" rx="6" fill="#121212" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="356" y="138" width="512" height="48" rx="6" fill="#121212" stroke="#b2f2bb" stroke-width="1.8" />
+  </g>
+  <text x="85" y="126" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">Sign (1 bit)</text>
+  <text x="237" y="126" text-anchor="middle" fill="#ffec99" class="hand" font-size="12" font-weight="700">Exponent (8 bits, Bias = 127)</text>
+  <text x="612" y="126" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">Mantissa / Significand (23 bits)</text>
+
+  <!-- Bits for 4.125f -->
+  <g class="exa">
+    <text x="85" y="168" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="17" font-weight="700">0</text>
+    <text x="237" y="168" text-anchor="middle" fill="#ffec99" class="mono" font-size="16" font-weight="700">10000001 (129)</text>
+    <text x="612" y="168" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="15" font-weight="700">00001000000000000000000</text>
+  </g>
+  <!-- Bits for 0.7f -->
+  <g class="exb">
+    <text x="85" y="168" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="17" font-weight="700">0</text>
+    <text x="237" y="168" text-anchor="middle" fill="#ffec99" class="mono" font-size="16" font-weight="700">01111110 (126)</text>
+    <text x="612" y="168" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="15" font-weight="700">0110 0110 0110 0110 0110 011</text>
+  </g>
+  <text x="460" y="201" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">Why Bias = 127? Shifts signed [-127..128] exponent into unsigned [0..255] without 2's complement!</text>
+
+  <!-- Step-by-Step Conversion & Reverse Check Panel -->
+  <g class="exa">
+    <g filter="url(#sketch)">
+      <rect x="30" y="222" width="860" height="170" rx="12" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="2" />
+    </g>
+    <text x="50" y="248" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">4.125f — Step-by-Step Encode &amp; Decode:</text>
+    <text x="50" y="274" fill="#f8f9fa" class="mono" font-size="12">1. Binary: 4 → 100,  0.125 → .001 (0.125×2=0.25[0], 0.25×2=0.5[0], 0.5×2=1.0[1])  ⇒  (100.001)₂</text>
+    <text x="50" y="298" fill="#ffec99" class="mono" font-size="12">2. Normalize (1.xxx × 2^exp):  1.00001 × 2²   ⇒   Exp = 2, Mantissa = 00001</text>
+    <text x="50" y="322" fill="#a5d8ff" class="mono" font-size="12">3. Add Bias 127:  2 + 127 = 129 (10000001)</text>
+    <text x="50" y="352" fill="#b2f2bb" class="mono" font-size="13" font-weight="700">4. Reverse Check: (-1)⁰ × (1 + 2⁻⁵) × 2^(129-127) = (1 + 1/32) × 4 = 1.03125 × 4 = 4.125 ✓</text>
+    <text x="50" y="378" fill="#dee2e6" class="hand" font-size="12">Because 0.125 is a clean power of 2 (1/8), no bits are lost!</text>
+  </g>
+
+  <g class="exb">
+    <g filter="url(#sketch)">
+      <rect x="30" y="222" width="860" height="170" rx="12" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="2" />
+    </g>
+    <text x="50" y="248" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">0.7f — Why Precision Is Lost:</text>
+    <text x="50" y="274" fill="#f8f9fa" class="mono" font-size="12">1. Binary: 0.7×2=1.4[1], 0.4×2=0.8[0], 0.8×2=1.6[1], 0.6×2=1.2[1], 0.2×2=0.4[0]... ⇒ 0.1 0110 0110...</text>
+    <text x="50" y="298" fill="#ffec99" class="mono" font-size="12">2. Normalize: 1.0110 0110 0110... × 2⁻¹   ⇒   Bias Exp = -1 + 127 = 126 (01111110)</text>
+    <text x="50" y="322" fill="#ffa8a8" class="mono" font-size="12">3. Mantissa is infinite, so 23 bits truncate the tail bits!</text>
+    <text x="50" y="352" fill="#ffa8a8" class="mono" font-size="12.5" font-weight="700">4. Reverse Check: (-1)⁰ × (1 + 0.399999976...) × 2⁻¹ = 0.699999988079071 ≠ 0.7!</text>
+    <text x="50" y="378" fill="#ffec99" class="hand" font-size="12" font-weight="700">Rule: Never use float/double for exact decimals (like money) — use `BigDecimal` instead!</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="406" width="860" height="40" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="424" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">16s LOOP:  0–8s: 4.125f (Exact binary)   ↔   8–16s: 0.7f (Repeating binary → precision loss → use BigDecimal)</text>
+  <rect x="32" y="433" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="433" width="0" height="6" rx="3" fill="#a5d8ff" />
+</svg>

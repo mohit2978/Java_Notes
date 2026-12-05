@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="27" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="480" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Lifecycle of ThreadPoolExecutor &amp; Shutdown Methods</text>
+  <path filter="url(#sketch)" d="M 185 44 Q 460 50 735 43" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- State Diagram -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="60" width="864" height="196" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+
+    <!-- Running -->
+    <rect x="64" y="132" width="150" height="54" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="2" />
+    <!-- Shutdown -->
+    <rect x="356" y="78" width="208" height="56" rx="10" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="2" />
+    <!-- Stop -->
+    <rect x="356" y="182" width="208" height="56" rx="10" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="2" />
+    <!-- Terminated -->
+    <rect x="688" y="132" width="170" height="54" rx="10" fill="#121212" stroke="#eebefa" stroke-width="2" />
+
+    <!-- Arrows -->
+    <path d="M 214 146 L 352 108" fill="none" stroke="#ffec99" stroke-width="2" />
+    <path d="M 343 105 L 352 108 L 346 116" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+    <path d="M 214 172 L 352 208" fill="none" stroke="#ffa8a8" stroke-width="2" />
+    <path d="M 346 200 L 352 208 L 343 211" fill="none" stroke="#ffa8a8" stroke-width="2" stroke-linecap="round" />
+
+    <path d="M 564 108 L 684 148" fill="none" stroke="#eebefa" stroke-width="2" />
+    <path d="M 678 140 L 684 148 L 674 150" fill="none" stroke="#eebefa" stroke-width="2" stroke-linecap="round" />
+
+    <path d="M 564 208 L 684 168" fill="none" stroke="#eebefa" stroke-width="2" />
+    <path d="M 674 166 L 684 168 L 678 176" fill="none" stroke="#eebefa" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <text x="139" y="156" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">Running</text>
+  <text x="139" y="175" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">submit() adds tasks</text>
+
+  <text x="278" y="114" text-anchor="middle" fill="#ffec99" class="mono" font-size="11.5" font-weight="700">shutdown()</text>
+  <text x="278" y="210" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">shutdownNow()</text>
+
+  <text x="460" y="102" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">Shutdown (Graceful)</text>
+  <text x="460" y="122" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11">No new tasks; finishes existing ones</text>
+
+  <text x="460" y="206" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13.5" font-weight="700">Stop (Force Shutdown)</text>
+  <text x="460" y="226" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11">No new tasks; stops running tasks now</text>
+
+  <text x="773" y="156" text-anchor="middle" fill="#eebefa" class="hand" font-size="14" font-weight="700">Terminated</text>
+  <text x="773" y="175" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">End of pool lifecycle</text>
+
+  <!-- Shutdown Methods Table -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="274" width="864" height="186" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="28" y="274" width="864" height="36" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="250" y1="274" x2="250" y2="460" stroke="#495057" stroke-width="1.4" />
+    <line x1="28" y1="348" x2="892" y2="348" stroke="#343a40" stroke-width="1.1" />
+    <line x1="28" y1="386" x2="892" y2="386" stroke="#343a40" stroke-width="1.1" />
+    <line x1="28" y1="424" x2="892" y2="424" stroke="#343a40" stroke-width="1.1" />
+  </g>
+
+  <text x="46" y="297" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">Method</text>
+  <text x="270" y="297" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">Behavior</text>
+
+  <text x="46" y="334" fill="#ffec99" class="mono" font-size="12.5" font-weight="700">shutdown()</text>
+  <text x="270" y="334" fill="#dee2e6" class="hand" font-size="12.5">Rejects new tasks — lets all already-submitted &amp; queued tasks finish gracefully</text>
+
+  <text x="46" y="372" fill="#ffa8a8" class="mono" font-size="12.5" font-weight="700">shutdownNow()</text>
+  <text x="270" y="372" fill="#dee2e6" class="hand" font-size="12.5">Rejects new tasks — attempts to interrupt/stop actively running tasks immediately</text>
+
+  <text x="46" y="410" fill="#a5d8ff" class="mono" font-size="12.5" font-weight="700">isShutdown()</text>
+  <text x="270" y="410" fill="#dee2e6" class="hand" font-size="12.5">Returns `true` once shutdown has been initiated</text>
+
+  <text x="46" y="448" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">isTerminated()</text>
+  <text x="270" y="448" fill="#dee2e6" class="hand" font-size="12.5">Returns `true` ONLY after all tasks have completed following shutdown</text>
+</svg>

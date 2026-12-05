@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="16" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" />
+    </filter>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#eebefa" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="380" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Variable Arguments (Varargs: int ... var)</text>
+  <path filter="url(#sketch)" d="M 245 44 Q 460 50 675 43" fill="none" stroke="#eebefa" stroke-width="2" stroke-linecap="round" />
+
+  <!-- LEFT: Calls -> Varargs List -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="66" width="440" height="288" rx="12" fill="#18181b" stroke="#eebefa" stroke-width="2" />
+    <rect x="48" y="108" width="142" height="44" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+    <rect x="48" y="176" width="142" height="44" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.6" />
+    <rect x="48" y="244" width="142" height="44" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.6" />
+
+    <path d="M 190 130 L 246 175" fill="none" stroke="#a5d8ff" stroke-width="1.8" />
+    <path d="M 190 198 L 246 198" fill="none" stroke="#b2f2bb" stroke-width="1.8" />
+    <path d="M 190 266 L 246 220" fill="none" stroke="#ffec99" stroke-width="1.8" />
+
+    <rect x="248" y="114" width="198" height="170" rx="10" fill="url(#hatchPurple)" stroke="#eebefa" stroke-width="1.8" />
+  </g>
+  <text x="248" y="92" text-anchor="middle" fill="#eebefa" class="hand" font-size="14" font-weight="700">One Method Accepts Any Count of Args</text>
+
+  <text x="119" y="135" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="13">sum(3)</text>
+  <text x="119" y="203" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="12.5">sum(3, 4, 5)</text>
+  <text x="119" y="271" text-anchor="middle" fill="#ffec99" class="mono" font-size="12">sum(1, 2, 3, 4...)</text>
+
+  <text x="347" y="142" text-anchor="middle" fill="#eebefa" class="mono" font-size="13" font-weight="700">sum(int ... var)</text>
+  <text x="264" y="174" fill="#f8f9fa" class="mono" font-size="12">int res = 0;</text>
+  <text x="264" y="196" fill="#f8f9fa" class="mono" font-size="12">for (int v : var) {</text>
+  <text x="278" y="218" fill="#b2f2bb" class="mono" font-size="12">res += v;</text>
+  <text x="264" y="240" fill="#f8f9fa" class="mono" font-size="12">}</text>
+  <text x="264" y="262" fill="#f8f9fa" class="mono" font-size="12">return res;</text>
+
+  <text x="248" y="324" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11.5">Avoids writing dozens of overloaded methods!</text>
+
+  <!-- RIGHT: 2 Strict Rules -->
+  <g filter="url(#sketch)">
+    <rect x="488" y="66" width="404" height="288" rx="12" fill="#18181b" stroke="#b2f2bb" stroke-width="2" />
+    <rect x="508" y="108" width="364" height="104" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+    <rect x="508" y="228" width="364" height="108" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.6" />
+  </g>
+  <text x="690" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">2 Strict Rules for Varargs</text>
+
+  <text x="524" y="134" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">Rule 1: Only ONE varargs allowed</text>
+  <text x="524" y="160" fill="#b2f2bb" class="mono" font-size="11.5">✓ sum(int a, int ... var)</text>
+  <text x="524" y="186" fill="#ffa8a8" class="mono" font-size="11.5">✕ sum(int ... a, String ... b)  // ERROR</text>
+
+  <text x="524" y="254" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">Rule 2: Must be the LAST parameter</text>
+  <text x="524" y="278" fill="#dee2e6" class="hand" font-size="11.5">Avoids ambiguity about which arg is which:</text>
+  <text x="524" y="302" fill="#b2f2bb" class="mono" font-size="11.5">✓ void log(String tag, int ... nums)</text>
+  <text x="524" y="324" fill="#ffa8a8" class="mono" font-size="11.5">✕ void log(int ... nums, String tag)</text>
+</svg>

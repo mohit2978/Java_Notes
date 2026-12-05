@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="380" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">JVM Memory Layout: Heap Generations &amp; Non-Heap Metaspace</text>
+  <text x="460" y="58" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">Heap is divided into Young &amp; Old Generations; Metaspace (Java 8+) lives outside the Heap</text>
+
+  <!-- Heap Outer Box -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="78" width="570" height="122" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.8" />
+    <text x="315" y="100" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">HEAP MEMORY</text>
+
+    <!-- Young Generation -->
+    <rect x="48" y="112" width="270" height="72" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.3" />
+    <text x="183" y="142" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">Young Generation</text>
+    <text x="183" y="164" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">Minor GC runs frequently here</text>
+
+    <!-- Old Generation -->
+    <rect x="336" y="112" width="246" height="72" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3" />
+    <text x="459" y="138" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">Old (Tenured) Generation</text>
+    <text x="459" y="158" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">Long-lived &amp; large objects</text>
+    <text x="459" y="174" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">Major GC runs less frequently</text>
+  </g>
+
+  <!-- Non-Heap Metaspace -->
+  <g filter="url(#shadow)">
+    <rect x="622" y="78" width="268" height="278" rx="12" fill="#0f172a" stroke="#a855f7" stroke-width="1.8" />
+    <rect x="622" y="78" width="268" height="36" rx="12" fill="#581c87" />
+    <rect x="622" y="100" width="268" height="14" fill="#581c87" />
+    <text x="756" y="101" text-anchor="middle" fill="#f3e8ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">Non-Heap: Metaspace</text>
+
+    <text x="640" y="136" fill="#e9d5ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Generally NOT part of Heap</text>
+    <text x="640" y="162" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">• Class variables (`static` fields)</text>
+    <text x="640" y="186" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">• Class metadata (structure/methods)</text>
+    <text x="640" y="210" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">• Constants (`static final var = ...`)</text>
+
+    <rect x="638" y="232" width="236" height="106" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1" />
+    <text x="756" y="254" text-anchor="middle" fill="#d8b4fe" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Java 7 vs Java 8+</text>
+    <text x="650" y="276" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">• Java 7 &amp; earlier: Called PermGen</text>
+    <text x="658" y="294" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">(Permanent Generation — inside Heap)</text>
+    <text x="650" y="316" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">• Java 8+: Replaced by Metaspace</text>
+    <text x="658" y="332" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">(Lives in Non-Heap native memory)</text>
+  </g>
+
+  <!-- Arrow from Young Gen down to Subdivision -->
+  <line x1="183" y1="184" x2="183" y2="230" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)" />
+  <text x="195" y="218" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="600">further divided into 3 parts</text>
+
+  <!-- Young Gen Subdivision Box -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="236" width="570" height="120" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="315" y="258" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">Young Generation Subdivisions</text>
+
+    <!-- Eden -->
+    <rect x="50" y="272" width="210" height="66" rx="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.2" />
+    <text x="155" y="298" text-anchor="middle" fill="#fef3c7" font-family="Segoe UI, -apple-system, sans-serif" font-size="15" font-weight="700">EDEN</text>
+    <text x="155" y="320" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">All newly created objects start here</text>
+
+    <!-- Survivor Space Container -->
+    <rect x="280" y="272" width="300" height="66" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.2" />
+    <rect x="292" y="280" width="130" height="50" rx="6" fill="#064e3b" stroke="#10b981" />
+    <text x="357" y="303" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">S0</text>
+    <text x="357" y="320" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Survivor 0</text>
+
+    <rect x="438" y="280" width="130" height="50" rx="6" fill="#064e3b" stroke="#10b981" />
+    <text x="503" y="303" text-anchor="middle" fill="#ecfdf5" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">S1</text>
+    <text x="503" y="320" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Survivor 1</text>
+  </g>
+</svg>

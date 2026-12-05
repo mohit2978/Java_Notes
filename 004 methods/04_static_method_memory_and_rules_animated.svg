@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 465" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="22" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#eebefa" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 12s single-board slow transitions:
+         0-33%  : Class A owns static m2(); obj1 and obj2 share A.m2()
+         33-66% : static getPrice() cannot call non-static print() directly -> must create obj.print()
+         66-100%: When to make static: sum(a,b) OK (no state change) vs sum2(a,b) BAD (modifies price/cost!)
+      */
+      @keyframes m1 { 0%, 32% { opacity: 1; } 33%, 100% { opacity: 0; } }
+      @keyframes m2 { 0%, 32% { opacity: 0; } 33%, 65% { opacity: 1; } 66%, 100% { opacity: 0; } }
+      @keyframes m3 { 0%, 65% { opacity: 0; } 66%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes p1hl { 0%, 32% { opacity: 1; } 33%, 100% { opacity: 0.3; } }
+      @keyframes p2hl { 0%, 32% { opacity: 0.3; } 33%, 65% { opacity: 1; } 66%, 100% { opacity: 0.3; } }
+      @keyframes p3hl { 0%, 65% { opacity: 0.3; } 66%, 99% { opacity: 1; } 100% { opacity: 0.3; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .ms1 { animation: m1 12s infinite; }
+      .ms2 { animation: m2 12s infinite; }
+      .ms3 { animation: m3 12s infinite; }
+      .b1  { animation: p1hl 12s infinite; }
+      .b2  { animation: p2hl 12s infinite; }
+      .b3  { animation: p3hl 12s infinite; }
+      .pbar { animation: prog 12s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="465" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated Guide: How static Methods Work &amp; When to Use Them</text>
+  <path filter="url(#sketch)" d="M 165 42 Q 460 48 755 41" fill="none" stroke="#eebefa" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Status Banner -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="34" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.6" />
+  </g>
+  <text class="ms1 hand" x="460" y="76" text-anchor="middle" fill="#eebefa" font-size="13" font-weight="700">Phase 1: static m2() belongs to Class A — shared by all objects, called via A.m2()</text>
+  <text class="ms2 hand" x="460" y="76" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">Phase 2: static method CANNOT access non-static print() without creating an object!</text>
+  <text class="ms3 hand" x="460" y="76" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Phase 3: Make static ONLY if it does not read/modify instance variables (e.g. sum)</text>
+
+  <!-- Card 1: Class vs Object Association -->
+  <g class="b1">
+    <g filter="url(#sketch)">
+      <rect x="30" y="102" width="276" height="292" rx="12" fill="#18181b" stroke="#eebefa" stroke-width="2" />
+      <rect x="64" y="142" width="208" height="62" rx="8" fill="url(#hatchPurple)" stroke="#eebefa" stroke-width="1.8" />
+      <rect x="46" y="256" width="110" height="58" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+      <rect x="176" y="256" width="110" height="58" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+      <path d="M 101 256 L 136 208" fill="none" stroke="#eebefa" stroke-width="1.8" />
+      <path d="M 128 212 L 136 208 L 137 217" fill="none" stroke="#eebefa" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 231 256 L 196 208" fill="none" stroke="#eebefa" stroke-width="1.8" />
+      <path d="M 195 217 L 196 208 L 204 212" fill="none" stroke="#eebefa" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+    <text x="168" y="126" text-anchor="middle" fill="#eebefa" class="hand" font-size="13.5" font-weight="700">1. Class-Level Ownership</text>
+    <text x="168" y="164" text-anchor="middle" fill="#eebefa" class="mono" font-size="13" font-weight="700">Class A</text>
+    <text x="168" y="186" text-anchor="middle" fill="#ffffff" class="mono" font-size="12">static void m2()</text>
+    <text x="101" y="280" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">obj1</text>
+    <text x="101" y="299" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">void m1()</text>
+    <text x="231" y="280" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">obj2</text>
+    <text x="231" y="299" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">void m1()</text>
+    <text x="168" y="346" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">Call via: A.m2();</text>
+    <text x="168" y="368" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">No object needed to call m2()!</text>
+  </g>
+
+  <!-- Card 2: Cannot Access Non-Static Directly -->
+  <g class="b2">
+    <g filter="url(#sketch)">
+      <rect x="322" y="102" width="276" height="292" rx="12" fill="#18181b" stroke="#ffa8a8" stroke-width="2" />
+      <rect x="338" y="140" width="244" height="106" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.6" />
+      <rect x="338" y="262" width="244" height="114" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+    </g>
+    <text x="460" y="126" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13.5" font-weight="700">2. No Direct Instance Access</text>
+    <text x="350" y="164" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">✕ Invalid inside Calculation:</text>
+    <text x="350" y="186" fill="#dee2e6" class="mono" font-size="11">static int getPrice() {</text>
+    <text x="362" y="206" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">print(); // ERROR!</text>
+    <text x="350" y="228" fill="#adb5bd" class="hand" font-size="11">Which object's print()? Ambiguous!</text>
+
+    <text x="350" y="286" fill="#b2f2bb" class="mono" font-size="11.5" font-weight="700">✓ Fix — Create Object First:</text>
+    <text x="350" y="310" fill="#dee2e6" class="mono" font-size="11">Calculation obj =</text>
+    <text x="362" y="328" fill="#dee2e6" class="mono" font-size="11">new Calculation();</text>
+    <text x="350" y="350" fill="#b2f2bb" class="mono" font-size="11.5" font-weight="700">obj.print(); // Works!</text>
+  </g>
+
+  <!-- Card 3: When to Declare Static -->
+  <g class="b3">
+    <g filter="url(#sketch)">
+      <rect x="614" y="102" width="276" height="292" rx="12" fill="#18181b" stroke="#b2f2bb" stroke-width="2" />
+      <rect x="630" y="140" width="244" height="98" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+      <rect x="630" y="252" width="244" height="124" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.6" />
+    </g>
+    <text x="752" y="126" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">3. When to Make Static?</text>
+
+    <text x="642" y="162" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">✓ Pure / Utility (Only Params):</text>
+    <text x="642" y="184" fill="#f8f9fa" class="mono" font-size="11">static int sum(int a, int b){</text>
+    <text x="654" y="204" fill="#b2f2bb" class="mono" font-size="11">return a + b;</text>
+    <text x="642" y="222" fill="#adb5bd" class="hand" font-size="10.5">} // No instance state changed</text>
+
+    <text x="642" y="274" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">✕ Uses/Changes Instance Field:</text>
+    <text x="642" y="296" fill="#f8f9fa" class="mono" font-size="11">int sum2(int a, int b) {</text>
+    <text x="654" y="316" fill="#ffa8a8" class="mono" font-size="11">price = a + b; cost = price;</text>
+    <text x="642" y="336" fill="#adb5bd" class="hand" font-size="10.5">} // If static, obj1 &amp; obj2</text>
+    <text x="642" y="354" fill="#ffa8a8" class="hand" font-size="10.5">would corrupt shared `cost`!</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="408" width="860" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="427" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">12s LOOP:  1. Class-level A.m2()  →  2. Need object for non-static print()  →  3. Pure utility = static OK; stateful = NOT static</text>
+  <rect x="32" y="436" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="436" width="0" height="6" rx="3" fill="#eebefa" />
+</svg>

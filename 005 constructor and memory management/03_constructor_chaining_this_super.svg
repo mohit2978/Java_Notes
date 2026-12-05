@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#10b981" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="430" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">Constructor Flow Dry Run: this() vs super()</text>
+  <text x="460" y="58" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">Same-class chaining via this(...) vs Parent-first execution via super(...)</text>
+
+  <!-- LEFT PANEL: this() Chaining -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="78" width="420" height="328" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <rect x="28" y="78" width="420" height="36" rx="12" fill="#075985" />
+    <rect x="28" y="100" width="420" height="14" fill="#075985" />
+    <text x="238" y="101" text-anchor="middle" fill="#f0f9ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">Same-Class Chaining: this(...)</text>
+
+    <!-- Step 1 -->
+    <rect x="48" y="132" width="380" height="58" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+    <text x="64" y="153" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700">1. Call: new Emp()</text>
+    <text x="64" y="174" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12.5">Emp() { this(10); }</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="238" y1="190" x2="238" y2="216" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <text x="248" y="208" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">delegates to 1-arg</text>
+
+    <!-- Step 2 -->
+    <rect x="48" y="220" width="380" height="58" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1" />
+    <text x="64" y="241" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700">2. Invokes Emp(int id)</text>
+    <text x="64" y="262" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12.5">Emp(int id) { this("MK", id); }</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="238" y1="278" x2="238" y2="304" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+    <text x="248" y="296" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">delegates to 2-arg</text>
+
+    <!-- Step 3 -->
+    <rect x="48" y="308" width="380" height="82" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+    <text x="64" y="329" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700">3. Initializes Fields in Emp(String, int)</text>
+    <text x="64" y="350" fill="#ecfdf5" font-family="Consolas, monospace" font-size="12">this.name = "MK";</text>
+    <text x="64" y="368" fill="#ecfdf5" font-family="Consolas, monospace" font-size="12">this.id = 10;</text>
+    <text x="64" y="383" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">Then returns back up through 2 → 1.</text>
+  </g>
+
+  <!-- RIGHT PANEL: super() Execution -->
+  <g filter="url(#shadow)">
+    <rect x="472" y="78" width="420" height="328" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+    <rect x="472" y="78" width="420" height="36" rx="12" fill="#92400e" />
+    <rect x="472" y="100" width="420" height="14" fill="#92400e" />
+    <text x="682" y="101" text-anchor="middle" fill="#fffbeb" font-family="Segoe UI, -apple-system, sans-serif" font-size="14" font-weight="700">Inheritance Flow: super(...) (Parent Runs First)</text>
+
+    <!-- Child Entry -->
+    <rect x="492" y="132" width="380" height="66" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1" />
+    <text x="508" y="152" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700">1. Call: new Manager(101, 28)</text>
+    <text x="508" y="172" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">Manager(int id, int age) {</text>
+    <text x="524" y="189" fill="#fbbf24" font-family="Consolas, monospace" font-size="12">super(id);  // explicit call (lowercase 's')</text>
+
+    <!-- Arrow Down to Parent -->
+    <line x1="682" y1="198" x2="682" y2="226" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)" />
+    <text x="692" y="217" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">runs parent constructor FIRST</text>
+
+    <!-- Parent Execution -->
+    <rect x="492" y="230" width="380" height="66" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+    <text x="508" y="250" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700">2. Parent Executes: Person(int id)</text>
+    <text x="508" y="270" fill="#ecfdf5" font-family="Consolas, monospace" font-size="12">Person(int id) { this.id = id; }</text>
+    <text x="508" y="287" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">If parent has only parameterized ctor, super(id) is mandatory!</text>
+
+    <!-- Arrow Down to Child Body -->
+    <line x1="682" y1="296" x2="682" y2="324" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)" />
+    <text x="692" y="315" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">returns to child body</text>
+
+    <!-- Child Completion -->
+    <rect x="492" y="328" width="380" height="62" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+    <text x="508" y="349" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700">3. Child Completes Initialization</text>
+    <text x="508" y="369" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">this.age = age;  // id=101, age=28</text>
+    <text x="508" y="384" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">Note: Empty child ctor gets implicit `super();` from compiler.</text>
+  </g>
+</svg>

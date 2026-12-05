@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="14" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" />
+    </filter>
+    <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="470" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">How ThreadPoolExecutor Decides (Exact Order)</text>
+  <path filter="url(#sketch)" d="M 210 44 Q 460 50 710 43" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Flowchart Nodes (Left) -->
+  <g filter="url(#sketch)">
+    <!-- Task arrives -->
+    <rect x="46" y="72" width="160" height="44" rx="10" fill="url(#hatchBlue)" stroke="#a5d8ff" stroke-width="2" />
+    <!-- Decision 1: Core -->
+    <rect x="46" y="144" width="160" height="52" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="270" y="148" width="220" height="44" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <!-- Decision 2: Queue -->
+    <rect x="46" y="232" width="160" height="52" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="270" y="236" width="220" height="44" rx="8" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+    <!-- Decision 3: Max -->
+    <rect x="46" y="320" width="160" height="52" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="270" y="324" width="220" height="44" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <!-- Reject -->
+    <rect x="46" y="404" width="240" height="46" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="2" />
+
+    <!-- Arrows -->
+    <path d="M 126 116 L 126 142" fill="none" stroke="#a5d8ff" stroke-width="1.8" />
+    <path d="M 120 134 L 126 142 L 132 134" fill="none" stroke="#a5d8ff" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- NO -> Core -->
+    <path d="M 206 170 L 266 170" fill="none" stroke="#b2f2bb" stroke-width="1.8" />
+    <path d="M 258 164 L 266 170 L 258 176" fill="none" stroke="#b2f2bb" stroke-width="1.8" stroke-linecap="round" />
+    <!-- YES -> Queue -->
+    <path d="M 126 196 L 126 230" fill="none" stroke="#ffec99" stroke-width="1.8" />
+    <path d="M 120 222 L 126 230 L 132 222" fill="none" stroke="#ffec99" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- NO -> Enqueue -->
+    <path d="M 206 258 L 266 258" fill="none" stroke="#ffec99" stroke-width="1.8" />
+    <path d="M 258 252 L 266 258 L 258 264" fill="none" stroke="#ffec99" stroke-width="1.8" stroke-linecap="round" />
+    <!-- YES -> Max -->
+    <path d="M 126 284 L 126 318" fill="none" stroke="#ffec99" stroke-width="1.8" />
+    <path d="M 120 310 L 126 318 L 132 310" fill="none" stroke="#ffec99" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- NO -> Extra Thread -->
+    <path d="M 206 346 L 266 346" fill="none" stroke="#b2f2bb" stroke-width="1.8" />
+    <path d="M 258 340 L 266 346 L 258 352" fill="none" stroke="#b2f2bb" stroke-width="1.8" stroke-linecap="round" />
+    <!-- YES -> Reject -->
+    <path d="M 126 372 L 126 402" fill="none" stroke="#ffa8a8" stroke-width="1.8" />
+    <path d="M 120 394 L 126 402 L 132 394" fill="none" stroke="#ffa8a8" stroke-width="1.8" stroke-linecap="round" />
+
+    <!-- RIGHT PANEL: Why Queue First? -->
+    <rect x="526" y="72" width="366" height="378" rx="12" fill="#18181b" stroke="#eebefa" stroke-width="2" />
+    <rect x="546" y="132" width="326" height="122" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.5" />
+    <rect x="546" y="272" width="326" height="160" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+  </g>
+
+  <text x="126" y="99" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">New Task Arrives</text>
+
+  <text x="126" y="167" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">1. Core threads</text>
+  <text x="126" y="185" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">all busy?</text>
+  <text x="234" y="162" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11" font-weight="700">NO</text>
+  <text x="148" y="217" fill="#ffec99" class="hand" font-size="11" font-weight="700">YES</text>
+  <text x="380" y="174" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Assign to free Core Thread</text>
+
+  <text x="126" y="255" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">2. Work Queue</text>
+  <text x="126" y="273" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">full?</text>
+  <text x="234" y="250" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11" font-weight="700">NO</text>
+  <text x="148" y="305" fill="#ffec99" class="hand" font-size="11" font-weight="700">YES</text>
+  <text x="380" y="262" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">Put Task in Work Queue</text>
+
+  <text x="126" y="343" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">3. Max threads</text>
+  <text x="126" y="361" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">reached?</text>
+  <text x="234" y="338" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11" font-weight="700">NO</text>
+  <text x="148" y="391" fill="#ffa8a8" class="hand" font-size="11" font-weight="700">YES</text>
+  <text x="380" y="350" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Create Extra Thread &amp; Run</text>
+
+  <text x="166" y="432" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">REJECT → RejectionHandler!</text>
+
+  <!-- Right Panel Text -->
+  <text x="709" y="104" text-anchor="middle" fill="#eebefa" class="hand" font-size="14.5" font-weight="700">Why Fill Queue BEFORE Extra Threads?</text>
+
+  <text x="562" y="156" fill="#ffa8a8" class="hand" font-size="12.5" font-weight="700">If we created threads immediately:</text>
+  <text x="562" y="178" fill="#dee2e6" class="hand" font-size="11.5">Suppose core = 3, max = 5.</text>
+  <text x="562" y="198" fill="#dee2e6" class="hand" font-size="11.5">Tasks 4 &amp; 5 would spawn T4 &amp; T5 even</text>
+  <text x="562" y="218" fill="#dee2e6" class="hand" font-size="11.5">when average load only needs 3 threads.</text>
+  <text x="562" y="238" fill="#ffa8a8" class="hand" font-size="11.5">After peak passes, T4 &amp; T5 sit idle!</text>
+
+  <text x="562" y="296" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Queue-First Design (Actual Behavior):</text>
+  <text x="562" y="318" fill="#dee2e6" class="hand" font-size="11.5">• `corePoolSize` is sized for average load.</text>
+  <text x="562" y="340" fill="#dee2e6" class="hand" font-size="11.5">• Short bursts wait cleanly in the Queue.</text>
+  <text x="562" y="362" fill="#dee2e6" class="hand" font-size="11.5">• Extra threads (up to `maxPoolSize`) spin up</text>
+  <text x="572" y="380" fill="#dee2e6" class="hand" font-size="11.5">ONLY if the Queue overflows!</text>
+  <text x="562" y="408" fill="#ffec99" class="hand" font-size="12" font-weight="700">Total Capacity = maxPoolSize + queueSize</text>
+</svg>

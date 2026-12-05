@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 550" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="37" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#eebefa" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="550" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Interview Sizing Guide: CPU / I/O Formula &amp; JVM Memory Math</text>
+  <path filter="url(#sketch)" d="M 145 44 Q 460 50 775 43" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- LEFT PANEL: CPU Cores & Task Nature -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="64" width="424" height="464" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="2" />
+    <rect x="46" y="108" width="388" height="62" rx="8" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="46" y="186" width="186" height="114" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.5" />
+    <rect x="248" y="186" width="186" height="114" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.5" />
+    <rect x="46" y="316" width="388" height="196" rx="8" fill="#121212" stroke="#495057" stroke-width="1.5" />
+  </g>
+
+  <text x="240" y="92" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">1. CPU Cores &amp; Task Nature</text>
+
+  <text x="240" y="132" text-anchor="middle" fill="#ffec99" class="mono" font-size="12" font-weight="700">Max Threads = CPU Cores × (1 + WaitTime / ProcTime)</text>
+  <text x="240" y="156" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="11.5">(Note: Does NOT account for JVM Memory yet!)</text>
+
+  <text x="139" y="210" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">CPU-Intensive</text>
+  <text x="58" y="232" fill="#dee2e6" class="hand" font-size="11.5">• ProcTime &gt; WaitTime</text>
+  <text x="58" y="252" fill="#dee2e6" class="hand" font-size="11.5">• Keep threads ≈ CPU Cores</text>
+  <text x="58" y="272" fill="#adb5bd" class="hand" font-size="11">Too many threads → heavy</text>
+  <text x="58" y="288" fill="#adb5bd" class="hand" font-size="11">Context Switching cost!</text>
+
+  <text x="341" y="210" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">I/O-Intensive</text>
+  <text x="260" y="232" fill="#dee2e6" class="hand" font-size="11.5">• WaitTime &gt; ProcTime</text>
+  <text x="260" y="252" fill="#dee2e6" class="hand" font-size="11.5">• Threads sit idle waiting I/O</text>
+  <text x="260" y="272" fill="#adb5bd" class="hand" font-size="11">Can create MORE threads so</text>
+  <text x="260" y="288" fill="#adb5bd" class="hand" font-size="11">others use CPU while waiting</text>
+
+  <text x="62" y="340" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">Worked Example (from notes):</text>
+  <text x="62" y="364" fill="#dee2e6" class="mono" font-size="11.5">Cores = 64, Wait = 50ms, Proc = 100ms</text>
+  <text x="62" y="384" fill="#ffec99" class="mono" font-size="11.5">50 &lt; 100 (CPU-intensive) → Threads ≈ 64</text>
+  <text x="62" y="406" fill="#a5d8ff" class="mono" font-size="11.5">Max active arrival rate = 64 / 0.15s ≈ 426/sec</text>
+  <text x="62" y="434" fill="#dee2e6" class="hand" font-size="11.5">Why avoid huge thread counts on small CPUs?</text>
+  <text x="62" y="454" fill="#adb5bd" class="hand" font-size="11">Suppose 2 cores &amp; 4 threads: only 2 run in parallel;</text>
+  <text x="62" y="472" fill="#adb5bd" class="hand" font-size="11">other 2 wait &amp; spend major time context-switching.</text>
+  <text x="62" y="498" fill="#ffec99" class="hand" font-size="11.5">Formula gives an estimate — always check Memory next!</text>
+
+  <!-- RIGHT PANEL: 2 GB JVM Memory Breakdown -->
+  <g filter="url(#sketch)">
+    <rect x="468" y="64" width="424" height="464" rx="12" fill="#18181b" stroke="#eebefa" stroke-width="2" />
+    <!-- Stacked 2GB Bar -->
+    <rect x="488" y="114" width="384" height="40" rx="6" fill="#121212" stroke="#dee2e6" stroke-width="1.6" />
+    <rect x="488" y="114" width="192" height="40" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.4" />
+    <rect x="680" y="114" width="36" height="40" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.4" />
+    <rect x="716" y="114" width="52" height="40" fill="#4a2c10" stroke="#ffec99" stroke-width="1.4" />
+    <rect x="768" y="114" width="104" height="40" fill="url(#hatchPurple)" stroke="#eebefa" stroke-width="1.4" />
+
+    <rect x="488" y="180" width="384" height="148" rx="8" fill="#121212" stroke="#eebefa" stroke-width="1.5" />
+    <rect x="488" y="344" width="384" height="168" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+  </g>
+
+  <text x="680" y="92" text-anchor="middle" fill="#eebefa" class="hand" font-size="14.5" font-weight="700">2. JVM Memory Budget (Example: 2 GB JVM)</text>
+
+  <text x="584" y="139" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="11.5" font-weight="700">Heap: 1 GB</text>
+  <text x="698" y="139" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="10">128M</text>
+  <text x="742" y="139" text-anchor="middle" fill="#ffec99" class="mono" font-size="10">256M</text>
+  <text x="820" y="139" text-anchor="middle" fill="#eebefa" class="mono" font-size="10.5" font-weight="700">Stack: x</text>
+  <text x="680" y="170" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">1000 MB Heap + 128 MB CodeCache + 256 MB Overhead + x (Threads)</text>
+
+  <text x="504" y="204" fill="#eebefa" class="hand" font-size="13" font-weight="700">Step A: Thread Stack Space Limit</text>
+  <text x="504" y="226" fill="#dee2e6" class="mono" font-size="11.5">1000 + 128 + 256 + x = 2000 MB</text>
+  <text x="504" y="246" fill="#ffec99" class="mono" font-size="11.5">x ≈ 500 MB  (space left for Thread Stacks)</text>
+  <text x="504" y="268" fill="#dee2e6" class="mono" font-size="11.5">If 1 thread stack = 5 MB:</text>
+  <text x="504" y="290" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">500 MB / 5 MB = 100 threads max</text>
+  <text x="504" y="314" fill="#adb5bd" class="hand" font-size="11">(Can't blindly spawn 100 without checking Heap!)</text>
+
+  <text x="504" y="368" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">Step B: Heap per Request Limit (10 MB/req)</text>
+  <text x="504" y="392" fill="#ffa8a8" class="mono" font-size="11.5">100 threads × 10 MB = 1 GB → Heap 100% FULL!</text>
+  <text x="504" y="416" fill="#dee2e6" class="hand" font-size="12">Keep safety margin (e.g., use max 60% Heap = 600 MB):</text>
+  <text x="504" y="440" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">600 MB / 10 MB = 60 safe Min Threads!</text>
+  <text x="504" y="468" fill="#ffec99" class="hand" font-size="11.5">Conclusion: Pick Min (core) from safe memory math,</text>
+  <text x="504" y="488" fill="#ffec99" class="hand" font-size="11.5">then monitor &amp; tune Max threads in production!</text>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6d28d9" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="450" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">Types of References in Java (Strong, Weak, Soft)</text>
+  <text x="460" y="58" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">How Stack references signal the Garbage Collector (GC) about Heap objects</text>
+
+  <!-- Visual Diagrams (Top Row) -->
+  <!-- Strong -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="78" width="272" height="128" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <text x="166" y="100" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">1. Strong Reference</text>
+    <rect x="48" y="116" width="84" height="48" rx="6" fill="#1e293b" stroke="#38bdf8" />
+    <text x="90" y="135" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Stack</text>
+    <text x="90" y="153" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">obj</text>
+    <line x1="132" y1="140" x2="196" y2="140" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+    <rect x="200" y="116" width="84" height="48" rx="6" fill="#064e3b" stroke="#34d399" />
+    <text x="242" y="135" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Heap</text>
+    <text x="242" y="153" text-anchor="middle" fill="#ecfdf5" font-family="Consolas, monospace" font-size="11">Person()</text>
+    <text x="166" y="190" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">GC never deletes while referenced</text>
+  </g>
+
+  <!-- Weak -->
+  <g filter="url(#shadow)">
+    <rect x="324" y="78" width="272" height="128" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="460" y="100" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">2. Weak Reference</text>
+    <rect x="342" y="116" width="84" height="48" rx="6" fill="#1e293b" stroke="#38bdf8" />
+    <text x="384" y="135" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Stack</text>
+    <text x="384" y="153" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">weakObj</text>
+    <line x1="426" y1="140" x2="490" y2="140" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrowAmber)" />
+    <rect x="494" y="116" width="84" height="48" rx="6" fill="#78350f" stroke="#fbbf24" />
+    <text x="536" y="135" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Heap</text>
+    <text x="536" y="153" text-anchor="middle" fill="#fef3c7" font-family="Consolas, monospace" font-size="11">Person()</text>
+    <text x="460" y="190" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">Cleared on NEXT GC run → points to null</text>
+  </g>
+
+  <!-- Soft -->
+  <g filter="url(#shadow)">
+    <rect x="618" y="78" width="272" height="128" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="754" y="100" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">3. Soft Reference</text>
+    <rect x="636" y="116" width="84" height="48" rx="6" fill="#1e293b" stroke="#38bdf8" />
+    <text x="678" y="135" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Stack</text>
+    <text x="678" y="153" text-anchor="middle" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">softObj</text>
+    <line x1="720" y1="140" x2="784" y2="140" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="8,3" marker-end="url(#arrowBlue)" />
+    <rect x="788" y="116" width="84" height="48" rx="6" fill="#075985" stroke="#7dd3fc" />
+    <text x="830" y="135" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5">Heap</text>
+    <text x="830" y="153" text-anchor="middle" fill="#f0f9ff" font-family="Consolas, monospace" font-size="11">Person()</text>
+    <text x="754" y="190" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="11">Cleared ONLY when Heap space is urgent</text>
+  </g>
+
+  <!-- Comparison Table -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="226" width="860" height="202" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+    <rect x="30" y="226" width="860" height="38" rx="12" fill="url(#hdr)" />
+    <rect x="30" y="250" width="860" height="14" fill="url(#hdr)" />
+
+    <text x="50" y="250" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Reference Type</text>
+    <text x="200" y="250" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Syntax Example</text>
+    <text x="560" y="250" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">When GC Deletes the Object</text>
+
+    <line x1="185" y1="226" x2="185" y2="428" stroke="#334155" stroke-width="1" />
+    <line x1="542" y1="226" x2="542" y2="428" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 1 -->
+    <rect x="31" y="264" width="858" height="54" fill="#1e293b" fill-opacity="0.4" />
+    <text x="50" y="295" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Strong</text>
+    <text x="200" y="295" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">Person obj = new Person();</text>
+    <text x="560" y="288" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Only when NO strong reference points to it</text>
+    <text x="560" y="306" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">(Default reference type in Java)</text>
+    <line x1="30" y1="318" x2="890" y2="318" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 2 -->
+    <text x="50" y="349" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Weak</text>
+    <text x="200" y="343" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">WeakReference&lt;Person&gt; weakObj =</text>
+    <text x="200" y="359" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">    new WeakReference&lt;&gt;(new Person());</text>
+    <text x="560" y="343" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Immediately on the next GC cycle (even if</text>
+    <text x="560" y="361" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">`weakObj` still exists); `weakObj.get()` → `null`</text>
+    <line x1="30" y1="372" x2="890" y2="372" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 3 -->
+    <rect x="31" y="372" width="858" height="55" rx="12" fill="#1e293b" fill-opacity="0.4" />
+    <text x="50" y="403" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">Soft</text>
+    <text x="200" y="397" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">SoftReference&lt;Person&gt; softObj =</text>
+    <text x="200" y="413" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11">    new SoftReference&lt;&gt;(new Person());</text>
+    <text x="560" y="397" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Only when memory is urgently needed</text>
+    <text x="560" y="415" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">(when Heap has almost no space left)</text>
+  </g>
+</svg>

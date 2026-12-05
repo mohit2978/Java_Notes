@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" />
+    </filter>
+    <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#eebefa" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffc9c9" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatchTeal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#99e9f2" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Excalidraw Dark Canvas -->
+  <rect width="920" height="530" fill="#121212" rx="14" />
+
+  <!-- Title + Hand-drawn underline -->
+  <text x="460" y="38" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="22" font-weight="700">Expression Anatomy &amp; 9 Categories of Operators</text>
+  <path filter="url(#sketch)" d="M 225 46 Q 460 52 695 45" fill="none" stroke="#ffec99" stroke-width="2.2" stroke-linecap="round" />
+  <text x="460" y="66" text-anchor="middle" fill="#adb5bd" class="hand" font-size="13">Expression = 1+ Operands + 0+ Operators</text>
+
+  <!-- Expression Box -->
+  <g filter="url(#sketch)">
+    <rect x="120" y="80" width="680" height="60" rx="10" fill="url(#hatchBlue)" stroke="#a5d8ff" stroke-width="2" />
+    <rect x="275" y="92" width="76" height="36" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="372" y="92" width="58" height="36" rx="8" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="451" y="92" width="76" height="36" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+  </g>
+  <text x="148" y="116" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Expression:</text>
+  <text x="313" y="116" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="16" font-weight="700">a</text>
+  <text x="401" y="117" text-anchor="middle" fill="#ffec99" class="mono" font-size="18" font-weight="700">+</text>
+  <text x="489" y="116" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="16" font-weight="700">b</text>
+  <text x="665" y="106" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12">a, b → Operands (acted on)</text>
+  <text x="665" y="126" text-anchor="middle" fill="#ffec99" class="hand" font-size="12">+ → Operator (action)</text>
+
+  <!-- 9 Sketchy Cards -->
+  <g filter="url(#sketch)">
+    <!-- 1. Arithmetic -->
+    <rect x="30" y="158" width="276" height="108" rx="10" fill="url(#hatchBlue)" stroke="#a5d8ff" stroke-width="2" />
+    <line x1="34" y1="189" x2="302" y2="189" stroke="#a5d8ff" stroke-width="1.4" />
+    <!-- 2. Relational -->
+    <rect x="322" y="158" width="276" height="108" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="2" />
+    <line x1="326" y1="189" x2="594" y2="189" stroke="#b2f2bb" stroke-width="1.4" />
+    <!-- 3. Logical -->
+    <rect x="614" y="158" width="276" height="108" rx="10" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="2" />
+    <line x1="618" y1="189" x2="886" y2="189" stroke="#ffec99" stroke-width="1.4" />
+
+    <!-- 4. Unary -->
+    <rect x="30" y="280" width="276" height="108" rx="10" fill="url(#hatchPurple)" stroke="#eebefa" stroke-width="2" />
+    <line x1="34" y1="311" x2="302" y2="311" stroke="#eebefa" stroke-width="1.4" />
+    <!-- 5. Assignment -->
+    <rect x="322" y="280" width="276" height="108" rx="10" fill="url(#hatchRose)" stroke="#ffc9c9" stroke-width="2" />
+    <line x1="326" y1="311" x2="594" y2="311" stroke="#ffc9c9" stroke-width="1.4" />
+    <!-- 6. Bitwise -->
+    <rect x="614" y="280" width="276" height="108" rx="10" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="2" />
+    <line x1="618" y1="311" x2="886" y2="311" stroke="#ffa8a8" stroke-width="1.4" />
+
+    <!-- 7. Shift -->
+    <rect x="30" y="402" width="276" height="108" rx="10" fill="url(#hatchTeal)" stroke="#99e9f2" stroke-width="2" />
+    <line x1="34" y1="433" x2="302" y2="433" stroke="#99e9f2" stroke-width="1.4" />
+    <!-- 8. Ternary -->
+    <rect x="322" y="402" width="276" height="108" rx="10" fill="url(#hatchAmber)" stroke="#ffd8a8" stroke-width="2" />
+    <line x1="326" y1="433" x2="594" y2="433" stroke="#ffd8a8" stroke-width="1.4" />
+    <!-- 9. instanceof -->
+    <rect x="614" y="402" width="276" height="108" rx="10" fill="url(#hatchPurple)" stroke="#d0bfff" stroke-width="2" />
+    <line x1="618" y1="433" x2="886" y2="433" stroke="#d0bfff" stroke-width="1.4" />
+  </g>
+
+  <!-- Crisp Handwritten Text Labels -->
+  <!-- 1 -->
+  <text x="168" y="180" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">1. Arithmetic</text>
+  <text x="46" y="209" fill="#dee2e6" class="hand" font-size="12">Math calculations</text>
+  <text x="46" y="232" fill="#a5d8ff" class="mono" font-size="13.5" font-weight="700">+   -   *   /   %</text>
+  <text x="46" y="253" fill="#adb5bd" class="hand" font-size="11.5">Add, Sub, Mul, Div, Mod</text>
+
+  <!-- 2 -->
+  <text x="460" y="180" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">2. Relational</text>
+  <text x="338" y="209" fill="#dee2e6" class="hand" font-size="12">Compares 2 operands → bool</text>
+  <text x="338" y="232" fill="#b2f2bb" class="mono" font-size="13" font-weight="700">==  !=  &gt;  &lt;  &gt;=  &lt;=</text>
+  <text x="338" y="253" fill="#adb5bd" class="hand" font-size="11.5">Returns true or false</text>
+
+  <!-- 3 -->
+  <text x="752" y="180" text-anchor="middle" fill="#ffec99" class="hand" font-size="14" font-weight="700">3. Logical</text>
+  <text x="630" y="209" fill="#dee2e6" class="hand" font-size="12">Combines conditions → bool</text>
+  <text x="630" y="232" fill="#ffec99" class="mono" font-size="13.5" font-weight="700">&amp;&amp;   ||   (!)</text>
+  <text x="630" y="253" fill="#adb5bd" class="hand" font-size="11.5">Logical AND, OR (! in Unary)</text>
+
+  <!-- 4 -->
+  <text x="168" y="302" text-anchor="middle" fill="#eebefa" class="hand" font-size="14" font-weight="700">4. Unary</text>
+  <text x="46" y="331" fill="#dee2e6" class="hand" font-size="12">Needs only 1 single operand</text>
+  <text x="46" y="354" fill="#eebefa" class="mono" font-size="13.5" font-weight="700">++   --   +   -   !</text>
+  <text x="46" y="375" fill="#adb5bd" class="hand" font-size="11.5">Inc, Dec, Unary +/-, NOT</text>
+
+  <!-- 5 -->
+  <text x="460" y="302" text-anchor="middle" fill="#ffc9c9" class="hand" font-size="14" font-weight="700">5. Assignment</text>
+  <text x="338" y="331" fill="#dee2e6" class="hand" font-size="12">Assigns new value to variable</text>
+  <text x="338" y="354" fill="#ffc9c9" class="mono" font-size="13" font-weight="700">=  +=  -=  *=  /=  %=</text>
+  <text x="338" y="375" fill="#adb5bd" class="hand" font-size="11.5">Evaluates Right-to-Left</text>
+
+  <!-- 6 -->
+  <text x="752" y="302" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">6. Bitwise</text>
+  <text x="630" y="331" fill="#dee2e6" class="hand" font-size="12">Works on 1 &amp; 0 bits (very fast)</text>
+  <text x="630" y="354" fill="#ffa8a8" class="mono" font-size="13.5" font-weight="700">&amp;   |   ^   ~</text>
+  <text x="630" y="375" fill="#adb5bd" class="hand" font-size="11.5">AND, OR, XOR, NOT (~ unary)</text>
+
+  <!-- 7 -->
+  <text x="168" y="424" text-anchor="middle" fill="#99e9f2" class="hand" font-size="14" font-weight="700">7. Bitwise Shift</text>
+  <text x="46" y="453" fill="#dee2e6" class="hand" font-size="12">Shifts bits left or right</text>
+  <text x="46" y="476" fill="#99e9f2" class="mono" font-size="13.5" font-weight="700">&lt;&lt;   &gt;&gt;   &gt;&gt;&gt;</text>
+  <text x="46" y="497" fill="#adb5bd" class="hand" font-size="11.5">No &lt;&lt;&lt; (same as &lt;&lt;)</text>
+
+  <!-- 8 -->
+  <text x="460" y="424" text-anchor="middle" fill="#ffd8a8" class="hand" font-size="14" font-weight="700">8. Ternary</text>
+  <text x="338" y="453" fill="#dee2e6" class="hand" font-size="12">Mimics if-else in 1 line</text>
+  <text x="338" y="476" fill="#ffd8a8" class="mono" font-size="12.5" font-weight="700">(cond) ? expr1 : expr2</text>
+  <text x="338" y="497" fill="#adb5bd" class="hand" font-size="11.5">Only 3-operand operator</text>
+
+  <!-- 9 -->
+  <text x="752" y="424" text-anchor="middle" fill="#d0bfff" class="hand" font-size="14" font-weight="700">9. Type Comparison</text>
+  <text x="630" y="453" fill="#dee2e6" class="hand" font-size="12">Checks object runtime type</text>
+  <text x="630" y="476" fill="#d0bfff" class="mono" font-size="13.5" font-weight="700">instanceof</text>
+  <text x="630" y="497" fill="#adb5bd" class="hand" font-size="11.5">(Sometimes under Relational)</text>
+</svg>

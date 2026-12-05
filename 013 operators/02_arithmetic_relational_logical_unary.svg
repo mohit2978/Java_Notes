@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" />
+    </filter>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.3" stroke-opacity="0.24" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="540" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Core Operators Reference Table</text>
+  <path filter="url(#sketch)" d="M 290 46 Q 460 52 630 45" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+  <text x="460" y="65" text-anchor="middle" fill="#adb5bd" class="hand" font-size="12.5">Arithmetic, Relational, Logical, Unary &amp; Assignment — hand-drawn cheat sheet</text>
+
+  <!-- Sketchy Table Frame -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="80" width="864" height="438" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="28" y="80" width="864" height="40" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.8" />
+    <line x1="175" y1="80" x2="175" y2="518" stroke="#495057" stroke-width="1.5" />
+    <line x1="368" y1="80" x2="368" y2="518" stroke="#495057" stroke-width="1.5" />
+    <line x1="628" y1="80" x2="628" y2="518" stroke="#495057" stroke-width="1.5" />
+
+    <line x1="28" y1="196" x2="892" y2="196" stroke="#495057" stroke-width="1.4" />
+    <line x1="28" y1="272" x2="892" y2="272" stroke="#495057" stroke-width="1.4" />
+    <line x1="28" y1="348" x2="892" y2="348" stroke="#495057" stroke-width="1.4" />
+    <line x1="28" y1="428" x2="892" y2="428" stroke="#495057" stroke-width="1.4" />
+  </g>
+
+  <!-- Header Labels -->
+  <text x="46" y="105" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Category</text>
+  <text x="190" y="105" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Operators</text>
+  <text x="385" y="105" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Examples &amp; Output</text>
+  <text x="645" y="105" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Key Note</text>
+
+  <!-- Row 1: Arithmetic -->
+  <text x="46" y="152" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Arithmetic</text>
+  <text x="46" y="170" fill="#adb5bd" class="hand" font-size="11">(2 operands)</text>
+  <text x="190" y="156" fill="#f8f9fa" class="mono" font-size="13">/  %  +  -  *</text>
+  <text x="385" y="146" fill="#b2f2bb" class="mono" font-size="12">5 / 2 → 2   |  5 % 2 → 1</text>
+  <text x="385" y="166" fill="#b2f2bb" class="mono" font-size="12">3 + 4 → 7   |  3 * 4 → 12</text>
+  <text x="385" y="185" fill="#b2f2bb" class="mono" font-size="12">4 - 3 → 1</text>
+  <text x="645" y="148" fill="#dee2e6" class="hand" font-size="12">Integer `/` truncates decimal.</text>
+  <text x="645" y="168" fill="#ffec99" class="hand" font-size="11.5">Circular mod trick:</text>
+  <text x="645" y="185" fill="#ffec99" class="mono" font-size="11">if (ans &lt; 0) ans += k</text>
+
+  <!-- Row 2: Relational -->
+  <text x="46" y="226" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">Relational</text>
+  <text x="46" y="244" fill="#adb5bd" class="hand" font-size="11">(a=4, b=7)</text>
+  <text x="190" y="232" fill="#f8f9fa" class="mono" font-size="12">== != &gt; &lt; &gt;= &lt;=</text>
+  <text x="385" y="222" fill="#a5d8ff" class="mono" font-size="11.5">a == b → false | a != b → true</text>
+  <text x="385" y="240" fill="#a5d8ff" class="mono" font-size="11.5">a &gt; b  → false | a &lt; b  → true</text>
+  <text x="385" y="258" fill="#a5d8ff" class="mono" font-size="11.5">a &gt;= b → false | a &lt;= b → true</text>
+  <text x="645" y="228" fill="#dee2e6" class="hand" font-size="12">Compares relation between</text>
+  <text x="645" y="246" fill="#dee2e6" class="hand" font-size="12">2 operands; returns bool</text>
+
+  <!-- Row 3: Logical -->
+  <text x="46" y="302" fill="#ffec99" class="hand" font-size="14" font-weight="700">Logical</text>
+  <text x="46" y="320" fill="#adb5bd" class="hand" font-size="11">(a=4, b=7)</text>
+  <text x="190" y="308" fill="#f8f9fa" class="mono" font-size="13">&amp;&amp;   ||   (!)</text>
+  <text x="385" y="298" fill="#ffec99" class="mono" font-size="11.5">a&lt;3 &amp;&amp; a!=b → false</text>
+  <text x="385" y="316" fill="#ffec99" class="mono" font-size="11.5">a&gt;3 &amp;&amp; a!=b → true</text>
+  <text x="385" y="334" fill="#ffec99" class="mono" font-size="11.5">a&lt;3 || a!=b → true</text>
+  <text x="645" y="304" fill="#dee2e6" class="hand" font-size="12">Combines conditions to make</text>
+  <text x="645" y="322" fill="#dee2e6" class="hand" font-size="12">logic (`!` is under Unary too)</text>
+
+  <!-- Row 4: Unary -->
+  <text x="46" y="382" fill="#eebefa" class="hand" font-size="14" font-weight="700">Unary</text>
+  <text x="46" y="400" fill="#adb5bd" class="hand" font-size="11">(1 operand)</text>
+  <text x="190" y="388" fill="#f8f9fa" class="mono" font-size="13">++  --  !  -  +</text>
+  <text x="385" y="376" fill="#eebefa" class="mono" font-size="11.5">a=5: a++ → 5(6), ++a → 7</text>
+  <text x="385" y="394" fill="#eebefa" class="mono" font-size="11.5">     a-- → 7(6), --a → 5</text>
+  <text x="385" y="412" fill="#eebefa" class="mono" font-size="11.5">!true → false | -a → -5</text>
+  <text x="645" y="380" fill="#dee2e6" class="hand" font-size="12">Post (a++): print then inc</text>
+  <text x="645" y="400" fill="#dee2e6" class="hand" font-size="12">Pre (++a): inc then print</text>
+
+  <!-- Row 5: Assignment -->
+  <text x="46" y="466" fill="#ffc9c9" class="hand" font-size="14" font-weight="700">Assignment</text>
+  <text x="46" y="484" fill="#adb5bd" class="hand" font-size="11">(a=5, v=0)</text>
+  <text x="190" y="472" fill="#f8f9fa" class="mono" font-size="12">= += -= *= /=</text>
+  <text x="385" y="454" fill="#ffc9c9" class="mono" font-size="11.5">v = a  → 5   | v += a → 5</text>
+  <text x="385" y="474" fill="#ffc9c9" class="mono" font-size="11.5">v -= 3 → 2   | v *= a → 10</text>
+  <text x="385" y="494" fill="#ffc9c9" class="mono" font-size="11.5">v /= a → 2</text>
+  <text x="645" y="462" fill="#dee2e6" class="hand" font-size="12">Left-side variable receives</text>
+  <text x="645" y="480" fill="#dee2e6" class="hand" font-size="12">right-side value.</text>
+  <text x="645" y="498" fill="#ffc9c9" class="mono" font-size="11">v += a ≡ v = v + a</text>
+</svg>

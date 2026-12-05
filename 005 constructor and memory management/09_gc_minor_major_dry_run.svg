@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.4" />
+    </filter>
+    <style>
+      /* 16-second looping timeline (8 phases, 12.5% each):
+         P1: 0%    - 12.5% : Initial O1..O5 in EDEN
+         P2: 12.5% - 25%   : 1st GC marks and deletes O2, O5
+         P3: 25%   - 37.5% : Sweep O1,O3,O4 -> S0 (age 1); New O6,O7 in EDEN
+         P4: 37.5% - 50%   : 2nd GC marks and deletes O7 (EDEN) and O4 (S0)
+         P5: 50%   - 62.5% : Sweep O6 (age 1), O1 (age 2), O3 (age 2) -> S1 (EDEN and S0 free)
+         P6: 62.5% - 75%   : New O8,O9 in EDEN; 3rd GC marks and deletes O8 and O3
+         P7: 75%   - 87.5% : Sweep O6 (age 2), O1 (age 3), O9 (age 1) -> S0
+         P8: 87.5% - 100%  : O1 (age 3 == Threshold) PROMOTED S0 -> OLD GEN
+      */
+
+      @keyframes p1 { 0%, 11.5% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
+      @keyframes p2 { 0%, 11.5% { opacity: 0; } 12.5%, 24% { opacity: 1; } 25%, 100% { opacity: 0; } }
+      @keyframes p3 { 0%, 24% { opacity: 0; } 25%, 36.5% { opacity: 1; } 37.5%, 100% { opacity: 0; } }
+      @keyframes p4 { 0%, 36.5% { opacity: 0; } 37.5%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes p5 { 0%, 49% { opacity: 0; } 50%, 61.5% { opacity: 1; } 62.5%, 100% { opacity: 0; } }
+      @keyframes p6 { 0%, 61.5% { opacity: 0; } 62.5%, 74% { opacity: 1; } 75%, 100% { opacity: 0; } }
+      @keyframes p7 { 0%, 74% { opacity: 0; } 75%, 86.5% { opacity: 1; } 87.5%, 100% { opacity: 0; } }
+      @keyframes p8 { 0%, 86.5% { opacity: 0; } 87.5%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+      /* O1 Movement: EDEN(52,154) -> S0(+266,0) -> S1(+462,+56) -> S0(+266,+56) -> OLD(+680,+56) */
+      @keyframes moveO1 {
+        0%, 24%    { transform: translate(0px, 0px); opacity: 1; }
+        29%, 49%   { transform: translate(266px, 0px); opacity: 1; }
+        54%, 74%   { transform: translate(462px, 56px); opacity: 1; }
+        79%, 86.5% { transform: translate(266px, 56px); opacity: 1; }
+        91%, 98%   { transform: translate(680px, 56px); opacity: 1; }
+        100%       { transform: translate(680px, 56px); opacity: 0; }
+      }
+      @keyframes o1Age0 { 0%, 25% { opacity: 1; } 26%, 100% { opacity: 0; } }
+      @keyframes o1Age1 { 0%, 25% { opacity: 0; } 26%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+      @keyframes o1Age2 { 0%, 50% { opacity: 0; } 51%, 75% { opacity: 1; } 76%, 100% { opacity: 0; } }
+      @keyframes o1Age3 { 0%, 75% { opacity: 0; } 76%, 100% { opacity: 1; } }
+
+      /* O2 and O5: EDEN, deleted in P2 */
+      @keyframes lifeO2O5 {
+        0%, 12% { opacity: 1; }
+        14%, 22% { opacity: 1; filter: saturate(1.4); }
+        25%, 100% { opacity: 0; }
+      }
+      @keyframes delTintP2 {
+        0%, 12.5% { opacity: 0; }
+        14%, 23% { opacity: 1; }
+        25%, 100% { opacity: 0; }
+      }
+
+      /* O3 Movement: EDEN(52,210) -> S0(+266,0) -> S1(+462,+56), deleted in P6 */
+      @keyframes moveO3 {
+        0%, 24%  { transform: translate(0px, 0px); opacity: 1; }
+        29%, 49% { transform: translate(266px, 0px); opacity: 1; }
+        54%, 73% { transform: translate(462px, 56px); opacity: 1; }
+        75%, 100% { transform: translate(462px, 56px); opacity: 0; }
+      }
+      @keyframes o3Age0 { 0%, 25% { opacity: 1; } 26%, 100% { opacity: 0; } }
+      @keyframes o3Age1 { 0%, 25% { opacity: 0; } 26%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+      @keyframes o3Age2 { 0%, 50% { opacity: 0; } 51%, 100% { opacity: 1; } }
+      @keyframes delTintP6 {
+        0%, 66% { opacity: 0; }
+        68%, 73% { opacity: 1; }
+        75%, 100% { opacity: 0; }
+      }
+
+      /* O4 Movement: EDEN(156,210) -> S0(+162,+56), deleted in P4 */
+      @keyframes moveO4 {
+        0%, 24%  { transform: translate(0px, 0px); opacity: 1; }
+        29%, 48% { transform: translate(162px, 56px); opacity: 1; }
+        50%, 100% { transform: translate(162px, 56px); opacity: 0; }
+      }
+      @keyframes delTintP4 {
+        0%, 37.5% { opacity: 0; }
+        39%, 48% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
+      /* O6 Movement: spawns P3 in EDEN(52,154) -> S1(+462,0) -> S0(+266,0) */
+      @keyframes moveO6 {
+        0%, 25%  { transform: translate(0px, 0px); opacity: 0; }
+        28%, 49% { transform: translate(0px, 0px); opacity: 1; }
+        54%, 74% { transform: translate(462px, 0px); opacity: 1; }
+        79%, 98% { transform: translate(266px, 0px); opacity: 1; }
+        100%     { transform: translate(266px, 0px); opacity: 0; }
+      }
+      @keyframes o6Age0 { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+      @keyframes o6Age1 { 0%, 50% { opacity: 0; } 51%, 75% { opacity: 1; } 76%, 100% { opacity: 0; } }
+      @keyframes o6Age2 { 0%, 75% { opacity: 0; } 76%, 100% { opacity: 1; } }
+
+      /* O7: spawns P3 in EDEN(156,154), deleted P4 */
+      @keyframes lifeO7 {
+        0%, 25% { opacity: 0; }
+        28%, 48% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+
+      /* O8: spawns P6 in EDEN(52,154), deleted P6 */
+      @keyframes lifeO8 {
+        0%, 62% { opacity: 0; }
+        64%, 73% { opacity: 1; }
+        75%, 100% { opacity: 0; }
+      }
+
+      /* O9 Movement: spawns P6 in EDEN(156,154) -> S0(+162,+112) */
+      @keyframes moveO9 {
+        0%, 62%  { transform: translate(0px, 0px); opacity: 0; }
+        65%, 74% { transform: translate(0px, 0px); opacity: 1; }
+        79%, 98% { transform: translate(162px, 112px); opacity: 1; }
+        100%     { transform: translate(162px, 112px); opacity: 0; }
+      }
+      @keyframes o9Age0 { 0%, 75% { opacity: 1; } 76%, 100% { opacity: 0; } }
+      @keyframes o9Age1 { 0%, 75% { opacity: 0; } 76%, 100% { opacity: 1; } }
+
+      /* Purple promotion highlight on O1 in P7-P8 */
+      @keyframes promoGlow {
+        0%, 76% { opacity: 0; }
+        79%, 98% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes progressFill {
+        0% { width: 0px; }
+        100% { width: 860px; }
+      }
+
+      .ph1 { animation: p1 16s infinite; }
+      .ph2 { animation: p2 16s infinite; }
+      .ph3 { animation: p3 16s infinite; }
+      .ph4 { animation: p4 16s infinite; }
+      .ph5 { animation: p5 16s infinite; }
+      .ph6 { animation: p6 16s infinite; }
+      .ph7 { animation: p7 16s infinite; }
+      .ph8 { animation: p8 16s infinite; }
+
+      .o1-g { animation: moveO1 16s ease-in-out infinite; }
+      .o1-a0 { animation: o1Age0 16s infinite; }
+      .o1-a1 { animation: o1Age1 16s infinite; }
+      .o1-a2 { animation: o1Age2 16s infinite; }
+      .o1-a3 { animation: o1Age3 16s infinite; }
+      .o1-pro { animation: promoGlow 16s infinite; }
+
+      .o2o5-g { animation: lifeO2O5 16s infinite; }
+      .del-p2 { animation: delTintP2 16s infinite; }
+
+      .o3-g { animation: moveO3 16s ease-in-out infinite; }
+      .o3-a0 { animation: o3Age0 16s infinite; }
+      .o3-a1 { animation: o3Age1 16s infinite; }
+      .o3-a2 { animation: o3Age2 16s infinite; }
+      .del-p6 { animation: delTintP6 16s infinite; }
+
+      .o4-g { animation: moveO4 16s ease-in-out infinite; }
+      .del-p4 { animation: delTintP4 16s infinite; }
+
+      .o6-g { animation: moveO6 16s ease-in-out infinite; }
+      .o6-a0 { animation: o6Age0 16s infinite; }
+      .o6-a1 { animation: o6Age1 16s infinite; }
+      .o6-a2 { animation: o6Age2 16s infinite; }
+
+      .o7-g { animation: lifeO7 16s infinite; }
+      .o8-g { animation: lifeO8 16s infinite; }
+
+      .o9-g { animation: moveO9 16s ease-in-out infinite; }
+      .o9-a0 { animation: o9Age0 16s infinite; }
+      .o9-a1 { animation: o9Age1 16s infinite; }
+
+      .prog-bar { animation: progressFill 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="460" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="20" font-weight="700">Animated GC Dry Run: Object Movement, Aging &amp; Promotion (Threshold Age = 3)</text>
+  <text x="460" y="55" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Watch objects O1–O9 move across EDEN → S0 ↔ S1 → OLD GEN as Minor GC cycles run</text>
+
+  <!-- Live Status Banner -->
+  <rect x="30" y="68" width="860" height="34" rx="8" fill="#0f172a" stroke="#334155" />
+  <text class="ph1" x="460" y="90" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 1 (Initial): 5 new objects (O1, O2, O3, O4, O5) allocated in EDEN (age = 0)</text>
+  <text class="ph2" x="460" y="90" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 2a (1st Minor GC — Mark): O2 &amp; O5 have no references → marked &amp; deleted</text>
+  <text class="ph3" x="460" y="90" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 2b (Sweep + New): O1, O3, O4 move EDEN → S0 (age=1); new O6, O7 enter EDEN</text>
+  <text class="ph4" x="460" y="90" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 3a (2nd Minor GC — Mark): O7 (EDEN) &amp; O4 (S0) lose references → deleted</text>
+  <text class="ph5" x="460" y="90" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 3b (Sweep to S1): O6 (age=1), O1 (age=2), O3 (age=2) move to S1 → EDEN &amp; S0 are free!</text>
+  <text class="ph6" x="460" y="90" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 4a (New + 3rd GC): O8, O9 enter EDEN; O8 &amp; O3 lose references → marked &amp; deleted</text>
+  <text class="ph7" x="460" y="90" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 4b (Sweep to S0): Survivors move back to S0 → O1 reaches Threshold Age = 3!</text>
+  <text class="ph8" x="460" y="90" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5" font-weight="700">Step 5 (PROMOTION): O1 (age=3) moves S0 → OLD GEN! (S0 holds O6, O9; EDEN &amp; S1 free)</text>
+
+  <!-- Memory Blocks Background -->
+  <!-- Young Gen Outer Bracket -->
+  <rect x="28" y="110" width="624" height="266" rx="12" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="340" y="128" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">YOUNG GENERATION (Minor GC)</text>
+
+  <!-- EDEN -->
+  <g filter="url(#shadow)">
+    <rect x="34" y="136" width="220" height="232" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+    <text x="144" y="355" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">EDEN</text>
+  </g>
+
+  <!-- S0 -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="136" width="180" height="232" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+    <text x="360" y="355" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">S0 (Survivor 0)</text>
+  </g>
+
+  <!-- S1 -->
+  <g filter="url(#shadow)">
+    <rect x="466" y="136" width="180" height="232" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="556" y="355" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">S1 (Survivor 1)</text>
+  </g>
+
+  <!-- OLD GEN -->
+  <text x="774" y="128" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">TENURED (Major GC)</text>
+  <g filter="url(#shadow)">
+    <rect x="662" y="136" width="228" height="232" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.8" />
+    <text x="776" y="355" text-anchor="middle" fill="#d8b4fe" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="700">OLD GENERATION</text>
+  </g>
+
+  <!-- MOVING OBJECTS -->
+
+  <!-- O1 (Base: 52, 154) -->
+  <g class="o1-g">
+    <rect x="52" y="154" width="84" height="44" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.6" />
+    <rect class="o1-pro" x="52" y="154" width="84" height="44" rx="7" fill="#581c87" stroke="#c084fc" stroke-width="2" />
+    <text x="94" y="173" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O1</text>
+    <text class="o1-a0" x="94" y="190" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="o1-a1" x="94" y="190" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">age: 1</text>
+    <text class="o1-a2" x="94" y="190" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="10.5">age: 2</text>
+    <text class="o1-a3" x="94" y="190" text-anchor="middle" fill="#f5d0fe" font-family="Consolas, monospace" font-size="10.5" font-weight="700">age: 3 ★</text>
+  </g>
+
+  <!-- O2 (Base: 156, 154) - deleted P2 -->
+  <g class="o2o5-g">
+    <rect x="156" y="154" width="84" height="44" rx="7" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
+    <rect class="del-p2" x="156" y="154" width="84" height="44" rx="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8" />
+    <text x="198" y="173" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">O2</text>
+    <text x="198" y="190" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="del-p2" x="198" y="190" text-anchor="middle" fill="#fecaca" font-family="Consolas, monospace" font-size="10.5" font-weight="700">DEL ✕</text>
+  </g>
+
+  <!-- O3 (Base: 52, 210) -->
+  <g class="o3-g">
+    <rect x="52" y="210" width="84" height="44" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.6" />
+    <rect class="del-p6" x="52" y="210" width="84" height="44" rx="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8" />
+    <text x="94" y="229" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O3</text>
+    <text class="o3-a0" x="94" y="246" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="o3-a1" x="94" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">age: 1</text>
+    <text class="o3-a2" x="94" y="246" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="10.5">age: 2</text>
+    <text class="del-p6" x="94" y="246" text-anchor="middle" fill="#fecaca" font-family="Consolas, monospace" font-size="10.5" font-weight="700">DEL ✕</text>
+  </g>
+
+  <!-- O4 (Base: 156, 210) -->
+  <g class="o4-g">
+    <rect x="156" y="210" width="84" height="44" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.6" />
+    <rect class="del-p4" x="156" y="210" width="84" height="44" rx="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8" />
+    <text x="198" y="229" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O4</text>
+    <text class="o1-a0" x="198" y="246" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="o1-a1" x="198" y="246" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">age: 1</text>
+    <text class="del-p4" x="198" y="246" text-anchor="middle" fill="#fecaca" font-family="Consolas, monospace" font-size="10.5" font-weight="700">DEL ✕</text>
+  </g>
+
+  <!-- O5 (Base: 52, 266) - deleted P2 -->
+  <g class="o2o5-g">
+    <rect x="52" y="266" width="84" height="44" rx="7" fill="#1e293b" stroke="#94a3b8" stroke-width="1.4" />
+    <rect class="del-p2" x="52" y="266" width="84" height="44" rx="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8" />
+    <text x="94" y="285" text-anchor="middle" fill="#f8fafc" font-family="Consolas, monospace" font-size="13" font-weight="700">O5</text>
+    <text x="94" y="302" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="del-p2" x="94" y="302" text-anchor="middle" fill="#fecaca" font-family="Consolas, monospace" font-size="10.5" font-weight="700">DEL ✕</text>
+  </g>
+
+  <!-- O6 (Base: 52, 154) - spawns P3 -->
+  <g class="o6-g">
+    <rect x="52" y="154" width="84" height="44" rx="7" fill="#075985" stroke="#38bdf8" stroke-width="1.6" />
+    <text x="94" y="173" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O6</text>
+    <text class="o6-a0" x="94" y="190" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="o6-a1" x="94" y="190" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="10.5">age: 1</text>
+    <text class="o6-a2" x="94" y="190" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">age: 2</text>
+  </g>
+
+  <!-- O7 (Base: 156, 154) - spawns P3, deleted P4 -->
+  <g class="o7-g">
+    <rect x="156" y="154" width="84" height="44" rx="7" fill="#075985" stroke="#38bdf8" stroke-width="1.6" />
+    <rect class="del-p4" x="156" y="154" width="84" height="44" rx="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8" />
+    <text x="198" y="173" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O7</text>
+    <text x="198" y="190" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="del-p4" x="198" y="190" text-anchor="middle" fill="#fecaca" font-family="Consolas, monospace" font-size="10.5" font-weight="700">DEL ✕</text>
+  </g>
+
+  <!-- O8 (Base: 52, 154) - spawns P6, deleted P6 -->
+  <g class="o8-g">
+    <rect x="52" y="154" width="84" height="44" rx="7" fill="#78350f" stroke="#fbbf24" stroke-width="1.6" />
+    <rect class="del-p6" x="52" y="154" width="84" height="44" rx="7" fill="#7f1d1d" stroke="#f87171" stroke-width="1.8" />
+    <text x="94" y="173" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O8</text>
+    <text class="del-p6" x="94" y="190" text-anchor="middle" fill="#fecaca" font-family="Consolas, monospace" font-size="10.5" font-weight="700">DEL ✕</text>
+  </g>
+
+  <!-- O9 (Base: 156, 154) - spawns P6 -> S0 -->
+  <g class="o9-g">
+    <rect x="156" y="154" width="84" height="44" rx="7" fill="#78350f" stroke="#fbbf24" stroke-width="1.6" />
+    <text x="198" y="173" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="13" font-weight="700">O9</text>
+    <text class="o9-a0" x="198" y="190" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="10.5">age: 0</text>
+    <text class="o9-a1" x="198" y="190" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">age: 1</text>
+  </g>
+
+  <!-- Bottom Timeline Progress Bar -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="392" width="860" height="50" rx="10" fill="#0f172a" stroke="#334155" />
+    <text x="46" y="412" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11" font-weight="700">16s LOOP:</text>
+    <text x="122" y="412" fill="#fcd34d" font-family="Consolas, monospace" font-size="10.5">1.Init</text>
+    <text x="218" y="412" fill="#fca5a5" font-family="Consolas, monospace" font-size="10.5">2.GC1 Del</text>
+    <text x="322" y="412" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">3.→S0+O6,7</text>
+    <text x="430" y="412" fill="#fca5a5" font-family="Consolas, monospace" font-size="10.5">4.GC2 Del</text>
+    <text x="536" y="412" fill="#7dd3fc" font-family="Consolas, monospace" font-size="10.5">5.→S1</text>
+    <text x="630" y="412" fill="#fda4af" font-family="Consolas, monospace" font-size="10.5">6.O8,9+GC3</text>
+    <text x="738" y="412" fill="#6ee7b7" font-family="Consolas, monospace" font-size="10.5">7.→S0</text>
+    <text x="812" y="412" fill="#e9d5ff" font-family="Consolas, monospace" font-size="10.5">8.→OLD GEN</text>
+    <rect x="32" y="423" width="856" height="8" rx="4" fill="#1e293b" />
+    <rect class="prog-bar" x="32" y="423" width="0" height="8" rx="4" fill="#a855f7" />
+  </g>
+</svg>

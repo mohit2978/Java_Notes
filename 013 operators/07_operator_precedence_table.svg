@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 625" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="29" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.22" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="625" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="460" y="36" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">Operator Precedence &amp; Associativity Table</text>
+  <path filter="url(#sketch)" d="M 245 44 Q 460 50 675 43" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+  <text x="460" y="63" text-anchor="middle" fill="#adb5bd" class="hand" font-size="12.5">Same precedence? Associativity decides direction (Left→Right or Right→Left)</text>
+
+  <!-- Sketchy Priority Arrow on Left -->
+  <text x="44" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">HIGH</text>
+  <text x="44" y="107" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11.5">Priority</text>
+  <g filter="url(#sketch)">
+    <path d="M 44 118 Q 41 340 44 568" fill="none" stroke="#ffec99" stroke-width="2.4" />
+    <path d="M 36 558 L 44 570 L 52 558" fill="none" stroke="#ffec99" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+  <text x="44" y="590" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">LOW</text>
+  <text x="44" y="605" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="11.5">Priority</text>
+
+  <!-- Sketchy Table Grid -->
+  <g filter="url(#sketch)">
+    <rect x="82" y="76" width="810" height="530" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="82" y="76" width="810" height="38" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.8" />
+    <line x1="322" y1="76" x2="322" y2="606" stroke="#495057" stroke-width="1.4" />
+    <line x1="696" y1="76" x2="696" y2="606" stroke="#495057" stroke-width="1.4" />
+
+    <line x1="82" y1="146" x2="892" y2="146" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="178" x2="892" y2="178" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="210" x2="892" y2="210" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="242" x2="892" y2="242" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="274" x2="892" y2="274" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="306" x2="892" y2="306" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="338" x2="892" y2="338" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="370" x2="892" y2="370" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="402" x2="892" y2="402" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="434" x2="892" y2="434" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="466" x2="892" y2="466" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="498" x2="892" y2="498" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="530" x2="892" y2="530" stroke="#343a40" stroke-width="1.1" />
+    <line x1="82" y1="562" x2="892" y2="562" stroke="#343a40" stroke-width="1.1" />
+  </g>
+
+  <!-- Headers -->
+  <text x="102" y="100" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Category / Group</text>
+  <text x="342" y="100" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Operators (Precedence)</text>
+  <text x="716" y="100" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Associativity</text>
+
+  <!-- Rows -->
+  <text x="102" y="135" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">1. Parentheses / Array</text>
+  <text x="342" y="135" fill="#a5d8ff" class="mono" font-size="12.5">(), []</text>
+  <text x="716" y="135" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="167" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">2. Unary: Postfix</text>
+  <text x="342" y="167" fill="#a5d8ff" class="mono" font-size="12.5">expr++, expr--</text>
+  <text x="716" y="167" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="199" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">3. Unary: Prefix</text>
+  <text x="342" y="199" fill="#ffec99" class="mono" font-size="12">++expr, --expr, +expr, -expr, ~, !</text>
+  <text x="716" y="199" fill="#ffec99" class="hand" font-size="12" font-weight="700">Right to Left</text>
+
+  <text x="102" y="231" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">4. Multiplicative</text>
+  <text x="342" y="231" fill="#a5d8ff" class="mono" font-size="12.5">*, /, %</text>
+  <text x="716" y="231" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="263" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">5. Additive</text>
+  <text x="342" y="263" fill="#a5d8ff" class="mono" font-size="12.5">+, -</text>
+  <text x="716" y="263" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="295" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">6. Bitwise Shift</text>
+  <text x="342" y="295" fill="#a5d8ff" class="mono" font-size="12.5">&lt;&lt;, &gt;&gt;, &gt;&gt;&gt;</text>
+  <text x="716" y="295" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="327" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">7. Relational</text>
+  <text x="342" y="327" fill="#a5d8ff" class="mono" font-size="12">&lt;, &gt;, &lt;=, &gt;=, instanceof</text>
+  <text x="716" y="327" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="359" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">8. Equality</text>
+  <text x="342" y="359" fill="#a5d8ff" class="mono" font-size="12.5">==, !=</text>
+  <text x="716" y="359" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="391" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">9. Bitwise AND</text>
+  <text x="342" y="391" fill="#a5d8ff" class="mono" font-size="12.5">&amp;</text>
+  <text x="716" y="391" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="423" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">10. Bitwise XOR</text>
+  <text x="342" y="423" fill="#a5d8ff" class="mono" font-size="12.5">^</text>
+  <text x="716" y="423" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="455" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">11. Bitwise OR</text>
+  <text x="342" y="455" fill="#a5d8ff" class="mono" font-size="12.5">|</text>
+  <text x="716" y="455" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="487" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">12. Logical AND</text>
+  <text x="342" y="487" fill="#a5d8ff" class="mono" font-size="12.5">&amp;&amp;</text>
+  <text x="716" y="487" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="519" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">13. Logical OR</text>
+  <text x="342" y="519" fill="#a5d8ff" class="mono" font-size="12.5">||</text>
+  <text x="716" y="519" fill="#b2f2bb" class="hand" font-size="12">Left to Right</text>
+
+  <text x="102" y="551" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">14. Ternary</text>
+  <text x="342" y="551" fill="#ffec99" class="mono" font-size="12.5">?:</text>
+  <text x="716" y="551" fill="#ffec99" class="hand" font-size="12" font-weight="700">Right to Left</text>
+
+  <text x="102" y="587" fill="#f8f9fa" class="hand" font-size="12.5" font-weight="700">15. Assignment</text>
+  <text x="342" y="581" fill="#ffec99" class="mono" font-size="11.5">=, +=, -=, *=, /=, %=, &amp;=, ^=, |=,</text>
+  <text x="342" y="597" fill="#ffec99" class="mono" font-size="11.5">&lt;&lt;=, &gt;&gt;=, &gt;&gt;&gt;=</text>
+  <text x="716" y="587" fill="#ffec99" class="hand" font-size="12" font-weight="700">Right to Left</text>
+</svg>

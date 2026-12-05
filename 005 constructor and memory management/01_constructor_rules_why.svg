@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="hdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <rect width="920" height="560" fill="url(#bg)" rx="16" />
+
+  <!-- Title -->
+  <text x="460" y="38" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, -apple-system, sans-serif" font-size="21" font-weight="700">Constructor Rules &amp; Modifier Restrictions (The "Why")</text>
+  <text x="460" y="60" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13">Why constructors follow specific naming, return-type, and modifier rules in Java</text>
+
+  <!-- Main Table Container -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="80" width="860" height="452" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Header Row -->
+    <rect x="30" y="80" width="860" height="44" rx="12" fill="url(#hdr)" />
+    <rect x="30" y="108" width="860" height="16" fill="url(#hdr)" />
+    <text x="50" y="107" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">Rule / Question</text>
+    <text x="275" y="107" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">Allowed?</text>
+    <text x="380" y="107" fill="#ffffff" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5" font-weight="700">Core Reason (Internal Logic)</text>
+
+    <!-- Column Dividers -->
+    <line x1="258" y1="80" x2="258" y2="532" stroke="#334155" stroke-width="1" />
+    <line x1="365" y1="80" x2="365" y2="532" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 1: Same Name as Class -->
+    <rect x="31" y="124" width="858" height="58" fill="#1e293b" fill-opacity="0.45" />
+    <text x="50" y="148" fill="#e2e8f0" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="600">Same Name as Class</text>
+    <text x="50" y="167" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Emp() in class Emp</text>
+    <rect x="276" y="140" width="72" height="24" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1" />
+    <text x="312" y="156" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">REQUIRED</text>
+    <text x="380" y="148" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">When `new Emp()` runs, JVM must easily identify the constructor.</text>
+    <text x="380" y="167" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">(A regular method can also share the class name, though not recommended.)</text>
+    <line x1="30" y1="182" x2="890" y2="182" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 2: No Return Type -->
+    <rect x="31" y="182" width="858" height="58" fill="#0f172a" />
+    <text x="50" y="206" fill="#e2e8f0" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="600">No Explicit Return Type</text>
+    <text x="50" y="225" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">Emp() vs Emp Emp()</text>
+    <rect x="276" y="198" width="72" height="24" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1" />
+    <text x="312" y="214" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">REQUIRED</text>
+    <text x="380" y="206" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Differentiates a constructor from a method (`Emp Emp()` is treated as a method).</text>
+    <text x="380" y="225" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Java implicitly returns the newly created class instance itself.</text>
+    <line x1="30" y1="240" x2="890" y2="240" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 3: final -->
+    <rect x="31" y="240" width="858" height="58" fill="#1e293b" fill-opacity="0.45" />
+    <text x="50" y="264" fill="#fbbf24" font-family="Consolas, monospace" font-size="13" font-weight="700">final</text>
+    <text x="50" y="283" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">final Emp() { }</text>
+    <rect x="276" y="256" width="72" height="24" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1" />
+    <text x="312" y="272" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">NO</text>
+    <text x="380" y="264" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">`final` prevents overriding, but constructors are NOT inherited by subclasses</text>
+    <text x="380" y="283" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">(child class has a different name, so parent's `Emp()` couldn't be its constructor).</text>
+    <line x1="30" y1="298" x2="890" y2="298" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 4: abstract -->
+    <rect x="31" y="298" width="858" height="58" fill="#0f172a" />
+    <text x="50" y="322" fill="#fbbf24" font-family="Consolas, monospace" font-size="13" font-weight="700">abstract</text>
+    <text x="50" y="341" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">abstract Emp();</text>
+    <rect x="276" y="314" width="72" height="24" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1" />
+    <text x="312" y="330" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">NO</text>
+    <text x="380" y="322" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">An `abstract` member has no body and relies on a child class to implement it.</text>
+    <text x="380" y="341" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Because constructors are not inherited, no subclass could ever implement it.</text>
+    <line x1="30" y1="356" x2="890" y2="356" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 5: static -->
+    <rect x="31" y="356" width="858" height="58" fill="#1e293b" fill-opacity="0.45" />
+    <text x="50" y="380" fill="#fbbf24" font-family="Consolas, monospace" font-size="13" font-weight="700">static</text>
+    <text x="50" y="399" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">static Emp() { }</text>
+    <rect x="276" y="372" width="72" height="24" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1" />
+    <text x="312" y="388" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">NO</text>
+    <text x="380" y="380" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Constructors initialize instance variables; `static` can only access static fields.</text>
+    <text x="380" y="399" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">Also, a `static` constructor could not invoke `super()` on an instance.</text>
+    <line x1="30" y1="414" x2="890" y2="414" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 6: synchronized -->
+    <rect x="31" y="414" width="858" height="58" fill="#0f172a" />
+    <text x="50" y="438" fill="#fbbf24" font-family="Consolas, monospace" font-size="13" font-weight="700">synchronized</text>
+    <text x="50" y="457" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5">synchronized Emp() { }</text>
+    <rect x="276" y="430" width="72" height="24" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1" />
+    <text x="312" y="446" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">NO</text>
+    <text x="380" y="438" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Compile-time error: only the thread creating the object has access during creation.</text>
+    <text x="380" y="457" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">(You can still use a `synchronized` block inside a constructor body if needed.)</text>
+    <line x1="30" y1="472" x2="890" y2="472" stroke="#334155" stroke-width="1" />
+
+    <!-- Row 7: Inside Interface -->
+    <rect x="31" y="472" width="858" height="59" rx="12" fill="#1e293b" fill-opacity="0.45" />
+    <rect x="31" y="472" width="858" height="20" fill="#1e293b" fill-opacity="0.45" />
+    <text x="50" y="497" fill="#38bdf8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13" font-weight="600">Inside an Interface</text>
+    <text x="50" y="516" fill="#94a3b8" font-family="Consolas, monospace" font-size="11.5">interface Emp { Emp(); }</text>
+    <rect x="276" y="488" width="72" height="24" rx="6" fill="#7f1d1d" stroke="#f87171" stroke-width="1" />
+    <text x="312" y="504" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700">NO</text>
+    <text x="380" y="497" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="12.5">Interfaces cannot be instantiated (`new Emp()` is invalid) and hold no instance state</text>
+    <text x="380" y="516" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="12">to initialize — only implementing classes (`class Manager implements Emp`) create objects.</text>
+  </g>
+</svg>

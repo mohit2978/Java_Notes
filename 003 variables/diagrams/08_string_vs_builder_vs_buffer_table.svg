@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="13" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchHdr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.2" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="530" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">String vs StringBuilder vs StringBuffer</text>
+  <path filter="url(#sketch)" d="M 225 42 Q 460 48 695 41" fill="none" stroke="#b2f2bb" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Comparison Table -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="58" width="864" height="316" rx="10" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <rect x="28" y="58" width="864" height="34" rx="10" fill="url(#hatchHdr)" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="186" y1="58" x2="186" y2="374" stroke="#495057" stroke-width="1.3" />
+    <line x1="422" y1="58" x2="422" y2="374" stroke="#495057" stroke-width="1.3" />
+    <line x1="658" y1="58" x2="658" y2="374" stroke="#495057" stroke-width="1.3" />
+
+    <line x1="28" y1="128" x2="892" y2="128" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="164" x2="892" y2="164" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="200" x2="892" y2="200" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="236" x2="892" y2="236" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="272" x2="892" y2="272" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="308" x2="892" y2="308" stroke="#343a40" stroke-width="1" />
+    <line x1="28" y1="342" x2="892" y2="342" stroke="#343a40" stroke-width="1" />
+  </g>
+
+  <text x="44" y="80" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Feature</text>
+  <text x="204" y="80" fill="#a5d8ff" class="mono" font-size="13" font-weight="700">String</text>
+  <text x="440" y="80" fill="#b2f2bb" class="mono" font-size="13" font-weight="700">StringBuilder</text>
+  <text x="676" y="80" fill="#ffec99" class="mono" font-size="13" font-weight="700">StringBuffer</text>
+
+  <text x="44" y="114" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Mutability</text>
+  <text x="204" y="114" fill="#a5d8ff" class="hand" font-size="12">Immutable (cannot change)</text>
+  <text x="440" y="114" fill="#b2f2bb" class="hand" font-size="12">Mutable (in-place)</text>
+  <text x="676" y="114" fill="#ffec99" class="hand" font-size="12">Mutable (in-place)</text>
+
+  <text x="44" y="150" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Thread Safety</text>
+  <text x="204" y="150" fill="#b2f2bb" class="hand" font-size="12">Yes (by immutability)</text>
+  <text x="440" y="150" fill="#ffa8a8" class="hand" font-size="12">Not thread-safe</text>
+  <text x="676" y="150" fill="#b2f2bb" class="hand" font-size="12">Yes (synchronized)</text>
+
+  <text x="44" y="186" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Synchronization</text>
+  <text x="204" y="186" fill="#adb5bd" class="hand" font-size="11.5">Not needed</text>
+  <text x="440" y="186" fill="#adb5bd" class="hand" font-size="11.5">No synchronized methods</text>
+  <text x="676" y="186" fill="#ffec99" class="hand" font-size="11.5">Methods use `synchronized`</text>
+
+  <text x="44" y="222" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Speed</text>
+  <text x="204" y="222" fill="#ffa8a8" class="hand" font-size="11.5">Slow for heavy edits</text>
+  <text x="440" y="222" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">Fastest (no locking)</text>
+  <text x="676" y="222" fill="#ffec99" class="hand" font-size="11.5">Slower than Builder (locks)</text>
+
+  <text x="44" y="258" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Memory</text>
+  <text x="204" y="258" fill="#a5d8ff" class="hand" font-size="11.5">String Constant Pool &amp; Heap</text>
+  <text x="440" y="258" fill="#dee2e6" class="hand" font-size="11.5">Normal Heap</text>
+  <text x="676" y="258" fill="#dee2e6" class="hand" font-size="11.5">Normal Heap</text>
+
+  <text x="44" y="294" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Since JDK</text>
+  <text x="204" y="294" fill="#adb5bd" class="mono" font-size="11.5">JDK 1.0</text>
+  <text x="440" y="294" fill="#adb5bd" class="mono" font-size="11.5">JDK 1.5</text>
+  <text x="676" y="294" fill="#adb5bd" class="mono" font-size="11.5">JDK 1.0</text>
+
+  <text x="44" y="330" fill="#dee2e6" class="hand" font-size="11.5" font-weight="700">equals/hashCode?</text>
+  <text x="204" y="330" fill="#b2f2bb" class="hand" font-size="11.5">YES (compares chars)</text>
+  <text x="440" y="330" fill="#ffa8a8" class="hand" font-size="11.5">NO (uses Object `==`!)</text>
+  <text x="676" y="330" fill="#ffa8a8" class="hand" font-size="11.5">NO (uses Object `==`!)</text>
+
+  <text x="44" y="362" fill="#dee2e6" class="hand" font-size="12" font-weight="700">Use Case</text>
+  <text x="204" y="362" fill="#a5d8ff" class="hand" font-size="11">Constants, Map keys</text>
+  <text x="440" y="362" fill="#b2f2bb" class="hand" font-size="11">Single-thread loops</text>
+  <text x="676" y="362" fill="#ffec99" class="hand" font-size="11">Multi-thread shared text</text>
+
+  <!-- Decision Flowchart Bottom -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="392" width="864" height="120" rx="12" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="50" y="426" width="218" height="58" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="330" y="410" width="166" height="40" rx="8" fill="#18181b" stroke="#a5d8ff" stroke-width="1.6" />
+    <rect x="330" y="460" width="218" height="40" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="614" y="410" width="256" height="40" rx="8" fill="#18181b" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="614" y="460" width="256" height="40" rx="8" fill="#1b4332" stroke="#b2f2bb" stroke-width="1.8" />
+
+    <path d="M 268 442 L 326 430 M 268 468 L 326 480 M 548 470 L 610 432 M 548 480 L 610 480" fill="none" stroke="#dee2e6" stroke-width="1.8" />
+  </g>
+  <text x="159" y="451" text-anchor="middle" fill="#ffec99" class="hand" font-size="12" font-weight="700">Does string change</text>
+  <text x="159" y="469" text-anchor="middle" fill="#ffec99" class="hand" font-size="12" font-weight="700">frequently?</text>
+  <text x="413" y="435" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">NO → Use String</text>
+  <text x="439" y="485" text-anchor="middle" fill="#ffec99" class="hand" font-size="12">YES → Shared across threads?</text>
+  <text x="742" y="435" text-anchor="middle" fill="#ffec99" class="hand" font-size="12" font-weight="700">YES → Use StringBuffer</text>
+  <text x="742" y="485" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">NO (most common) → StringBuilder</text>
+</svg>

@@ -1,95 +1,113 @@
 
 
-![alt text](<026threadpool executor_240522_151022_250714_011441_1.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_2.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_3.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_4.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_5.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_6.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_7.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_8.jpg>) 
+## 1. What is a ThreadPool & `java.util.concurrent` Hierarchy
 
-## ThreadPoolExecutor — Complete Code Explanation
+- **What is a ThreadPool?** A collection of pre-managed worker threads available to perform submitted tasks. Once a worker thread finishes a task, it **returns to the pool** and waits for the next task — meaning **threads are reused**.
+- If a thread is available, the task is assigned immediately; if not, the task waits in the **Work Queue**, and whenever a thread becomes free, it picks up the next task from the queue.
+- **3 Key Advantages:**
+  1. **Saves Thread Creation Time:** Creating a thread allocates stack, heap, program counter, etc. Reusing threads avoids this repeated overhead.
+  2. **Removes Lifecycle Management Overhead:** Threads go through `Running`, `Waiting`, `Terminated`, etc. ThreadPool abstracts this away (no need to manually wait or terminate threads).
+  3. **Increases Performance:** Controlling the number of threads prevents excessive **Context Switching**.
+
+![ThreadPool Concept and java.util.concurrent Hierarchy](01_threadpool_concept_and_hierarchy.svg)
 
 ---
 
-## The Code
+## 2. `ThreadPoolExecutor` Parameters, Properties & Rejection Policies
+
+`ThreadPoolExecutor` lets you build a customized ThreadPool:
 
 ```java
 ThreadPoolExecutor executor = new ThreadPoolExecutor(
-    2,                          // corePoolSize
-    4,                          // maximumPoolSize
-    10, TimeUnit.MINUTES,       // keepAliveTime
+    2,                           // corePoolSize
+    4,                           // maximumPoolSize
+    10, TimeUnit.MINUTES,        // keepAliveTime + TimeUnit
     new ArrayBlockingQueue<>(2), // workQueue (capacity 2)
     new CustomFactory(),         // threadFactory
     new CustomRejectHandler()    // rejectionHandler
 );
 ```
 
----
+![ThreadPoolExecutor Parameters and Rejection Policies](02_threadpool_parameters_table.svg)
 
-## All 6 Parameters Explained
-
-| Parameter | Value | Meaning |
-|---|---|---|
-| `corePoolSize` | 2 | Always keep **2 threads** alive minimum |
-| `maximumPoolSize` | 4 | Can create **max 4 threads** when needed |
-| `keepAliveTime` | 10 min | Extra threads (3rd, 4th) die after 10 min idle |
-| `workQueue` | `ArrayBlockingQueue(2)` | Queue holds max **2 waiting tasks** |
-| `threadFactory` | `CustomFactory` | How new threads are created |
-| `rejectionHandler` | `CustomRejectHandler` | What to do when queue + threads are full |
+### Key Rules to Remember
+- **Core threads** are created **eagerly** as tasks arrive up to `corePoolSize` and stay alive forever by default.
+- **`allowCoreThreadTimeOut(true)`** is a **property** (not a constructor parameter; default is `false`). When set to `true`, idle core threads are also terminated after `keepAliveTime`.
+- **Bounded Queue (`ArrayBlockingQueue`)** is preferred over Unbounded (`LinkedBlockingQueue`) for full control over queued requests.
+- **Queue fills BEFORE extra threads are created**; extra threads (`corePoolSize` → `maximumPoolSize`) are spawned **only when the queue is full**.
+- **Rejection happens only when BOTH queue and `maximumPoolSize` are full** (checked strictly in order: Core → Queue → Max Threads → Reject).
 
 ---
 
-## How ThreadPoolExecutor Decides — Step by Step
+## 3. Admission Decision Order & Why Queue Comes First
 
-```
-Task comes in
-      ↓
-Core threads (2) busy?
-      ↓
-   NO → assign to free core thread ✅
-      ↓
-   YES → put in queue (capacity 2)
-              ↓
-         Queue full?
-              ↓
-            NO → task waits in queue ✅
-              ↓
-            YES → create new thread (up to max 4)
-                        ↓
-                  Max threads (4) reached?
-                        ↓
-                       NO → new thread created ✅
-                        ↓
-                       YES → REJECT ❌ → CustomRejectHandler
-```
+![How ThreadPoolExecutor Decides and Why Queue Comes First](03_threadpool_decision_flowchart.svg)
+
+### Walkthrough Example (`corePoolSize = 3`, `queueSize = 5`, `maxPoolSize = 5`)
+1. Tasks 1, 2, 3 arrive at `t = 1, 2, 3` → assigned to core threads `T1, T2, T3`. Now no core thread is free.
+2. Tasks 4, 5, 6, 7, 8 arrive → placed into the Queue (`size = 5`). Queue is now completely full.
+3. Task 9 arrives → threads busy + queue full → checks `currentThreads < maxPoolSize (5)` → creates `T4`, assigns Task 9.
+4. Task 10 arrives → creates `T5`, assigns Task 10.
+5. Task 11 arrives → no threads available, queue full, max threads reached → **Task 11 is Rejected!**
+6. When `T3` finishes and becomes available → it immediately picks up the next waiting task from the Queue.
+
+### Why Fill the Queue Before Creating Extra Threads?
+- Suppose `corePoolSize = 3` (chosen for average load) and `maxPoolSize = 5`.
+- If Tasks 4 & 5 immediately spawned `T4` & `T5` instead of using the queue, those extra threads would be created for tiny spikes and then sit **idle most of the time** after the peak passes.
+- Using the queue first absorbs short bursts cleanly, spinning up extra threads only when the queue truly overflows.
 
 ---
 
-## Capacity Calculation
+## 4. Animated Dry Runs & Code Walkthrough (`core=2, max=4, queue=2`)
 
-| Slot | Capacity | Detail |
-|---|---|---|
-| Core threads | 2 | Always running |
-| Queue | 2 | Waiting tasks |
-| Extra threads | 2 (max 4 - core 2) | Created when queue is full |
-| **Total tasks handled** | **6** | 4 threads + 2 in queue |
-| **7th task** | ❌ REJECTED | CustomRejectHandler called |
+### Complete Code Example (7 Tasks Submitted)
 
----
+```java
+class HelloWorld {
+    public static void main(String[] args) {
+        ThreadPoolExecutor executor = new ThreadPoolExecutor(
+            2, 4, 10, TimeUnit.MINUTES,
+            new ArrayBlockingQueue<>(2),
+            new CustomFactory(),
+            new CustomRejectHandler()
+        );
 
-## 7 Tasks Submitted — What happens (i=1 to 7)
+        for (int i = 1; i <= 7; i++) {
+            executor.submit(() -> {
+                try {
+                    Thread.sleep(5000);
+                } catch (Exception ex) { }
+                System.out.println("task processed by " + Thread.currentThread().getName());
+            });
+        }
+        executor.shutdown();
+    }
+}
 
+class CustomRejectHandler implements RejectedExecutionHandler {
+    @Override
+    public void rejectedExecution(Runnable arg0, ThreadPoolExecutor arg1) {
+        System.out.println("Task Rejected " + arg0.toString());
+        // You can also: log it, save to DB, throw, or put in a dead-letter queue
+    }
+}
+
+class CustomFactory implements ThreadFactory {
+    @Override
+    public Thread newThread(Runnable r) {
+        Thread th = new Thread(r);
+        th.setPriority(Thread.NORM_PRIORITY); // normal priority (5 out of 10)
+        th.setDaemon(false);                  // JVM waits for non-daemon threads
+        return th;
+    }
+}
 ```
-Task 1 → core thread Thread-0 picks it up         ✅
-Task 2 → core thread Thread-1 picks it up         ✅
-Task 3 → Queue (slot 1)  — both core threads busy ✅
-Task 4 → Queue (slot 2)  — queue has space        ✅
-Task 5 → Queue FULL → create Thread-2 (3rd thread)✅
-Task 6 → Queue FULL → create Thread-3 (4th thread)✅
-Task 7 → Queue FULL + Max threads reached → REJECTED ❌
-           → CustomRejectHandler.rejectedExecution() called
-```
 
----
+### Dry Run A: All 7 Tasks (Slow Transition Across One Live Board)
 
-## Output Explained
+![Animated Dry Run for 7 Tasks on core=2 max=4 queue=2](04_dry_run_core2_max4_q2_animated.svg)
 
-```
+```text
 Task Rejected java.util.concurrent.FutureTask@...  ← Task 7 rejected
 
 task processed by Thread-0   ← Task 1
@@ -100,253 +118,84 @@ task processed by Thread-0   ← Task 3 (picked from queue after Thread-0 freed)
 task processed by Thread-2   ← Task 4 (picked from queue after Thread-2 freed)
 ```
 
----
+### Dry Run B: Only 4 Tasks Submitted (Zero Extra Threads Created)
 
-## Handwritten Note Explanation
+![Animated Dry Run for 4 Tasks Completed by 2 Core Threads](05_dry_run_4tasks_only_animated.svg)
 
-```
-"If no of task is 4 then with only 2 threads the task is completed"
+- If only **4 tasks** are submitted, `Task 1` & `Task 2` run on `Thread-0` & `Thread-1`, while `Task 3` & `Task 4` wait in the 2-slot Queue.
+- As soon as `Thread-0` & `Thread-1` finish `Task 1` & `Task 2`, they pick `Task 3` & `Task 4` from the Queue — **0 extra threads are ever created**.
 
-→ Task 1 → Thread-0
-→ Task 2 → Thread-1
-→ Task 3 → Queue slot 1
-→ Task 4 → Queue slot 2
-
-After Thread-0 finishes Task1 → picks Task3 from queue
-After Thread-1 finishes Task2 → picks Task4 from queue
-
-→ All 4 tasks done with just 2 core threads ✅ No extra threads needed
-
-"For Task 5, Thread-2 is created as Queue is full"
-
-→ Task 5 arrives → queue already has Task3 + Task4 (full)
-→ Queue full → create Thread-2 (3rd thread) to handle Task5 ✅
-```
-
----
-
-## CustomRejectHandler
+### Practice Exercise ("Do It Yourself" )
 
 ```java
-class CustomRejectHandler implements RejectedExecutionHandler {
+public class Main {
+    public static void main(String args[]) {
+        ThreadPoolExecutor poolExecutor = new ThreadPoolExecutor(
+            2, 5, 1, TimeUnit.HOURS,
+            new ArrayBlockingQueue<>(10),
+            new CustomThreadFactor(),
+            new CustomRejectedHandler()
+        );
 
-    @Override
-    public void rejectedExecution(Runnable arg0, ThreadPoolExecutor arg1) {
-        // arg0 = the rejected task
-        // arg1 = the executor that rejected it
-        System.out.println("Task Rejected" + arg0.toString());
-        // You can also: log it, save to DB, put in dead letter queue etc.
+        poolExecutor.allowCoreThreadTimeOut(true);
+
+        for (int i = 0; i < 25; i++) {
+            poolExecutor.submit(() -> {
+                try {
+                    Thread.sleep(5000);
+                    System.out.println("Thread name: " + Thread.currentThread().getName());
+                } catch (Exception e) { }
+            });
+        }
+        poolExecutor.shutdown();
     }
 }
 ```
 
-| What you can do in fallback | Example |
-|---|---|
-| Log the rejection | `log.error("Task rejected")` |
-| Save to database | Store for later retry |
-| Throw exception | Notify caller |
-| Put in another queue | Dead letter queue |
+- Max capacity here = `5` threads + `10` queue slots = **`15` tasks** accepted at once (`i = 0..14`), and the remaining **`10` tasks** (`i = 15..24`) trigger `CustomRejectedHandler` (`"Task denied: ..."`).
 
 ---
 
-## CustomFactory (ThreadFactory)
+## 5. Lifecycle of `ThreadPoolExecutor` & Shutdown Methods
+
+![Lifecycle of ThreadPoolExecutor and Shutdown Methods](06_lifecycle_and_shutdown_table.svg)
+
+- **Running:** Executor is active and `submit()` / `execute()` accepts new tasks.
+- **Shutdown (`shutdown()`):** Rejects new tasks, **continues processing existing/queued tasks** until finished, then moves to `Terminated`.
+- **Stop (`shutdownNow()`):** Rejects new tasks, **forcefully interrupts/stops currently executing tasks**, then moves to `Terminated`.
+- **Terminated:** End of life for that `ThreadPoolExecutor`; `isTerminated()` returns `true` once all work is done.
+
+---
+
+## 6. `submit()` vs `execute()`, `Future` & `FutureTask` Internals
+
+![submit vs execute and FutureTask Internals](07_submit_vs_execute_and_future.svg)
+
+### `submit()` with `Runnable` vs `Callable`
 
 ```java
-class CustomFactory implements ThreadFactory {
-
-    @Override
-    public Thread newThread(Runnable r) {
-        Thread th = new Thread(r);
-        th.setPriority(Thread.NORM_PRIORITY); // normal priority (5 out of 10)
-        th.setDaemon(false);                  // not a daemon — JVM won't exit until done
-        return th;
-    }
-}
-```
-
-| Setting | Value | Meaning |
-|---|---|---|
-| `setPriority(NORM_PRIORITY)` | 5 | Normal OS scheduling priority |
-| `setDaemon(false)` | false | JVM waits for these threads to finish before exiting |
-| Custom names | Can add `th.setName("worker-" + count)` | Easier debugging |
-
----
-
-## executor.shutdown()
-
-```java
-executor.shutdown();  // To shutdown the pool
-```
-
-| Method | Behavior |
-|---|---|
-| `shutdown()` | No new tasks accepted — **existing tasks finish** gracefully |
-| `shutdownNow()` | No new tasks — tries to **cancel running tasks** immediately |
-| `isShutdown()` | Returns true if shutdown was called |
-| `isTerminated()` | Returns true if all tasks finished after shutdown |
-
----
-
-## Full Picture
-
-```
-                    ┌─────────────────────────────────────┐
-                    │       ThreadPoolExecutor             │
-                    │                                      │
-Tasks →  [Queue: 2 slots]   [Thread-0] [Thread-1]        │
-                    │        (core 2)                      │
-                    │       [Thread-2] [Thread-3]          │
-                    │       (extra, only when queue full)  │
-                    │                                      │
-                    │  7th task → CustomRejectHandler      │
-                    └─────────────────────────────────────┘
-                              ↑
-                        CustomFactory
-                    (controls how threads are born)
-```
-
----
-
-## Key Rules to Remember
-
-| Rule | Detail |
-|---|---|
-| Core threads created **eagerly** | Created as tasks come in up to corePoolSize |
-| Extra threads created **only when queue is full** | Not before |
-| Queue fills **before** extra threads are created | Queue first, then new threads |
-| Rejection happens when **both** queue and max threads are full | Not before |
-| `keepAliveTime` applies to **extra threads only** | Core threads stay alive forever (by default) |
-
-
-## executor.submit() — Complete Explanation
-
----
-
-## What is submit()?
-
-```java
-executor.submit(() -> {
-    try {
-        Thread.sleep(5000);
-    } catch (Exception ex) { }
-    System.out.println("task processed by " + Thread.currentThread().getName());
-});
-```
-
-| | `submit()` | `execute()` |
-|---|---|---|
-| Returns | `Future<?>` | `void` — nothing |
-| Can track task | ✅ Yes | ❌ No |
-| Exception handling | ✅ Captured in Future | ❌ Thrown directly |
-| Accepts | `Runnable` + `Callable` | Only `Runnable` |
-
----
-
-## What happens when submit() is called
-
-```
-executor.submit(task)
-         ↓
-Wraps task in FutureTask object
-         ↓
-Puts FutureTask into the ThreadPoolExecutor pipeline
-         ↓
-Returns Future<?> immediately to caller
-         ↓
-Thread picks up FutureTask from queue and runs it
-```
-
----
-
-## Future — What it gives you
-
-```java
-Future<?> future = executor.submit(() -> {
-    Thread.sleep(5000);
-    System.out.println("task done");
-});
-
-// caller continues here immediately — does not block
-System.out.println("task submitted, doing other work...");
-
-// when you want the result — block here until task finishes
-future.get();  // waits until task completes
-```
-
-| Future Method | What it does |
-|---|---|
-| `future.get()` | **Blocks** until task finishes — returns result |
-| `future.get(3, TimeUnit.SECONDS)` | Wait max 3 seconds — throws `TimeoutException` if not done |
-| `future.isDone()` | Returns `true` if task finished — **non blocking** |
-| `future.isCancelled()` | Returns `true` if task was cancelled |
-| `future.cancel(true)` | Tries to cancel the task |
-
----
-
-## submit() with Runnable vs Callable
-
-### Runnable — no return value
-
-```java
-// Runnable → returns Future<?> but get() returns null
-Future<?> future = executor.submit(() -> {
+// 1. Runnable -> returns Future<?> whose get() returns null
+Future<?> future1 = executor.submit(() -> {
     System.out.println("runnable task");
-    // no return value
 });
+Object r1 = future1.get(); // null
 
-Object result = future.get();  // returns null
-```
-
-### Callable — has return value
-
-```java
-// Callable → returns Future<String> with actual result
-Future<String> future = executor.submit(() -> {
+// 2. Callable -> returns Future<String> with actual return value
+Future<String> future2 = executor.submit(() -> {
     Thread.sleep(2000);
-    return "Hello Shrayansh!";  // returns a value
+    return "Hello Shrayansh!";
 });
-
-String result = future.get();  // returns "Hello Shrayansh!"
-System.out.println(result);
+String r2 = future2.get(); // "Hello Shrayansh!"
 ```
 
-| | `Runnable` | `Callable` |
-|---|---|---|
-| Method | `run()` | `call()` |
-| Return value | `void` — nothing | Any type `T` |
-| Throws checked exception | ❌ No | ✅ Yes |
-| Future.get() returns | `null` | actual result |
-
----
-
-## What is FutureTask — internally
-
-```
-submit(runnable)
-      ↓
-Wraps into → FutureTask
-      ↓
-FutureTask implements both Runnable + Future
-      ↓
-Thread calls futureTask.run()
-      ↓
-Inside run() → calls your task logic
-      ↓
-Stores result inside FutureTask
-      ↓
-future.get() → retrieves stored result
-```
+### Internal `FutureTask` Wrapping & Exception Handling
 
 ```java
-// What submit does internally
+// What submit() does internally:
 FutureTask<Object> futureTask = new FutureTask<>(runnable, null);
 workQueue.offer(futureTask);   // put in queue
-return futureTask;             // return as Future to caller
+return futureTask;             // return immediately as Future<?>
 ```
-
----
-
-## Exception Handling in submit()
 
 ```java
 Future<?> future = executor.submit(() -> {
@@ -356,92 +205,55 @@ Future<?> future = executor.submit(() -> {
 // Exception is NOT thrown here — it is captured inside Future
 System.out.println("no crash here");
 
-// Exception surfaces only when you call get()
 try {
-    future.get();   // throws ExecutionException wrapping the original
+    future.get();   // surfaces here wrapped in ExecutionException
 } catch (ExecutionException e) {
     System.out.println("Task failed: " + e.getCause().getMessage());
-    // prints: Task failed: something went wrong!
 }
 ```
 
-| | `execute()` | `submit()` |
-|---|---|---|
-| Exception thrown | Immediately — crashes thread | Captured inside Future |
-| Where it surfaces | In thread's UncaughtExceptionHandler | In `future.get()` as `ExecutionException` |
-
----
-
-## submit() Multiple Tasks — Track All
+### Tracking Multiple `submit()` Tasks
 
 ```java
 List<Future<String>> futures = new ArrayList<>();
 
-// submit 5 tasks
 for (int i = 1; i <= 5; i++) {
     int taskId = i;
-    Future<String> future = executor.submit(() -> {
+    futures.add(executor.submit(() -> {
         Thread.sleep(2000);
         return "Task " + taskId + " done by " + Thread.currentThread().getName();
-    });
-    futures.add(future);
+    }));
 }
 
-// collect all results
 for (Future<String> f : futures) {
-    System.out.println(f.get());  // blocks until each task done
+    System.out.println(f.get()); // blocks until each task completes
 }
 ```
 
-```
-Output:
-Task 1 done by Thread-0
-Task 2 done by Thread-1
-Task 3 done by Thread-0
-Task 4 done by Thread-1
-Task 5 done by Thread-2
-```
-
 ---
 
-## submit() vs execute() — Full Comparison
+## 7. Interview Question: How to Choose `corePoolSize` & `maximumPoolSize`?
 
-| Feature | `submit()` | `execute()` |
-|---|---|---|
-| Returns | `Future<?>` | `void` |
-| Track completion | ✅ `future.isDone()` | ❌ No way |
-| Get result | ✅ `future.get()` | ❌ Not possible |
-| Cancel task | ✅ `future.cancel()` | ❌ Not possible |
-| Exception handling | ✅ Inside Future | ❌ Thrown in thread |
-| Accepts Callable | ✅ Yes | ❌ No |
-| Accepts Runnable | ✅ Yes | ✅ Yes |
-| Use when | You need result / tracking | Fire and forget |
+> *"Why did you pick `corePoolSize = 2`, why not `10` or `15`? What's the logic?"*
 
----
+Pool min and max sizes depend on **5 key factors** (and iterative production monitoring):
+1. **CPU Cores** (if `threads > CPU cores`, threads spend significant time **context switching** — e.g., with 2 cores and 4 threads, 2 run in parallel while 2 context-switch).
+2. **Task Nature:**
+   - **CPU-Intensive** *(Processing Time > Waiting Time)* → keep threads ≈ **number of CPU cores**.
+   - **I/O-Intensive** *(Waiting Time > Processing Time)* → can use **more threads**, because while one thread waits on I/O, another can use the CPU.
+3. **JVM Memory** (stack memory per thread + heap memory per active request).
+4. **Concurrency Requirement** (high, medium, or low concurrency).
+5. **Memory Required per Request** & **Throughput**.
 
-## Simple Mental Model
+![Interview Sizing Guide: CPU/IO Formula and JVM Memory Math](08_threadpool_sizing_cpu_memory.svg)
 
-```
-execute()  =  throw a paper plane → don't care where it lands
-
-submit()   =  send a letter with tracking number
-              → get tracking ID (Future) immediately
-              → check anytime if delivered (isDone)
-              → wait for delivery confirmation (get)
-              → cancel if needed (cancel)
-```
-
----
-
-## Key Points to Remember
-
-| Point | Detail |
-|---|---|
-| `submit()` **never blocks** the caller | Returns `Future` immediately |
-| `future.get()` **blocks** the caller | Waits until task is done |
-| Exception only surfaces at `get()` | Not at `submit()` time |
-| `submit(Runnable)` → `future.get()` returns `null` | No result from Runnable |
-| `submit(Callable)` → `future.get()` returns actual value | Use Callable for results |
-| Internally wraps in `FutureTask` | FutureTask is both Runnable + Future |
-
-![alt text](<026threadpool executor_240522_151022_250714_011441_9.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_10.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_11.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_12.jpg>) ![alt text](<026threadpool executor_240522_151022_250714_011441_13.jpg>)
+- **CPU/IO Sizing Formula:**
+  `Max Threads = No. of CPU Cores × (1 + Request Waiting Time / Processing Time)`
+  - Example 1: `Cores = 4, Wait = 10ms, Proc = 100ms` → `4 × (1 + 0.1) ≈ 4–5` threads.
+  - Example 2: `Cores = 64, Wait = 50ms, Proc = 100ms` → `Wait < Proc` (CPU-intensive) → `~64` threads (`64 / 0.15s ≈ 426 tasks/sec` arrival rate).
+  - **Limitation:** This formula ignores **JVM Memory**!
+- **Memory-Aware Sizing (2 GB JVM Example):**
+  - `2000 MB Total = 1000 MB Heap + 128 MB Code Cache + 256 MB JVM Overhead + x (Thread Stacks)` → `x ≈ 500 MB`.
+  - At `5 MB` per thread stack → `500 / 5 = 100 threads` max from stack space alone.
+  - If 1 request allocates `10 MB` in Heap (e.g., DB data): `100 threads × 10 MB = 1 GB` → **Heap becomes 100% full**!
+  - Keeping a **60% Heap safety cap** (`600 MB`): `600 MB / 10 MB = 60` → **`60` is a safe minimum thread count**, and **maximum threads** are refined iteratively through monitoring!

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="23" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 28s loop — Dry Run 3 (True Interleaved Lock Race — NO Buffer Full ever happens!):
+         0-10%  : Producer gets lock -> Produced: 1 (Q=[1]) -> notify()
+         10-20% : Consumer wins lock race -> Consumed: 1 (Q=[])
+         20-38% : Producer wins lock -> Produced: 2, Produced: 3 (Q=[2,3])
+         38-48% : Consumer wins lock -> Consumed: 2 (Q=[3])
+         48-60% : Producer wins lock -> Produced: 4 (Q=[3,4])
+         60-76% : Consumer wins lock -> Consumed: 3, Consumed: 4 (Q=[])
+         76-88% : Producer wins lock -> Produced: 5, Produced: 6 (Q=[5,6])
+         88-99% : Consumer wins lock -> Consumed: 5, Consumed: 6 (Q=[])
+      */
+      @keyframes lockP {
+        0%, 9%   { opacity: 1; } 10%, 19% { opacity: 0; }
+        20%, 37% { opacity: 1; } 38%, 47% { opacity: 0; }
+        48%, 59% { opacity: 1; } 60%, 75% { opacity: 0; }
+        76%, 87% { opacity: 1; } 88%, 100% { opacity: 0; }
+      }
+      @keyframes lockC {
+        0%, 9%   { opacity: 0; } 10%, 19% { opacity: 1; }
+        20%, 37% { opacity: 0; } 38%, 47% { opacity: 1; }
+        48%, 59% { opacity: 0; } 60%, 75% { opacity: 1; }
+        76%, 87% { opacity: 0; } 88%, 99% { opacity: 1; } 100% { opacity: 0; }
+      }
+
+      /* Slot 1 active: 1 (4..15%), 2 (23..43%), 3 (43..64%), 5 (79..92%) */
+      @keyframes s1a { 0%, 3% { opacity: 0; } 5%, 14% { opacity: 1; } 16%, 100% { opacity: 0; } }
+      @keyframes s1b { 0%, 22% { opacity: 0; } 24%, 42% { opacity: 1; } 44%, 100% { opacity: 0; } }
+      @keyframes s1c { 0%, 42% { opacity: 0; } 44%, 63% { opacity: 1; } 65%, 100% { opacity: 0; } }
+      @keyframes s1d { 0%, 78% { opacity: 0; } 80%, 91% { opacity: 1; } 93%, 100% { opacity: 0; } }
+
+      /* Slot 2 active: 3 (30..43%), 4 (52..69%), 6 (84..96%) */
+      @keyframes s2a { 0%, 29% { opacity: 0; } 31%, 42% { opacity: 1; } 44%, 100% { opacity: 0; } }
+      @keyframes s2b { 0%, 51% { opacity: 0; } 53%, 69% { opacity: 1; } 71%, 100% { opacity: 0; } }
+      @keyframes s2c { 0%, 83% { opacity: 0; } 85%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+      /* Console Output (12 lines — NO wait lines!) */
+      @keyframes c1  { 0%, 4%  { opacity: 0; } 6%, 98%  { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c2  { 0%, 13% { opacity: 0; } 15%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c3  { 0%, 23% { opacity: 0; } 25%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c4  { 0%, 30% { opacity: 0; } 32%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c5  { 0%, 41% { opacity: 0; } 43%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c6  { 0%, 51% { opacity: 0; } 53%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c7  { 0%, 62% { opacity: 0; } 64%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c8  { 0%, 69% { opacity: 0; } 71%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c9  { 0%, 78% { opacity: 0; } 80%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c10 { 0%, 84% { opacity: 0; } 86%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c11 { 0%, 90% { opacity: 0; } 92%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c12 { 0%, 95% { opacity: 0; } 97%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes bm1 { 0%, 19% { opacity: 1; } 20%, 100% { opacity: 0; } }
+      @keyframes bm2 { 0%, 19% { opacity: 0; } 20%, 59% { opacity: 1; } 60%, 100% { opacity: 0; } }
+      @keyframes bm3 { 0%, 59% { opacity: 0; } 60%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 876px; } }
+
+      .lp { animation: lockP 28s infinite; } .lc { animation: lockC 28s infinite; }
+      .s1a { animation: s1a 28s infinite; } .s1b { animation: s1b 28s infinite; }
+      .s1c { animation: s1c 28s infinite; } .s1d { animation: s1d 28s infinite; }
+      .s2a { animation: s2a 28s infinite; } .s2b { animation: s2b 28s infinite; } .s2c { animation: s2c 28s infinite; }
+
+      .l1 { animation: c1 28s infinite; } .l2 { animation: c2 28s infinite; } .l3 { animation: c3 28s infinite; }
+      .l4 { animation: c4 28s infinite; } .l5 { animation: c5 28s infinite; } .l6 { animation: c6 28s infinite; }
+      .l7 { animation: c7 28s infinite; } .l8 { animation: c8 28s infinite; } .l9 { animation: c9 28s infinite; }
+      .l10 { animation: c10 28s infinite; } .l11 { animation: c11 28s infinite; } .l12 { animation: c12 28s infinite; }
+      .bm1 { animation: bm1 28s infinite; } .bm2 { animation: bm2 28s infinite; } .bm3 { animation: bm3 28s infinite; }
+      .pbar { animation: prog 28s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="940" height="520" fill="#121212" rx="14" />
+
+  <!-- Title -->
+  <text x="470" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Dry Run 3 (Animated): Interleaved Lock Racing (Queue Never Hits Full!)</text>
+  <path filter="url(#sketch)" d="M 145 42 Q 470 48 795 41" fill="none" stroke="#b2f2bb" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Status Banner -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="52" width="884" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="bm1 hand" x="470" y="73" text-anchor="middle" fill="#a5d8ff" font-size="13" font-weight="700">Phase 1: Producer adds 1 → releases lock briefly → Consumer immediately grabs lock &amp; consumes 1!</text>
+  <text class="bm2 hand" x="470" y="73" text-anchor="middle" fill="#ffec99" font-size="13" font-weight="700">Phase 2: Threads alternate lock ownership (`2, 3` → `Consumed: 2` → `4`) — Slot 3 stays FREE!</text>
+  <text class="bm3 hand" x="470" y="73" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Phase 3: Consumes 3, 4 → Produces 5, 6 → Consumes 5, 6 (ZERO wait() calls needed!)</text>
+
+  <!-- LEFT: Producer & Consumer -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="96" width="188" height="168" rx="10" fill="#18181b" stroke="#a5d8ff" stroke-width="2" />
+    <rect x="28" y="280" width="188" height="170" rx="10" fill="#18181b" stroke="#b2f2bb" stroke-width="2" />
+  </g>
+  <text x="122" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Producer-Thread</text>
+  <text x="122" y="144" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">produce(1..6)</text>
+  <text class="lp hand" x="122" y="214" text-anchor="middle" fill="#a5d8ff" font-size="13" font-weight="700">● HOLDING LOCK</text>
+  <text class="lc hand" x="122" y="214" text-anchor="middle" fill="#868e96" font-size="12.5">○ BLOCKED (entry)</text>
+
+  <text x="122" y="308" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">Consumer-Thread</text>
+  <text x="122" y="330" text-anchor="middle" fill="#adb5bd" class="mono" font-size="11">consume() x6</text>
+  <text class="lc hand" x="122" y="400" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">● HOLDING LOCK</text>
+  <text class="lp hand" x="122" y="400" text-anchor="middle" fill="#868e96" font-size="12.5">○ BLOCKED (entry)</text>
+
+  <!-- MIDDLE: SharedResource -->
+  <g filter="url(#sketch)">
+    <rect x="234" y="96" width="380" height="354" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="2" />
+    <rect x="252" y="128" width="344" height="62" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="252" y="206" width="344" height="126" rx="8" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="268" y="246" width="96" height="54" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.4" stroke-dasharray="5,4" />
+    <rect x="376" y="246" width="96" height="54" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.4" stroke-dasharray="5,4" />
+    <rect x="484" y="246" width="96" height="54" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.4" stroke-dasharray="5,4" />
+    <rect x="252" y="348" width="344" height="86" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.5" stroke-dasharray="6,4" />
+  </g>
+  <text x="424" y="118" text-anchor="middle" fill="#ffec99" class="hand" font-size="14" font-weight="700">SharedResource (`this` Monitor Lock)</text>
+  <text x="424" y="148" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11.5">Both threads race for the same `this` monitor lock</text>
+  <text class="lp mono" x="424" y="174" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">[LOCKED] by Producer-Thread</text>
+  <text class="lc mono" x="424" y="174" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">[LOCKED] by Consumer-Thread</text>
+
+  <text x="424" y="232" text-anchor="middle" fill="#ffec99" class="hand" font-size="13" font-weight="700">Queue: sharedBuffer (capacity = 3)</text>
+
+  <!-- Slot 1 Values -->
+  <g class="s1a">
+    <g filter="url(#sketch)"><rect x="268" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="316" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">1</text>
+  </g>
+  <g class="s1b">
+    <g filter="url(#sketch)"><rect x="268" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="316" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">2</text>
+  </g>
+  <g class="s1c">
+    <g filter="url(#sketch)"><rect x="268" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="316" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">3</text>
+  </g>
+  <g class="s1d">
+    <g filter="url(#sketch)"><rect x="268" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="316" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">5</text>
+  </g>
+
+  <!-- Slot 2 Values -->
+  <g class="s2a">
+    <g filter="url(#sketch)"><rect x="376" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="424" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">3</text>
+  </g>
+  <g class="s2b">
+    <g filter="url(#sketch)"><rect x="376" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="424" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">4</text>
+  </g>
+  <g class="s2c">
+    <g filter="url(#sketch)"><rect x="376" y="246" width="96" height="54" rx="7" fill="#1e3a5f" stroke="#a5d8ff" stroke-width="1.8" /></g>
+    <text x="424" y="280" text-anchor="middle" fill="#ffffff" class="mono" font-size="18" font-weight="700">6</text>
+  </g>
+
+  <text x="424" y="372" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Wait Set (Empty in this schedule!)</text>
+  <text x="424" y="398" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Because neither full nor empty wait triggered,</text>
+  <text x="424" y="416" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="11.5">wait() is NEVER called in Run 3!</text>
+
+  <!-- RIGHT: Console Output -->
+  <g filter="url(#sketch)">
+    <rect x="632" y="96" width="280" height="354" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="2" />
+    <line x1="636" y1="128" x2="908" y2="128" stroke="#495057" stroke-width="1.4" />
+  </g>
+  <text x="772" y="118" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">Live Console Output (Run 3)</text>
+
+  <text class="l1  mono" x="648" y="152" fill="#a5d8ff" font-size="11.5">Produced: 1</text>
+  <text class="l2  mono" x="648" y="175" fill="#b2f2bb" font-size="11.5">Consumed: 1</text>
+  <text class="l3  mono" x="648" y="198" fill="#a5d8ff" font-size="11.5">Produced: 2</text>
+  <text class="l4  mono" x="648" y="221" fill="#a5d8ff" font-size="11.5">Produced: 3</text>
+  <text class="l5  mono" x="648" y="244" fill="#b2f2bb" font-size="11.5">Consumed: 2</text>
+  <text class="l6  mono" x="648" y="267" fill="#a5d8ff" font-size="11.5">Produced: 4</text>
+  <text class="l7  mono" x="648" y="290" fill="#b2f2bb" font-size="11.5">Consumed: 3</text>
+  <text class="l8  mono" x="648" y="313" fill="#b2f2bb" font-size="11.5">Consumed: 4</text>
+  <text class="l9  mono" x="648" y="336" fill="#a5d8ff" font-size="11.5">Produced: 5</text>
+  <text class="l10 mono" x="648" y="359" fill="#a5d8ff" font-size="11.5">Produced: 6</text>
+  <text class="l11 mono" x="648" y="382" fill="#b2f2bb" font-size="11.5">Consumed: 5</text>
+  <text class="l12 mono" x="648" y="405" fill="#b2f2bb" font-size="11.5">Consumed: 6</text>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="466" width="884" height="40" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="46" y="484" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">28s RUN 3:  Lock alternates rapidly: P(1) → C(1) → P(2,3) → C(2) → P(4) → C(3,4) → P(5,6) → C(5,6)</text>
+  <rect x="32" y="493" width="876" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="493" width="0" height="6" rx="3" fill="#b2f2bb" />
+</svg>

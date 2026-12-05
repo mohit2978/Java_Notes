@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="23" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.18" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="350" fill="#121212" rx="14" />
+
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="21" font-weight="700">The 5 Golden Rules of True Immutability</text>
+  <path filter="url(#sketch)" d="M 225 42 Q 460 48 695 41" fill="none" stroke="#b2f2bb" stroke-width="2" stroke-linecap="round" />
+
+  <!-- 5 Pillars -->
+  <g filter="url(#sketch)">
+    <rect x="28" y="64" width="162" height="148" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="204" y="64" width="162" height="148" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="380" y="64" width="162" height="148" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="556" y="64" width="162" height="148" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="732" y="64" width="160" height="148" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+
+    <!-- Bottom Records Trap Banner -->
+    <rect x="28" y="232" width="864" height="98" rx="12" fill="url(#hatchAmber)" stroke="#ffec99" stroke-width="1.8" />
+  </g>
+
+  <text x="109" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">1. final Class</text>
+  <text x="109" y="122" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Prevents subclasses</text>
+  <text x="109" y="142" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">from overriding &amp;</text>
+  <text x="109" y="162" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">mutating state</text>
+
+  <text x="285" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">2. private final</text>
+  <text x="285" y="122" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">All fields hidden</text>
+  <text x="285" y="142" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">and assigned only</text>
+  <text x="285" y="162" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">once + JMM safe!</text>
+
+  <text x="461" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">3. No Setters</text>
+  <text x="461" y="122" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Zero mutator</text>
+  <text x="461" y="142" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">methods exposed</text>
+  <text x="461" y="162" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">after construction</text>
+
+  <text x="637" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">4. Copy on Input</text>
+  <text x="637" y="122" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Defensive copy in</text>
+  <text x="637" y="142" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">constructor for</text>
+  <text x="637" y="162" text-anchor="middle" fill="#ffec99" class="mono" font-size="11">List, Date, []</text>
+
+  <text x="812" y="92" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">5. Copy on Output</text>
+  <text x="812" y="122" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Never leak mutable</text>
+  <text x="812" y="142" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">fields in getters:</text>
+  <text x="812" y="162" text-anchor="middle" fill="#ffec99" class="mono" font-size="10.5">unmodifiableList</text>
+
+  <text x="460" y="260" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">Java 14+ Record Trap: Records Give SHALLOW Immutability Only!</text>
+  <text x="460" y="286" text-anchor="middle" fill="#dee2e6" class="mono" font-size="12">record Team(String name, List&lt;String&gt; members) { public Team { members = List.copyOf(members); } }</text>
+  <text x="460" y="312" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11.5">Without `List.copyOf()`, callers can mutate `team.members().add(...)`!</text>
+</svg>
