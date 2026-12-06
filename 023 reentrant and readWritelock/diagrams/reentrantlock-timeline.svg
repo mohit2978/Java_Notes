@@ -1,17 +1,90 @@
-<svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-  <rect x="1" y="1" width="618" height="168" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="20" y="28" font-size="12.5" font-weight="600" fill="#334155">Thread-0 (resource1, shared lock)</text>
-  <rect x="20" y="38" width="260" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="150" y="58" text-anchor="middle" font-size="11.5" fill="#1e3a8a">holds lock: acquire → sleep(4s) → release</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="31" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
 
-  <text x="20" y="98" font-size="12.5" font-weight="600" fill="#334155">Thread-1 (resource2, same shared lock)</text>
-  <rect x="20" y="108" width="260" height="30" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="150" y="128" text-anchor="middle" font-size="11.5" fill="#991b1b">waiting for lock...</text>
-  <rect x="290" y="108" width="260" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="420" y="128" text-anchor="middle" font-size="11.5" fill="#14532d">holds lock: acquire → sleep(4s) → release</text>
+      /* 14s dry run: resource1 and resource2 pass the SAME ReentrantLock instance -> serialized 0..4s (Thread-0) then 4..8s (Thread-1) */
+      @keyframes st1 { 0%, 48% { opacity: 1; } 50%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes st2 { 0%, 48% { opacity: 0; } 50%, 99% { opacity: 1; } 100% { opacity: 0; } }
 
-  <path d="M280 53 V108" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#r1)"/>
-  <text x="590" y="30" text-anchor="middle" font-size="11" fill="#334155">t=0s</text>
-  <text x="590" y="150" text-anchor="middle" font-size="11" fill="#334155">t=8s</text>
-  <defs><marker id="r1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#94a3b8"/></marker></defs>
+      @keyframes l1 { 0%, 6%  { opacity: 0; } 10%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes l2 { 0%, 43% { opacity: 0; } 46%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes l3 { 0%, 51% { opacity: 0; } 54%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes l4 { 0%, 88% { opacity: 0; } 91%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .p1 { animation: st1 14s infinite; }
+      .p2 { animation: st2 14s infinite; }
+      .c1 { animation: l1  14s infinite; } .c2 { animation: l2 14s infinite; }
+      .c3 { animation: l3  14s infinite; } .c4 { animation: l4 14s infinite; }
+      .pbar { animation: prog 14s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="450" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated Dry Run: Shared `ReentrantLock` Serializes Different Objects</text>
+  <path filter="url(#sketch)" d="M 95 42 Q 460 48 825 41" fill="none" stroke="#a5d8ff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="p1 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">t = 0..4s: `Thread-0` acquires `lock` (`resource1`) -&gt; `Thread-1` (`resource2`) BLOCKS waiting on same `lock`!</text>
+  <text class="p2 hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">t = 4..8s: `Thread-0` calls `unlock()` in `finally` -&gt; `Thread-1` acquires `lock` and sleeps 4s!</text>
+
+  <!-- LEFT: THREAD 0 & THREAD 1 + SHARED LOCK -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="530" height="132" rx="11" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="30" y="246" width="530" height="132" rx="11" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+  </g>
+  <text x="50" y="124" fill="#a5d8ff" class="hand" font-size="14.5" font-weight="700">Thread-0 -&gt; `resource1.producer(lock)`</text>
+  <text class="p1 mono" x="50" y="160" fill="#a5d8ff" font-size="12.5" font-weight="700">[HOLDING LOCK] Thread.sleep(4000) ... running alone</text>
+  <text class="p2 mono" x="50" y="160" fill="#ffec99" font-size="12.5">[RELEASED] finally { lock.unlock(); } -&gt; done!</text>
+  <text x="50" y="198" fill="#adb5bd" class="hand" font-size="12">Object identity ignored — only the single shared `lock` matters!</text>
+
+  <text x="50" y="272" fill="#b2f2bb" class="hand" font-size="14.5" font-weight="700">Thread-1 -&gt; `resource2.producer(lock)`</text>
+  <g class="p1">
+    <g filter="url(#sketch)"><rect x="46" y="286" width="498" height="44" rx="7" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.5" stroke-dasharray="5 3" /></g>
+    <text x="295" y="313" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="12.5" font-weight="700">⏸ BLOCKED inside `lock.lock()` until Thread-0 unlocks!</text>
+  </g>
+  <g class="p2">
+    <g filter="url(#sketch)"><rect x="46" y="286" width="498" height="44" rx="7" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" /></g>
+    <text x="295" y="313" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">[ACQUIRED LOCK] Running sleep(4000) -&gt; finally unlock()</text>
+  </g>
+  <text x="50" y="360" fill="#ffec99" class="hand" font-size="11.5">Total runtime = 4s + 4s = 8s (strictly serialized).</text>
+
+  <!-- RIGHT: LIVE OUTPUT -->
+  <g filter="url(#sketch)">
+    <rect x="578" y="98" width="312" height="280" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <line x1="584" y1="130" x2="884" y2="130" stroke="#495057" stroke-width="1.4" />
+  </g>
+  <text x="734" y="120" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">Live Console Output (Strict Order)</text>
+
+  <text class="c1 mono" x="596" y="166" fill="#a5d8ff" font-size="12">Lock acquired by: Thread-0</text>
+  <text class="c2 mono" x="596" y="198" fill="#a5d8ff" font-size="12">Lock release by: Thread-0</text>
+  <text class="c3 mono" x="596" y="250" fill="#b2f2bb" font-size="12">Lock acquired by: Thread-1</text>
+  <text class="c4 mono" x="596" y="282" fill="#b2f2bb" font-size="12">Lock release by: Thread-1</text>
+  <text class="c4 hand" x="734" y="334" text-anchor="middle" fill="#ffec99" font-size="12">Process finished with exit code 0</text>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="392" width="860" height="44" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="411" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">14s LOOP:  0-7s: Thread-0 owns shared lock (Thread-1 blocked)  &lt;-&gt;  7-14s: Thread-0 unlocks, Thread-1 runs</text>
+  <rect x="32" y="422" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="422" width="0" height="6" rx="3" fill="#a5d8ff" />
 </svg>

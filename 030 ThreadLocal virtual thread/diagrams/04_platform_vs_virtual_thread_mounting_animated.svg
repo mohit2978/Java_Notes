@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="41" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 18s loop comparing Platform 1:1 blocking vs Virtual M:N unmount/remount:
+         0-33%  (Step 1): VT1 and VT3 run mounted on Carrier OS Threads T1 and T2 (Platform 1:1 would block T2 on DB!)
+         33-66% (Step 2): VT3 hits DB I/O -> JVM DETACHES VT3 from OS Thread T2 -> T2 immediately picks up VT2!
+         66-100%(Step 3): DB responds -> VT3 becomes runnable and REMOUNTS onto any free OS Thread!
+      */
+      @keyframes st1 { 0%, 32% { opacity: 1; } 34%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes st2 { 0%, 32% { opacity: 0; } 34%, 65% { opacity: 1; } 67%, 100% { opacity: 0; } }
+      @keyframes st3 { 0%, 65% { opacity: 0; } 67%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .p1 { animation: st1 18s infinite; }
+      .p2 { animation: st2 18s infinite; }
+      .p3 { animation: st3 18s infinite; }
+      .pbar { animation: prog 18s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="500" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated: Platform Thread (1:1 Blocked) vs Virtual Thread (M:N Unmount)</text>
+  <path filter="url(#sketch)" d="M 75 42 Q 460 48 845 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="p1 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">Step 1: JVM mounts `VT1` -&gt; OS Thread `T1`, and `VT3` -&gt; OS Thread `T2` (M:N scheduling)</text>
+  <text class="p2 hand" x="460" y="75" text-anchor="middle" fill="#ffec99" font-size="13.5" font-weight="700">Step 2: `VT3` calls DB (WAITING) -&gt; JVM DETACHES `VT3` from `T2`! `T2` is FREE and picks up `VT2`!</text>
+  <text class="p3 hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">Step 3: DB responds -&gt; `VT3` REMOUNTS onto any free OS carrier thread &amp; resumes seamlessly!</text>
+
+  <!-- LEFT: PLATFORM THREADS 1:1 -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="350" height="326" rx="12" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+    <rect x="52" y="138" width="306" height="58" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.4" />
+    <rect x="52" y="218" width="306" height="58" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.4" />
+    <path d="M 205 196 V 218" fill="none" stroke="#ffa8a8" stroke-width="2" />
+    <rect x="52" y="294" width="306" height="114" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.3" />
+  </g>
+  <text x="205" y="122" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14.5" font-weight="700">Platform Thread (1:1 OS Mapping)</text>
+  <text x="205" y="164" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5">`PT1` (Java Thread Wrapper)</text>
+  <text x="205" y="184" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">Fixed 1:1 binding (~1MB stack)</text>
+
+  <text x="205" y="244" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="12.5" font-weight="700">Native / OS Thread #1</text>
+  <text x="205" y="264" text-anchor="middle" fill="#ffc9c9" class="hand" font-size="11.5">Waiting for DB -&gt; OS Thread BLOCKED! ✕</text>
+
+  <text x="68" y="320" fill="#ffa8a8" class="hand" font-size="12.5" font-weight="700">2 Major Bottlenecks:</text>
+  <text x="68" y="344" fill="#dee2e6" class="hand" font-size="11.5">1. OS syscall to create = slow/heavy (~10 threads</text>
+  <text x="80" y="360" fill="#adb5bd" class="hand" font-size="11">creates 10 OS threads; max ~few thousands).</text>
+  <text x="68" y="384" fill="#dee2e6" class="hand" font-size="11.5">2. DB/HTTP wait blocks &amp; wastes the OS thread!</text>
+
+  <!-- RIGHT: VIRTUAL THREADS M:N -->
+  <g filter="url(#sketch)">
+    <rect x="398" y="98" width="492" height="326" rx="12" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <!-- Top bar of Virtual Threads -->
+    <rect x="420" y="138" width="448" height="62" rx="9" fill="#121212" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="510" y1="138" x2="510" y2="200" stroke="#495057" stroke-width="1.2" />
+    <line x1="600" y1="138" x2="600" y2="200" stroke="#495057" stroke-width="1.2" />
+    <line x1="690" y1="138" x2="690" y2="200" stroke="#495057" stroke-width="1.2" />
+    <line x1="780" y1="138" x2="780" y2="200" stroke="#495057" stroke-width="1.2" />
+
+    <!-- Bottom bar of Few OS Carrier Threads -->
+    <rect x="520" y="294" width="248" height="64" rx="9" fill="#121212" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="542" y="308" width="90" height="36" rx="6" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.5" />
+    <rect x="656" y="308" width="90" height="36" rx="6" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.5" />
+  </g>
+  <text x="644" y="122" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14.5" font-weight="700">Virtual Threads (JDK 19+/21+ — M:N JVM Managed)</text>
+
+  <text x="465" y="174" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="13" font-weight="700">VT1</text>
+  <text x="555" y="174" text-anchor="middle" fill="#ffec99" class="mono" font-size="13" font-weight="700">VT2</text>
+  <text class="p1 mono" x="645" y="174" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">VT3</text>
+  <text class="p2 mono" x="645" y="174" text-anchor="middle" fill="#ffa8a8" font-size="11.5" font-weight="700">VT3(WAIT)</text>
+  <text class="p3 mono" x="645" y="174" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">VT3 ✓</text>
+  <text x="735" y="174" text-anchor="middle" fill="#dee2e6" class="mono" font-size="13">VT4</text>
+  <text x="824" y="174" text-anchor="middle" fill="#dee2e6" class="mono" font-size="12">... VTn (M)</text>
+
+  <!-- Animated Mounting Links -->
+  <g class="p1">
+    <path d="M 465 200 L 585 304" fill="none" stroke="#a5d8ff" stroke-width="2.4" />
+    <path d="M 645 200 L 701 304" fill="none" stroke="#b2f2bb" stroke-width="2.4" />
+    <text x="644" y="256" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Mounted: VT1 -&gt; T1,  VT3 -&gt; T2</text>
+  </g>
+  <g class="p2">
+    <path d="M 465 200 L 585 304" fill="none" stroke="#a5d8ff" stroke-width="2.4" />
+    <path d="M 645 200 L 701 255" fill="none" stroke="#ffa8a8" stroke-width="2" stroke-dasharray="4 3" />
+    <path d="M 555 200 L 701 304" fill="none" stroke="#ffec99" stroke-width="2.4" />
+    <text x="720" y="242" fill="#ffa8a8" class="hand" font-size="12" font-weight="700">✕ VT3 Detached!</text>
+    <text x="530" y="256" fill="#ffec99" class="hand" font-size="12" font-weight="700">T2 picks VT2!</text>
+  </g>
+  <g class="p3">
+    <path d="M 465 200 L 585 304" fill="none" stroke="#a5d8ff" stroke-width="2" />
+    <path d="M 645 200 L 701 304" fill="none" stroke="#b2f2bb" stroke-width="2.6" />
+    <text x="644" y="256" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">DB Done -&gt; VT3 REMOUNTS on free T2!</text>
+  </g>
+
+  <text x="587" y="331" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="13" font-weight="700">OS T1</text>
+  <text x="701" y="331" text-anchor="middle" fill="#a5d8ff" class="mono" font-size="13" font-weight="700">OS T2</text>
+  <text x="644" y="384" text-anchor="middle" fill="#ffec99" class="hand" font-size="12">Moto: Higher THROUGHPUT (more tasks/sec), NOT lower single-task latency!</text>
+  <text x="644" y="406" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11.5">JVM controls detach/attach automatically (millions of VTs, few OS threads).</text>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="438" width="860" height="46" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="457" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">18s LOOP:  0-6s: VT1/VT3 running -&gt; 6-12s: VT3 waits on DB (JVM detaches, T2 runs VT2) -&gt; 12-18s: VT3 remounts!</text>
+  <rect x="32" y="468" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="468" width="0" height="6" rx="3" fill="#b2f2bb" />
+</svg>

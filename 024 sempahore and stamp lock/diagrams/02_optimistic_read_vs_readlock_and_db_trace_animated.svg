@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 550" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="23" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s loop animating Optimistic DB / Stamp Version race:
+         0-30%  (t=0-1): T1 and T2 both read Id 121 (Version/Stamp = 1), compute locally (no lock held!)
+         30-65% (t=2):   T2 commits first: checks Version == 1 -> YES -> updates to "ex-Student", Version 1 -> 2!
+         65-100%(t=3):   T1 tries commit / validate(1): sees Version == 2 != 1 -> REJECTED! Must re-read / fallback!
+      */
+      @keyframes step1 { 0%, 29% { opacity: 1; } 31%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes step2 { 0%, 29% { opacity: 0; } 31%, 64% { opacity: 1; } 66%, 100% { opacity: 0; } }
+      @keyframes step3 { 0%, 64% { opacity: 0; } 66%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog  { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .s1 { animation: step1 16s infinite; }
+      .s2 { animation: step2 16s infinite; }
+      .s3 { animation: step3 16s infinite; }
+      .pbar { animation: prog 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="550" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Optimistic Read vs Pessimistic `readLock()` &amp; Animated Version Trace</text>
+  <path filter="url(#sketch)" d="M 90 42 Q 460 48 830 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP TABLE: readLock() vs tryOptimisticRead() -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="190" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="44" y="64" width="832" height="30" rx="6" fill="#121212" stroke="#868e96" stroke-width="1.2" />
+    <line x1="205" y1="64" x2="205" y2="236" stroke="#495057" stroke-width="1.2" />
+    <line x1="540" y1="64" x2="540" y2="236" stroke="#495057" stroke-width="1.2" />
+    <line x1="44" y1="126" x2="876" y2="126" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="162" x2="876" y2="162" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="198" x2="876" y2="198" stroke="#2b2b30" stroke-width="1" />
+  </g>
+
+  <text x="125" y="84" text-anchor="middle" fill="#ffec99" class="hand" font-size="13" font-weight="700">Property</text>
+  <text x="372" y="84" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">`readLock()` (Pessimistic)</text>
+  <text x="708" y="84" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">`tryOptimisticRead()` (Optimistic)</text>
+
+  <text x="54" y="114" fill="#ffec99" class="hand" font-size="11.5" font-weight="700">Locking &amp; Cost</text>
+  <text x="215" y="114" fill="#dee2e6" class="hand" font-size="11">Real shared lock (updates atomic reader count)</text>
+  <text x="550" y="114" fill="#b2f2bb" class="hand" font-size="11">NO lock taken — just reads a volatile `long` stamp</text>
+
+  <text x="54" y="150" fill="#ffec99" class="hand" font-size="11.5" font-weight="700">Blocks Writers?</text>
+  <text x="215" y="150" fill="#ffa8a8" class="hand" font-size="11">YES — writers wait until readers unlock</text>
+  <text x="550" y="150" fill="#b2f2bb" class="hand" font-size="11">NO — writers proceed immediately (zero starvation)</text>
+
+  <text x="54" y="186" fill="#ffec99" class="hand" font-size="11.5" font-weight="700">Consistency Guarantee</text>
+  <text x="215" y="186" fill="#dee2e6" class="hand" font-size="11">Guaranteed valid until `unlockRead(stamp)`</text>
+  <text x="550" y="186" fill="#ffec99" class="hand" font-size="11">Must check `lock.validate(stamp)` after reading!</text>
+
+  <text x="54" y="222" fill="#ffec99" class="hand" font-size="11.5" font-weight="700">Best Use Case</text>
+  <text x="215" y="222" fill="#dee2e6" class="hand" font-size="11">Frequent writes OR costly/side-effectful reads</text>
+  <text x="550" y="222" fill="#b2f2bb" class="hand" font-size="11">Reads &gt;&gt; writes and fast cheap retry with fallback</text>
+
+  <!-- MIDDLE: ANIMATED VERSION / STAMP ANALOGY -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="256" width="860" height="228" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="48" y="294" width="380" height="176" rx="9" fill="#121212" stroke="#a5d8ff" stroke-width="1.4" />
+    <rect x="444" y="294" width="428" height="176" rx="9" fill="#121212" stroke="#868e96" stroke-width="1.4" />
+  </g>
+  <text x="460" y="280" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">Animated Trace: Database Version == StampedLock `stamp`</text>
+
+  <!-- DB Table snapshot changing over steps -->
+  <text x="238" y="318" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Shared Table / State (`Id 121`)</text>
+  <text x="64" y="346" fill="#adb5bd" class="mono" font-size="11.5">Id  | Name | Type       | Version (Stamp)</text>
+  <line x1="60" y1="354" x2="412" y2="354" stroke="#495057" stroke-width="1" />
+
+  <text class="s1 mono" x="64" y="378" fill="#ffffff" font-size="12">121 | SJ   | Student    | 1</text>
+  <text class="s2 mono" x="64" y="378" fill="#b2f2bb" font-size="12" font-weight="700">121 | SJ   | ex-Student | 2  (BUMPED!)</text>
+  <text class="s3 mono" x="64" y="378" fill="#ffa8a8" font-size="12" font-weight="700">121 | SJ   | ex-Student | 2  (!= T1's 1)</text>
+  <text x="64" y="406" fill="#adb5bd" class="mono" font-size="12">456 | Ram  | Student    | 1</text>
+  <text x="64" y="448" fill="#ffec99" class="hand" font-size="11.5">Any write increments Version/Stamp immediately.</text>
+
+  <!-- Animated Step Explanation Box -->
+  <g class="s1">
+    <g filter="url(#sketch)"><rect x="456" y="306" width="404" height="152" rx="8" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.5" /></g>
+    <text x="658" y="332" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">t = 0..1: Both Read Without Any Lock</text>
+    <text x="474" y="362" fill="#dee2e6" class="hand" font-size="12">- `T1` calls `tryOptimisticRead()` -&gt; `stamp = 1`</text>
+    <text x="474" y="386" fill="#dee2e6" class="hand" font-size="12">- `T2` calls `tryOptimisticRead()` -&gt; `stamp = 1`</text>
+    <text x="474" y="410" fill="#ffec99" class="hand" font-size="12">- T1 plans `"Teacher"`, T2 plans `"ex-Student"`.</text>
+    <text x="474" y="438" fill="#b2f2bb" class="hand" font-size="12">Neither thread blocked the other!</text>
+  </g>
+
+  <g class="s2">
+    <g filter="url(#sketch)"><rect x="456" y="306" width="404" height="152" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.5" /></g>
+    <text x="658" y="332" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">t = 2: `T2` Validates / Commits First ✓</text>
+    <text x="474" y="362" fill="#dee2e6" class="hand" font-size="12">- Check: "Is current Version still `1`?" -&gt; YES!</text>
+    <text x="474" y="388" fill="#b2f2bb" class="mono" font-size="12">- T2 writes `"ex-Student"`, bumps Version 1 -&gt; 2</text>
+    <text x="474" y="422" fill="#ffec99" class="hand" font-size="12">- T1 still holds stale local stamp `1`!</text>
+  </g>
+
+  <g class="s3">
+    <g filter="url(#sketch)"><rect x="456" y="306" width="404" height="152" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.5" /></g>
+    <text x="658" y="332" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">t = 3: `T1` Checks `validate(1)` -&gt; FALSE! ✕</text>
+    <text x="474" y="362" fill="#dee2e6" class="hand" font-size="12">- Current stamp is `2`, NOT `1` -&gt; write happened!</text>
+    <text x="474" y="388" fill="#ffa8a8" class="hand" font-size="12">- T1 discards stale copy (never silently overwrites).</text>
+    <text x="474" y="418" fill="#b2f2bb" class="hand" font-size="12">- Fallback: acquire `readLock()` for fresh snapshot!</text>
+  </g>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="494" width="860" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="512" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">16s LOOP:  t=0-1 (Both peek at stamp=1) -&gt; t=2 (T2 commits, stamp=2) -&gt; t=3 (T1 validate(1)==false -&gt; fallback readLock)</text>
+  <rect x="32" y="522" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="522" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

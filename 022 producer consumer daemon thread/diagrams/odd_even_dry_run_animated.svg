@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="47" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 20s animated dry run for Alternating Odd (T1) and Even (T2) Printer (1..10):
+         Step cycles show T1 (oddTurn=true) vs T2 (oddTurn=false) alternating cleanly
+      */
+      @keyframes t1Run { 0%, 9%, 20%, 29%, 40%, 49%, 60%, 69%, 80%, 89% { opacity: 1; } 10%, 19%, 30%, 39%, 50%, 59%, 70%, 79%, 90%, 99% { opacity: 0.25; } 100% { opacity: 1; } }
+      @keyframes t2Run { 0%, 9%, 20%, 29%, 40%, 49%, 60%, 69%, 80%, 89% { opacity: 0.25; } 10%, 19%, 30%, 39%, 50%, 59%, 70%, 79%, 90%, 99% { opacity: 1; } 100% { opacity: 0.25; } }
+
+      @keyframes c1  { 0%, 2%   { opacity: 0; } 5%, 98%  { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c2  { 0%, 10%  { opacity: 0; } 13%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c3  { 0%, 20%  { opacity: 0; } 23%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c4  { 0%, 30%  { opacity: 0; } 33%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c5  { 0%, 40%  { opacity: 0; } 43%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c6  { 0%, 50%  { opacity: 0; } 53%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c7  { 0%, 60%  { opacity: 0; } 63%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c8  { 0%, 70%  { opacity: 0; } 73%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c9  { 0%, 80%  { opacity: 0; } 83%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c10 { 0%, 90%  { opacity: 0; } 93%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .t1   { animation: t1Run 20s infinite; }
+      .t2   { animation: t2Run 20s infinite; }
+      .l1   { animation: c1  20s infinite; } .l2  { animation: c2  20s infinite; }
+      .l3   { animation: c3  20s infinite; } .l4  { animation: c4  20s infinite; }
+      .l5   { animation: c5  20s infinite; } .l6  { animation: c6  20s infinite; }
+      .l7   { animation: c7  20s infinite; } .l8  { animation: c8  20s infinite; }
+      .l9   { animation: c9  20s infinite; } .l10 { animation: c10 20s infinite; }
+      .pbar { animation: prog 20s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="500" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated Dry Run: Alternating Odd &amp; Even Printer (`T1` &amp; `T2`)</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="t1 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">Odd Turn (`oddTurn == true`): `T1` prints odd `i` -&gt; `i++` -&gt; sets `oddTurn = false` -&gt; `notify()`</text>
+  <text class="t2 hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">Even Turn (`oddTurn == false`): `T2` prints even `i` -&gt; `i++` -&gt; sets `oddTurn = true` -&gt; `notify()`</text>
+
+  <!-- LEFT: T1 & T2 -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="230" height="154" rx="11" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="30" y="268" width="230" height="154" rx="11" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+  </g>
+  <text x="145" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14.5" font-weight="700">Thread `T1` (Odd x5)</text>
+  <text x="145" y="146" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11.5">while (!oddTurn) wait();</text>
+  <g class="t1">
+    <text x="145" y="182" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">● RUNNING `printOdd()`</text>
+    <text x="145" y="206" text-anchor="middle" fill="#ffec99" class="mono" font-size="11.5">prints i, oddTurn=false</text>
+  </g>
+  <g class="t2">
+    <text x="145" y="234" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12.5">⏸ WAITING for oddTurn</text>
+  </g>
+
+  <text x="145" y="292" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14.5" font-weight="700">Thread `T2` (Even x5)</text>
+  <text x="145" y="316" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11.5">while (oddTurn) wait();</text>
+  <g class="t2">
+    <text x="145" y="352" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">● RUNNING `printEven()`</text>
+    <text x="145" y="376" text-anchor="middle" fill="#ffec99" class="mono" font-size="11.5">prints i, oddTurn=true</text>
+  </g>
+  <g class="t1">
+    <text x="145" y="404" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12.5">⏸ WAITING for !oddTurn</text>
+  </g>
+
+  <!-- MIDDLE: SHARED RESOURCE STATE -->
+  <g filter="url(#sketch)">
+    <rect x="278" y="98" width="320" height="324" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="296" y="136" width="284" height="106" rx="8" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.5" />
+    <rect x="296" y="256" width="284" height="148" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.4" />
+  </g>
+  <text x="438" y="122" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">SharedResource (`this` Lock)</text>
+
+  <text x="438" y="160" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5">Shared Fields:</text>
+  <text x="438" y="186" text-anchor="middle" fill="#ffec99" class="mono" font-size="13" font-weight="700">int i: 1 -&gt; 2 -&gt; ... -&gt; 10</text>
+  <text class="t1 mono" x="438" y="216" text-anchor="middle" fill="#a5d8ff" font-size="12.5" font-weight="700">oddTurn = true   (T1's turn)</text>
+  <text class="t2 mono" x="438" y="216" text-anchor="middle" fill="#b2f2bb" font-size="12.5" font-weight="700">oddTurn = false  (T2's turn)</text>
+
+  <text x="438" y="282" text-anchor="middle" fill="#ffec99" class="hand" font-size="13" font-weight="700">Even If T2 Starts First at t=0:</text>
+  <text x="312" y="308" fill="#dee2e6" class="hand" font-size="11.5">1. `oddTurn` starts as `true`.</text>
+  <text x="312" y="330" fill="#dee2e6" class="hand" font-size="11.5">2. `while (oddTurn)` sees true -&gt; T2 waits</text>
+  <text x="326" y="348" fill="#adb5bd" class="hand" font-size="11.5">and releases `SharedResource` lock!</text>
+  <text x="312" y="372" fill="#b2f2bb" class="hand" font-size="11.5">3. T1 acquires lock, prints `1`, flips flag,</text>
+  <text x="326" y="390" fill="#b2f2bb" class="hand" font-size="11.5">calls `notify()` -&gt; wakes T2 for `2`!</text>
+
+  <!-- RIGHT: LIVE OUTPUT (1..10) -->
+  <g filter="url(#sketch)">
+    <rect x="616" y="98" width="274" height="324" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <line x1="622" y1="130" x2="884" y2="130" stroke="#495057" stroke-width="1.4" />
+  </g>
+  <text x="753" y="120" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">Strict Alternating Output (1..10)</text>
+
+  <text class="l1  mono" x="640" y="156" fill="#a5d8ff" font-size="12.5">1  printed by T1</text>
+  <text class="l2  mono" x="640" y="182" fill="#b2f2bb" font-size="12.5">2  printed by T2</text>
+  <text class="l3  mono" x="640" y="208" fill="#a5d8ff" font-size="12.5">3  printed by T1</text>
+  <text class="l4  mono" x="640" y="234" fill="#b2f2bb" font-size="12.5">4  printed by T2</text>
+  <text class="l5  mono" x="640" y="260" fill="#a5d8ff" font-size="12.5">5  printed by T1</text>
+  <text class="l6  mono" x="640" y="286" fill="#b2f2bb" font-size="12.5">6  printed by T2</text>
+  <text class="l7  mono" x="640" y="312" fill="#a5d8ff" font-size="12.5">7  printed by T1</text>
+  <text class="l8  mono" x="640" y="338" fill="#b2f2bb" font-size="12.5">8  printed by T2</text>
+  <text class="l9  mono" x="640" y="364" fill="#a5d8ff" font-size="12.5">9  printed by T1</text>
+  <text class="l10 mono" x="640" y="390" fill="#b2f2bb" font-size="12.5">10 printed by T2  (t1/t2 join)</text>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="438" width="860" height="46" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="457" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">20s LOOP:  1 (T1) -&gt; 2 (T2) -&gt; 3 (T1) -&gt; 4 (T2) -&gt; ... -&gt; 9 (T1) -&gt; 10 (T2)  | Deterministic regardless of OS scheduling!</text>
+  <rect x="32" y="468" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="468" width="0" height="6" rx="3" fill="#a5d8ff" />
+</svg>

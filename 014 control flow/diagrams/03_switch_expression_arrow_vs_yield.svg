@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="43" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="460" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Modern Java `switch` Expressions (Java 14+): `-&gt;` Arrow vs `yield`</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- LEFT: case N -> Syntax -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="58" width="420" height="252" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="46" y="92" width="388" height="148" rx="8" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.4" />
+  </g>
+  <text x="240" y="82" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="15" font-weight="700">1. Arrow Label (`case N -&gt; value;`)</text>
+
+  <text x="60" y="116" fill="#ffec99" class="mono" font-size="12">String out = switch (val) {</text>
+  <text x="72" y="140" fill="#ffffff" class="mono" font-size="12">case 1  -&gt; "One";</text>
+  <text x="72" y="162" fill="#ffffff" class="mono" font-size="12">case 2  -&gt; "Two";</text>
+  <text x="72" y="184" fill="#b2f2bb" class="mono" font-size="12">default -&gt; "None";</text>
+  <text x="60" y="206" fill="#ffec99" class="mono" font-size="12">};  // Note trailing semicolon!</text>
+  <text x="60" y="228" fill="#adb5bd" class="hand" font-size="11.5">System.out.println(out);  // Prints "One"</text>
+
+  <text x="50" y="264" fill="#b2f2bb" class="hand" font-size="12.5">- Returns right-hand value directly (NO `break` needed)</text>
+  <text x="50" y="286" fill="#dee2e6" class="hand" font-size="12.5">- Zero fall-through; cannot write `return` inside switch</text>
+
+  <!-- RIGHT: yield Statement -->
+  <g filter="url(#sketch)">
+    <rect x="470" y="58" width="420" height="252" rx="12" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="486" y="92" width="388" height="148" rx="8" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.4" />
+  </g>
+  <text x="680" y="82" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="15" font-weight="700">2. Multi-Statement Block (`yield`)</text>
+
+  <text x="500" y="114" fill="#ffec99" class="mono" font-size="12">String out = switch (val) {</text>
+  <text x="512" y="136" fill="#ffffff" class="mono" font-size="11.5">case 1 -&gt; {</text>
+  <text x="526" y="156" fill="#adb5bd" class="mono" font-size="11">// custom logic before returning</text>
+  <text x="526" y="176" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">yield "One";</text>
+  <text x="512" y="196" fill="#ffffff" class="mono" font-size="11.5">}</text>
+  <text x="512" y="218" fill="#dee2e6" class="mono" font-size="11.5">default -&gt; "None"; // 1 expr =&gt; direct</text>
+  <text x="500" y="234" fill="#ffec99" class="mono" font-size="12">};</text>
+
+  <text x="490" y="264" fill="#ffec99" class="hand" font-size="12.5">- Use `{ ... yield value; }` whenever a branch needs</text>
+  <text x="502" y="286" fill="#dee2e6" class="hand" font-size="12.5">multiple statements before producing its result.</text>
+
+  <!-- BOTTOM: 2 CRITICAL CONSTRAINTS -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="324" width="860" height="118" rx="12" fill="#18181b" stroke="#ffa8a8" stroke-width="1.8" />
+    <rect x="48" y="362" width="400" height="66" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.4" />
+    <rect x="472" y="362" width="400" height="66" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.4" />
+  </g>
+  <text x="460" y="348" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14.5" font-weight="700">Key Rules for `switch` Expressions</text>
+
+  <text x="248" y="386" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">1. Must Be Exhaustive!</text>
+  <text x="248" y="408" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Missing `default` on `int` -&gt; compile error:</text>
+  <text x="248" y="422" text-anchor="middle" fill="#ffc9c9" class="mono" font-size="10.5">does not cover all possible input values</text>
+
+  <text x="672" y="386" text-anchor="middle" fill="#ffec99" class="hand" font-size="13" font-weight="700">2. Comma-Grouped Cases Work Here Too</text>
+  <text x="672" y="408" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">case "January", "February", "March" -&gt; "Q1";</text>
+  <text x="672" y="422" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">Also forbidden: `return "One";` inside expression</text>
+</svg>

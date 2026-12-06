@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="29" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s loop:
+         0-50%  : Scenario A (a=1, b=2, missing break in case 3 -> prints "a+b is 3" + falls into case 4; default at top is skipped because case 3 matched!)
+         50-100%: Scenario B (a=1, b=9 -> scans ALL cases top-to-bottom -> no match -> runs default BEFORE case 2 -> prints 10 -> falls into case 2 -> prints "a+b is 2" -> break stops!)
+      */
+      @keyframes scA { 0%, 47% { opacity: 1; } 50%, 97% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes scB { 0%, 47% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .modeA { animation: scA 16s infinite; }
+      .modeB { animation: scB 16s infinite; }
+      .pbar  { animation: prog 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="510" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated `switch` Trace: Fall-Through &amp; `default` Placement Rules</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="modeA hand" x="460" y="75" text-anchor="middle" fill="#ffec99" font-size="13.5" font-weight="700">Case A (a=1, b=2 -> sum=3): Cases checked FIRST -&gt; case 3 matches -&gt; NO break -&gt; falls through into case 4!</text>
+  <text class="modeB hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13.5" font-weight="700">Case B (a=1, b=9 -> sum=10): No case matches -&gt; jumps to `default` (no break!) -&gt; falls DOWN into `case 2`!</text>
+
+  <!-- LEFT: SWITCH CODE WITH default IN MIDDLE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="420" height="242" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="46" y="132" width="388" height="196" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.3" />
+  </g>
+  <text x="240" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14.5" font-weight="700">Code Being Traced (`default` before `case 2`)</text>
+
+  <text x="60" y="154" fill="#ffec99" class="mono" font-size="12">switch (a + b) {</text>
+  <text x="72" y="176" fill="#dee2e6" class="mono" font-size="11.5">case 1: sout("a+b is 1"); break;</text>
+  <text x="72" y="200" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">default: sout(a + b);  // NO break here!</text>
+  <text x="72" y="224" fill="#b2f2bb" class="mono" font-size="11.5">case 2: sout("a+b is 2"); break;</text>
+  <text x="72" y="248" fill="#ffec99" class="mono" font-size="11.5">case 3: sout("a+b is 3"); // NO break!</text>
+  <text x="72" y="272" fill="#ffec99" class="mono" font-size="11.5">case 4: sout("a+b is 4");</text>
+  <text x="60" y="294" fill="#ffec99" class="mono" font-size="12">}</text>
+  <text x="240" y="318" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">JVM ALWAYS evaluates case labels top-down before default</text>
+
+  <!-- RIGHT: LIVE TRACE OUTPUT -->
+  <g filter="url(#sketch)">
+    <rect x="468" y="98" width="422" height="242" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+  </g>
+  <text x="679" y="122" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">Live Execution &amp; Console Output</text>
+
+  <g class="modeA">
+    <g filter="url(#sketch)">
+      <rect x="486" y="138" width="386" height="96" rx="8" fill="url(#hatchGold)" stroke="#ffec99" stroke-width="1.5" />
+      <rect x="486" y="244" width="386" height="82" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.5" />
+    </g>
+    <text x="502" y="162" fill="#ffec99" class="hand" font-size="13" font-weight="700">1. Search order: case 1 -&gt; 2 -&gt; 3 (MATCH!)</text>
+    <text x="502" y="186" fill="#dee2e6" class="hand" font-size="12">2. `default` was skipped during search.</text>
+    <text x="502" y="210" fill="#ffa8a8" class="hand" font-size="12">3. `case 3` lacks `break;` -&gt; falls into `case 4`!</text>
+
+    <text x="502" y="268" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Console Output:</text>
+    <text x="502" y="292" fill="#ffffff" class="mono" font-size="12.5">a+b is 3</text>
+    <text x="502" y="312" fill="#ffffff" class="mono" font-size="12.5">a+b is 4</text>
+  </g>
+
+  <g class="modeB">
+    <g filter="url(#sketch)">
+      <rect x="486" y="138" width="386" height="96" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.5" />
+      <rect x="486" y="244" width="386" height="82" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.5" />
+    </g>
+    <text x="502" y="162" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">1. Cases 1, 2, 3, 4 checked -&gt; ALL fail (10)</text>
+    <text x="502" y="186" fill="#dee2e6" class="hand" font-size="12">2. Jumps to `default` (prints `10`).</text>
+    <text x="502" y="210" fill="#ffa8a8" class="hand" font-size="12">3. `default` NOT last &amp; lacks `break;` -&gt; enters `case 2`!</text>
+
+    <text x="502" y="268" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Console Output:</text>
+    <text x="502" y="292" fill="#ffffff" class="mono" font-size="12.5">10</text>
+    <text x="502" y="312" fill="#ffffff" class="mono" font-size="12.5">a+b is 2   (stops at case 2's break!)</text>
+  </g>
+
+  <!-- BOTTOM REFERENCE: 10 TYPES & CONSTANT RULE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="352" width="860" height="92" rx="11" fill="#18181b" stroke="#b2f2bb" stroke-width="1.6" />
+  </g>
+  <text x="460" y="374" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">Switch Rules &amp; 10 Supported Data Types</text>
+  <text x="50" y="398" fill="#dee2e6" class="hand" font-size="12"><tspan fill="#ffec99" font-weight="700">10 Allowed Types:</tspan> 4 Primitives (<tspan class="mono" fill="#ffffff">byte, short, char, int</tspan>) + 4 Wrappers (<tspan class="mono" fill="#ffffff">Byte, Short, Character, Integer</tspan>) + <tspan class="mono" fill="#ffffff">enum</tspan> + <tspan class="mono" fill="#ffffff">String</tspan></text>
+  <text x="50" y="424" fill="#dee2e6" class="hand" font-size="12"><tspan fill="#ffa8a8" font-weight="700">Mandatory Rules:</tspan> Case labels must be literals or <tspan class="mono" fill="#ffffff">final</tspan> constants; no duplicate labels; <tspan class="mono" fill="#ffa8a8">float/double/long/boolean</tspan> not allowed.</text>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="454" width="860" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="472" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">16s LOOP:  0-8s: sum=3 Fall-Through (`case 3` -&gt; `case 4`)  &lt;-&gt;  8-16s: sum=10 Unmatched (`default` at top -&gt; `case 2`)</text>
+  <rect x="32" y="482" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="482" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

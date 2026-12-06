@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="31" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s loop comparing safe Point.distanceFromOrigin() (0-8s) vs buggy speculative-write rollback (8-16s) */
+      @keyframes phSafe { 0%, 48% { opacity: 1; } 50%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes phRace { 0%, 48% { opacity: 0; } 50%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes sub1 { 0%, 23%, 50%, 73% { opacity: 1; } 25%, 48%, 75%, 99% { opacity: 0.35; } 100% { opacity: 1; } }
+      @keyframes sub2 { 25%, 48%, 75%, 99% { opacity: 1; } 0%, 23%, 50%, 73% { opacity: 0.35; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .safe { animation: phSafe 16s infinite; }
+      .race { animation: phRace 16s infinite; }
+      .stA  { animation: sub1 16s infinite; }
+      .stB  { animation: sub2 16s infinite; }
+      .pbar { animation: prog 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="480" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated: Safe `Point` Optimistic Read vs Unsafe Speculative Write Rollback</text>
+  <path filter="url(#sketch)" d="M 80 42 Q 460 48 840 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="safe hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">Safe Pattern (`Point.distanceFromOrigin()`): Reads into LOCAL vars -&gt; `validate()` -&gt; `readLock()` fallback!</text>
+  <text class="race hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13.5" font-weight="700">Anti-Pattern (`a = 11` inside optimistic read): Mutates SHARED field -&gt; unguarded data race on `a`!</text>
+
+  <!-- MODE 1: SAFE POINT -->
+  <g class="safe">
+    <g filter="url(#sketch)">
+      <rect x="30" y="98" width="420" height="304" rx="12" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+      <rect x="470" y="98" width="420" height="304" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    </g>
+    <text x="240" y="124" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="15" font-weight="700">1. Correct Multi-Field Read (`Point`)</text>
+    <text x="48" y="156" fill="#ffec99" class="mono" font-size="11.5">long stamp = lock.tryOptimisticRead();</text>
+    <text x="48" y="180" fill="#ffffff" class="mono" font-size="11.5">double curX = x, curY = y; // LOCAL copies only</text>
+    <text x="48" y="210" fill="#a5d8ff" class="mono" font-size="11.5">if (!lock.validate(stamp)) {</text>
+    <text x="64" y="232" fill="#dee2e6" class="mono" font-size="11.5">stamp = lock.readLock(); // Fallback lock</text>
+    <text x="64" y="254" fill="#dee2e6" class="mono" font-size="11.5">try { curX = x; curY = y; }</text>
+    <text x="64" y="276" fill="#dee2e6" class="mono" font-size="11.5">finally { lock.unlockRead(stamp); }</text>
+    <text x="48" y="298" fill="#a5d8ff" class="mono" font-size="11.5">}</text>
+    <text x="48" y="330" fill="#b2f2bb" class="mono" font-size="11.5">return Math.sqrt(curX*curX + curY*curY);</text>
+    <text x="240" y="376" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11.5">No CAS-loop livelock; readLock() guarantees consistent (x, y)</text>
+
+    <text x="680" y="124" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="15" font-weight="700">Execution Paths</text>
+    <g class="stA">
+      <g filter="url(#sketch)"><rect x="490" y="144" width="380" height="108" rx="8" fill="#121212" stroke="#b2f2bb" stroke-width="1.6" /></g>
+      <text x="680" y="170" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">Fast Path (99.9%): No concurrent `move()`</text>
+      <text x="506" y="198" fill="#dee2e6" class="hand" font-size="12">- `validate(stamp)` returns `true`</text>
+      <text x="506" y="222" fill="#b2f2bb" class="hand" font-size="12">- Zero locks taken! Both `curX, curY` consistent.</text>
+    </g>
+    <g class="stB">
+      <g filter="url(#sketch)"><rect x="490" y="270" width="380" height="114" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.6" /></g>
+      <text x="680" y="296" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">Contended Fallback: `move()` ran mid-read</text>
+      <text x="506" y="324" fill="#dee2e6" class="hand" font-size="12">- `curX` might be old while `curY` is new (torn read!)</text>
+      <text x="506" y="348" fill="#ffec99" class="hand" font-size="12">- `validate(stamp)` is `false` -&gt; re-reads under `readLock()`!</text>
+    </g>
+  </g>
+
+  <!-- MODE 2: ROLLBACK ANTI-PATTERN -->
+  <g class="race">
+    <g filter="url(#sketch)">
+      <rect x="30" y="98" width="420" height="304" rx="12" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+      <rect x="470" y="98" width="420" height="304" rx="12" fill="#18181b" stroke="#ffa8a8" stroke-width="1.8" />
+    </g>
+    <text x="240" y="124" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="15" font-weight="700">2. Buggy Speculative Write + Rollback</text>
+    <text x="48" y="158" fill="#ffec99" class="mono" font-size="11.5">long stamp = lock.tryOptimisticRead();</text>
+    <text x="48" y="184" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">a = 11;   // DANGER: writing shared field unlocked!</text>
+    <text x="48" y="208" fill="#dee2e6" class="mono" font-size="11.5">Thread.sleep(6000);</text>
+    <text x="48" y="238" fill="#a5d8ff" class="mono" font-size="11.5">if (lock.validate(stamp)) { ... }</text>
+    <text x="48" y="262" fill="#ffa8a8" class="mono" font-size="11.5">else { a = 10; } // Rollback ALSO races writer!</text>
+    <text x="48" y="310" fill="#ffec99" class="hand" font-size="12.5">Meanwhile `th2` (`consumer()`) calls `writeLock()`:</text>
+    <text x="48" y="334" fill="#dee2e6" class="mono" font-size="11.5">a = 9; lock.unlockWrite(stamp);</text>
+    <text x="240" y="376" text-anchor="middle" fill="#ffc9c9" class="hand" font-size="11.5">Writer never waits for optimistic reader (`th1`)!</text>
+
+    <text x="680" y="124" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="15" font-weight="700">What Goes Wrong During 6s Sleep</text>
+    <g class="stA">
+      <g filter="url(#sketch)"><rect x="490" y="144" width="380" height="108" rx="8" fill="#121212" stroke="#ffec99" stroke-width="1.6" /></g>
+      <text x="680" y="170" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">t = 0..2s: Writer `th2` Enters Unblocked</text>
+      <text x="506" y="198" fill="#dee2e6" class="hand" font-size="12">- `th1` set `a = 11` with NO lock held.</text>
+      <text x="506" y="222" fill="#ffa8a8" class="hand" font-size="12">- `th2` gets `writeLock()`, sets `a = 9` -&gt; stamp bumps!</text>
+    </g>
+    <g class="stB">
+      <g filter="url(#sketch)"><rect x="490" y="270" width="380" height="114" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.6" /></g>
+      <text x="680" y="296" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13.5" font-weight="700">t = 6s: `validate(stamp)` = FALSE -&gt; Race!</text>
+      <text x="506" y="324" fill="#dee2e6" class="hand" font-size="12">- `th1` executes rollback `a = 10`, CLOBBERING `a = 9`!</text>
+      <text x="506" y="348" fill="#b2f2bb" class="hand" font-size="12">- Fix: Only READ shared state in optimistic blocks!</text>
+    </g>
+  </g>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="416" width="860" height="44" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="435" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">16s LOOP:  0-8s: Safe Local-Copy `Point` + `readLock()` Fallback  &lt;-&gt;  8-16s: Unsafe Shared Write `a=11` Rollback Race</text>
+  <rect x="32" y="446" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="446" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="53" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 18s dry run of ReentrantLock + Condition await()/signal():
+         0-25%  (Step 1): T0 acquires lock, sees isAvailable=false -> sets true, signals, unlocks!
+         25-50% (Step 2): T0 loops to i=1 -> isAvailable==true -> prints waiting -> condition.await() RELEASES lock!
+         50-75% (Step 3): T1 wakes from 1s sleep, acquires lock, consumes #1 (isAvailable=false), signal() wakes T0, unlocks!
+         75-100%(Step 4): T0 resumes after await(), unlocks -> T1 runs 2nd consume() and finishes!
+      */
+      @keyframes st1 { 0%, 24% { opacity: 1; } 26%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes st2 { 0%, 24% { opacity: 0; } 26%, 49% { opacity: 1; } 51%, 100% { opacity: 0; } }
+      @keyframes st3 { 0%, 49% { opacity: 0; } 51%, 74% { opacity: 1; } 76%, 100% { opacity: 0; } }
+      @keyframes st4 { 0%, 74% { opacity: 0; } 76%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes c1 { 0%, 4%  { opacity: 0; } 7%, 98%  { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c2 { 0%, 14% { opacity: 0; } 17%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c3 { 0%, 26% { opacity: 0; } 29%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c4 { 0%, 35% { opacity: 0; } 38%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c5 { 0%, 51% { opacity: 0; } 54%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c6 { 0%, 62% { opacity: 0; } 65%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c7 { 0%, 76% { opacity: 0; } 79%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c8 { 0%, 84% { opacity: 0; } 87%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c9 { 0%, 91% { opacity: 0; } 94%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .p1 { animation: st1 18s infinite; } .p2 { animation: st2 18s infinite; }
+      .p3 { animation: st3 18s infinite; } .p4 { animation: st4 18s infinite; }
+      .l1 { animation: c1 18s infinite; } .l2 { animation: c2 18s infinite; }
+      .l3 { animation: c3 18s infinite; } .l4 { animation: c4 18s infinite; }
+      .l5 { animation: c5 18s infinite; } .l6 { animation: c6 18s infinite; }
+      .l7 { animation: c7 18s infinite; } .l8 { animation: c8 18s infinite; }
+      .l9 { animation: c9 18s infinite; }
+      .pbar { animation: prog 18s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="530" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated Dry Run: Intra-Thread `Condition` (`await()` &amp; `signal()`)</text>
+  <path filter="url(#sketch)" d="M 100 42 Q 460 48 820 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="p1 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13" font-weight="700">Step 1: `Thread-0` produces #1 -&gt; sets `isAvailable = true`, calls `signal()`, releases lock</text>
+  <text class="p2 hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">Step 2: `Thread-0` enters #2 -&gt; sees `isAvailable == true` -&gt; `condition.await()` RELEASES lock &amp; waits!</text>
+  <text class="p3 hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Step 3: `Thread-1` enters `consume()` -&gt; sets `isAvailable = false`, calls `condition.signal()` -&gt; wakes T0!</text>
+  <text class="p4 hand" x="460" y="75" text-anchor="middle" fill="#ffec99" font-size="13" font-weight="700">Step 4: `Thread-0` finishes #2 &amp; unlocks -&gt; `Thread-1` enters 2nd `consume()` &amp; completes!</text>
+
+  <!-- LEFT: MONITOR vs CONDITION TABLE + LIVE STATE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="530" height="110" rx="10" fill="#18181b" stroke="#ffec99" stroke-width="1.6" />
+    <rect x="46" y="130" width="498" height="66" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.2" />
+    <line x1="295" y1="130" x2="295" y2="196" stroke="#495057" stroke-width="1.2" />
+
+    <rect x="30" y="220" width="530" height="222" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="48" y="254" width="494" height="174" rx="8" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.4" />
+  </g>
+
+  <text x="295" y="120" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">Communication API Mapping: Monitor vs Explicit `Lock`</text>
+  <text x="170" y="152" text-anchor="middle" fill="#adb5bd" class="hand" font-size="12" font-weight="700">`synchronized` (Intrinsic Monitor)</text>
+  <text x="420" y="152" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">`ReentrantLock` (`lock.newCondition()`)</text>
+  <text x="170" y="178" text-anchor="middle" fill="#dee2e6" class="mono" font-size="12">wait()   /   notify()</text>
+  <text x="420" y="178" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="12">condition.await()  /  condition.signal()</text>
+
+  <text x="295" y="242" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Live Lock, Condition &amp; Flag State (`i = 0..1`)</text>
+
+  <g class="p1">
+    <text x="70" y="286" fill="#a5d8ff" class="mono" font-size="12.5" font-weight="700">Owner: Thread-0  |  isAvailable: false -&gt; true</text>
+    <text x="70" y="320" fill="#dee2e6" class="hand" font-size="12.5">1. T0 sets `isAvailable = true`, calls `signal()` (no waiter yet).</text>
+    <text x="70" y="348" fill="#dee2e6" class="hand" font-size="12.5">2. T1 still inside initial `Thread.sleep(1000)`.</text>
+    <text x="70" y="382" fill="#b2f2bb" class="hand" font-size="12.5">T0 releases lock cleanly.</text>
+  </g>
+  <g class="p2">
+    <text x="70" y="286" fill="#ffa8a8" class="mono" font-size="12.5" font-weight="700">Owner: null (await() freed lock!) | Waiting: [T0]</text>
+    <text x="70" y="320" fill="#ffa8a8" class="hand" font-size="12.5">1. T0 starts #2: `isAvailable` is STILL `true`!</text>
+    <text x="70" y="348" fill="#ffa8a8" class="hand" font-size="12.5">2. T0 calls `condition.await()` -&gt; parks &amp; unlocks `lock`.</text>
+    <text x="70" y="382" fill="#adb5bd" class="hand" font-size="12.5">Note: Always use `while` loop if &gt;1 producer/consumer exists!</text>
+  </g>
+  <g class="p3">
+    <text x="70" y="286" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">Owner: Thread-1 | isAvailable: true -&gt; false | signal()</text>
+    <text x="70" y="320" fill="#b2f2bb" class="hand" font-size="12.5">1. T1 acquires `lock`, consumes item (`isAvailable = false`).</text>
+    <text x="70" y="348" fill="#ffec99" class="hand" font-size="12.5">2. T1 calls `condition.signal()` (wakes T0, does NOT wait!).</text>
+    <text x="70" y="382" fill="#b2f2bb" class="hand" font-size="12.5">3. T1 unlocks in `finally`.</text>
+  </g>
+  <g class="p4">
+    <text x="70" y="286" fill="#ffec99" class="mono" font-size="12.5" font-weight="700">T0 finishes #2 -&gt; T1 finishes #2 -&gt; DONE!</text>
+    <text x="70" y="320" fill="#dee2e6" class="hand" font-size="12.5">1. T0 re-acquires `lock` after `await()`, unlocks cleanly.</text>
+    <text x="70" y="348" fill="#b2f2bb" class="hand" font-size="12.5">2. T1 enters 2nd `consume()`, consumes #2, unlocks!</text>
+    <text x="70" y="382" fill="#ffec99" class="hand" font-size="12.5">Benefit: Multiple named Conditions possible on 1 Lock!</text>
+  </g>
+
+  <!-- RIGHT: LIVE 9-LINE CONSOLE -->
+  <g filter="url(#sketch)">
+    <rect x="578" y="98" width="312" height="344" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <line x1="584" y1="130" x2="884" y2="130" stroke="#495057" stroke-width="1.4" />
+  </g>
+  <text x="734" y="120" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">Live Console Output (2 Cycles)</text>
+
+  <text class="l1 mono" x="592" y="156" fill="#a5d8ff" font-size="10.2">Produce Lock acquired by: Thread-0</text>
+  <text class="l2 mono" x="592" y="182" fill="#a5d8ff" font-size="10.2">Produce Lock release by: Thread-0</text>
+  <text class="l3 mono" x="592" y="208" fill="#a5d8ff" font-size="10.2">Produce Lock acquired by: Thread-0</text>
+  <text class="l4 mono" x="592" y="234" fill="#ffa8a8" font-size="10.2" font-weight="700">Produce thread is waiting: Thread-0</text>
+  <text class="l5 mono" x="592" y="264" fill="#b2f2bb" font-size="10.2">Consume Lock acquired by: Thread-1</text>
+  <text class="l6 mono" x="592" y="290" fill="#b2f2bb" font-size="10.2">Consume Lock release by: Thread-1</text>
+  <text class="l7 mono" x="592" y="320" fill="#a5d8ff" font-size="10.2">Produce Lock release by: Thread-0</text>
+  <text class="l8 mono" x="592" y="350" fill="#b2f2bb" font-size="10.2">Consume Lock acquired by: Thread-1</text>
+  <text class="l9 mono" x="592" y="376" fill="#b2f2bb" font-size="10.2">Consume Lock release by: Thread-1</text>
+  <text x="734" y="420" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">Notice T0 waits before T1 wakes it via signal()</text>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="458" width="860" height="44" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="477" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">18s LOOP:  Produce #1 -&gt; Wait #2 (await) -&gt; Consume #1 (signal) -&gt; Resume #2 -&gt; Consume #2</text>
+  <rect x="32" y="488" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="488" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

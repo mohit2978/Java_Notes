@@ -1,31 +1,21 @@
+# ExecutorService Shutdown, `awaitTermination` & `ScheduledThreadPoolExecutor`
 
+## 1. `shutdown()`, `awaitTermination()` & `shutdownNow()`
 
+### 1.1 Lifecycle Termination Methods Overview
 
-**Shutdown:**
-- Initiates orderly shutdown of the ExecutorService.
-- After calling 'Shutdown', Executor will not accept new task submission.
-- Already Submitted tasks, will continue to execute.
-- No interruption in these — not a force to stop ThreadPool Execution.
+1. **`shutdown()`:** Initiates an orderly shutdown of the `ExecutorService`. After calling `shutdown()`, new task submissions are rejected, while already submitted and queued tasks continue running to completion without interruption. It does **not** block the calling thread.
+2. **`awaitTermination(long timeout, TimeUnit unit)`:** Optional blocking wait called after `shutdown()`. It blocks the calling thread up to `timeout` until all tasks finish after a shutdown request, returning `true` if terminated within the timeout or `false` if work is still running.
+3. **`shutdownNow()`:** Best-effort immediate shutdown that interrupts actively executing worker threads, halts queued waiting tasks, and returns a `List<Runnable>` of tasks that never started execution.
 
-**AwaitTermination:**
-- It's an Optional functionality. Return true/false.
-- It is used after calling 'Shutdown' method.
-- Blocks calling thread for specific timeout period, and wait for ExecutorService shutdown.
-- Return true, if ExecutorService gets shutdown within specific timeout else false.
-- In `shutdown()`, calling the method doesn't wait for Executor Service to shutdown.
-- Used when we need to do something after ThreadPool Shutdown.
+![Animated Comparison: shutdown vs awaitTermination vs shutdownNow](diagrams/01_shutdown_vs_await_vs_shutdownnow.svg)
 
-**shutdownNow:**
-- Best effort attempt to stop/interrupt the actively executing tasks.
-- Halt the processing of tasks which are waiting.
-- Return the list of tasks which are awaiting execution.
-- All tasks, whether waiting or in progress, will be halted — or the task will not be completed fully which are executing.
-- `shutdownNow()` shuts down the ThreadPool Executor as soon as possible.
+### 1.2 Scenario 1: Task Submission After `shutdown()`
 
-**Scenario1: Task submission after Shutdown**
+Submitting a new task after calling `shutdown()` throws `java.util.concurrent.RejectedExecutionException`:
 
 ```java
-public static void main(String args[]) {
+public static void main(String[] args) {
 
     ExecutorService poolObj = Executors.newFixedThreadPool(5);
     poolObj.submit(() -> {
@@ -34,31 +24,24 @@ public static void main(String args[]) {
 
     poolObj.shutdown();
 
+    // Throws RejectedExecutionException at runtime:
     poolObj.submit(() -> {
         System.out.println("Thread going to start its work");
     });
-
 }
 ```
 
-```text
-Exception in thread "main" java.util.concurrent.RejectedExecutionException: Task java.util.concurrent.FutureTask@494b9385 rejected
-    at java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:112)
-```
-
-
-
-**Scenario2: Shutdown do not impact the already submitted task**
+### 1.3 Scenario 2: `shutdown()` Is Non-Blocking & Does Not Interrupt Already Submitted Tasks
 
 ```java
-public static void main(String args[]) {
+public static void main(String[] args) {
 
     ExecutorService poolExecutorObj = Executors.newFixedThreadPool(5);
     poolExecutorObj.submit(() -> {
         try {
             Thread.sleep(5000);
         } catch (Exception e) {
-
+            Thread.currentThread().interrupt();
         }
         System.out.println("new task");
     });
@@ -68,17 +51,19 @@ public static void main(String args[]) {
 }
 ```
 
-**Scenario3: usage of 'awaitTermination'**
+* `"Main thread unblocked and finished processing"` prints immediately without waiting `5` seconds; the worker thread finishes sleeping and prints `"new task"` afterward.
+
+### 1.4 Scenario 3: Blocking Until Completion With `awaitTermination()`
 
 ```java
-public static void main(String args[]) {
+public static void main(String[] args) {
 
     ExecutorService poolExecutorObj = Executors.newFixedThreadPool(5);
     poolExecutorObj.submit(() -> {
         try {
             Thread.sleep(6000);
         } catch (Exception e) {
-
+            Thread.currentThread().interrupt();
         }
         System.out.println("new task");
     });
@@ -86,46 +71,36 @@ public static void main(String args[]) {
     poolExecutorObj.shutdown();
     try {
         boolean isExecutorTerminated = poolExecutorObj.awaitTermination(3, TimeUnit.SECONDS);
-        System.out.println("Main thread, isExecutorTerminated: " + isExecutorTerminated);
+        System.out.println("Main thread, isExecutorTerminated: " + isExecutorTerminated); // false at t=3s
     } catch (Exception e) {
-
+        Thread.currentThread().interrupt();
     }
 }
 ```
-- Main thread waits for 3 seconds & checks whether the pool is shut down or not.
 
+* Because the submitted task sleeps `6` seconds and `awaitTermination` waits only `3` seconds, `isExecutorTerminated` evaluates to `false`, while the task still finishes at `t = 6s`.
 
+---
 
-## ScheduledThreadPoolExecutor
+## 2. `ScheduledThreadPoolExecutor`
 
-Helps to schedule the tasks.
+### 2.1 Class Hierarchy & Core Scheduling Methods
 
-![ThreadPoolExecutor to ScheduledThreadPoolExecutor](diagrams/scheduled-threadpool-hierarchy.svg)
+`ScheduledThreadPoolExecutor` extends `ThreadPoolExecutor` to support delayed one-shot and periodic task execution. Its `corePoolSize` equals the parameter provided, and maximum extra threads beyond core size is `0`.
 
-- Core Pool Size is what we provide; new Threads beyond that → 0.
+![ScheduledThreadPoolExecutor Hierarchy and 4 Scheduling Methods](diagrams/scheduled-threadpool-hierarchy.svg)
 
-**All methods of ThreadPoolExecutor +**
+* `schedule(Runnable, delay, unit)` runs a one-time task with no return value.
+* `schedule(Callable<V>, delay, unit)` runs a one-time task and returns a `Future<V>`.
+* `scheduleAtFixedRate(cmd, initialDelay, period, unit)` repeats periodically relative to schedule ticks; if a slow run exceeds `period`, the next execution waits in queue and starts immediately after completion (zero overlap).
+* `scheduleWithFixedDelay(cmd, initialDelay, delay, unit)` starts counting the `delay` cooldown **only after** the previous execution completes.
 
-| S.No. | Method Name | Description |
-|---|---|---|
-| 1. | `schedule(Runnable command, long delay, TimeUnit unit)` | Schedules a Runnable task after specific delay.<br>Only one time task runs. |
-| 2. | `schedule(Callable<V> callable, long delay, TimeUnit unit)` | Schedules a Callable task after specific delay.<br>Only one time task runs. |
-| 3. | `scheduleAtFixedRate(Runnable command, long initialDelay, long period, TimeUnit unit)` | Schedules a Runnable task for repeated execution with fixed rate.<br>We can use cancel method to stop this repeated task.<br>Also lets say, if thread1 is taking too much time to complete the task and next task is ready to run, till previous task will not get completed, new task can not be start (it will wait in queue). |
-| 4. | `scheduleWithFixedDelay(Runnable command, long initialDelay, long delay, TimeUnit unit)` | Schedules a Runnable task for repeated execution with a fixed delay<br>(Means next task delay counter start only after previous one task completed) |
+### 2.2 One-Shot `Runnable` & `Callable` Examples
 
-- `schedule(() -> "hello", 3, TimeUnit.Seconds)` — after 3 seconds, run this task once.
-- `Callable` returns a value, `Runnable` — Not.
-- (for method 3) 1st have the initial delay, & then after every 5 sec it will run.
-- (for method 4) here, delay then starts after the previous task is completed.
-
-
-
-**Ex1**
 ```java
+// Example 1: One-shot Runnable after 5 seconds
 public class ExecutorsUtilityExample {
-
-    public static void main(String args[]) {
-
+    public static void main(String[] args) {
         ScheduledExecutorService poolObj = Executors.newScheduledThreadPool(5);
 
         poolObj.schedule(() -> {
@@ -135,10 +110,9 @@ public class ExecutorsUtilityExample {
 }
 ```
 
-**Ex2**
 ```java
-public static void main(String args[]) {
-
+// Example 2: One-shot Callable returning a Future<String> after 5 seconds
+public static void main(String[] args) {
     ScheduledExecutorService poolObj = Executors.newScheduledThreadPool(5);
 
     Future<String> futureObj = poolObj.schedule(() -> {
@@ -148,35 +122,32 @@ public static void main(String args[]) {
     try {
         System.out.println(futureObj.get());
     } catch (Exception e) {
-
+        Thread.currentThread().interrupt();
     }
 }
 ```
 
-**Ex3**
-```java
-public static void main(String args[]) {
+### 2.3 Periodic Execution With `scheduleAtFixedRate` (`Example 3` & `Example 4`)
 
+```java
+// Example 3: Initial delay 3s, then repeated every 5s period (each task sleeps 6s)
+public static void main(String[] args) {
     ScheduledExecutorService poolObj = Executors.newScheduledThreadPool(5);
 
     Future<?> futureObj = poolObj.scheduleAtFixedRate(() -> {
         try {
             Thread.sleep(6000);
         } catch (Exception e) {
-
+            Thread.currentThread().interrupt();
         }
         System.out.println("hello");
     }, 3, 5, TimeUnit.SECONDS);
 }
 ```
-- initial Delay: 3sec, & then after every 5sec gap it will put new task.
 
-
-
-**Ex4**
 ```java
-public static void main(String args[]) {
-
+// Example 4: Initial delay 1s, period 3s, while each execution sleeps 6s
+public static void main(String[] args) {
     ScheduledExecutorService poolObj = Executors.newScheduledThreadPool(5);
 
     Future<?> futureObj = poolObj.scheduleAtFixedRate(() -> {
@@ -185,22 +156,16 @@ public static void main(String args[]) {
         try {
             Thread.sleep(6000);
         } catch (Exception e) {
-
+            Thread.currentThread().interrupt();
         }
         System.out.println("Thread completed the task");
     }, 1, 3, TimeUnit.SECONDS);
 }
 ```
-- Initial Delay: 1sec & after that every 3sec gap it will put new task.
 
-```text
-/Library/Java/JavaVirtualMachines/zulu-8...
-Thread picked the task        → Task1
-Thread completed the task
-Thread picked the task
-```
-- These two lines come together, as: Task1 needs 6sec & next task comes up at 1+3=4sec, but at t=4sec thread was busy, so Task will wait till t=6, & when Task1 completed, Task2 will be scheduled.
+### 2.4 Animated Dry Run: `scheduleAtFixedRate` vs `scheduleWithFixedDelay`
 
-b) If it was `scheduleWithFixedDelay`, than t=6 Task1 completed, from there Delay starts, so Task2 will be scheduled at 6+3=9.
+1. **`scheduleAtFixedRate(1, 3, SECONDS)` (`Example 4`):** Task 1 starts after `1s` and takes `6s` (`t = 1..7s`). Although Task 2's tick (`1 + 3 = 4s`) arrived earlier, it waits for Task 1 to finish and immediately executes at completion—printing `"Thread completed the task"` and `"Thread picked the task"` back-to-back with no delay gap.
+2. **`scheduleWithFixedDelay(1, 3, SECONDS)`:** Once Task 1 finishes, the `3s` fixed delay countdown begins—so Task 2 waits a full `3` seconds after Task 1 completes before starting.
 
-
+![Animated Dry Run: scheduleAtFixedRate vs scheduleWithFixedDelay](diagrams/02_scheduled_one_shot_and_fixed_rate_vs_delay_animated.svg)

@@ -1,12 +1,13 @@
-# Producer-Consumer Problem & Daemon Threads
 
 ## 1. Implement Producer-Consumer Problem
 
-**Question:**
-Two threads — a **Producer** and a **Consumer** — share a common, fixed-size buffer as a queue.
-- The producer generates data and puts it into the buffer.
-- The consumer removes and processes data from the buffer.
-- **Constraint:** The producer must wait if the buffer is full, and the consumer must wait if the buffer is empty.
+### 1.1 Problem Statement
+Two threads — a **Producer** and a **Consumer** — share a common, fixed-size queue buffer:
+1. The **Producer** generates items (`1..6`) and inserts them into the shared buffer.
+2. The **Consumer** removes and processes items from the shared buffer.
+3. **Constraint:** The producer must `wait()` when the buffer is full (`size == 3`), and the consumer must `wait()` when the buffer is empty (`isEmpty()`).
+
+### 1.2 Implementation
 
 ```java
 import java.util.LinkedList;
@@ -25,7 +26,7 @@ class SharedResource {
     public synchronized void produce(int item)
             throws InterruptedException {
 
-        // If the buffer is full, the producer must wait.
+        // 1. If the buffer is full, release lock and wait for consumer.
         while (sharedBuffer.size() == bufferSize) {
             System.out.println(
                     "Buffer is full, Producer is waiting for consumer"
@@ -34,18 +35,19 @@ class SharedResource {
             wait();
         }
 
+        // 2. Add item to queue once space is guaranteed.
         sharedBuffer.add(item);
 
         System.out.println("Produced: " + item);
 
-        // Notify the consumer because data is now available.
+        // 3. Notify consumer that data is now available.
         notify();
     }
 
     public synchronized int consume()
             throws InterruptedException {
 
-        // If the buffer is empty, the consumer must wait.
+        // 1. If the buffer is empty, release lock and wait for producer.
         while (sharedBuffer.isEmpty()) {
             System.out.println(
                     "Buffer is empty, Consumer is waiting for producer"
@@ -54,11 +56,12 @@ class SharedResource {
             wait();
         }
 
+        // 2. Remove front item once queue is non-empty.
         int item = sharedBuffer.poll();
 
         System.out.println("Consumed: " + item);
 
-        // Notify the producer because space is now available.
+        // 3. Notify producer that buffer space is now free.
         notify();
 
         return item;
@@ -101,81 +104,33 @@ public class ProducerConsumerLearning {
 
 ---
 
-## 2. Three Dry Runs — What Is Locked & Why Outputs Differ
+## 2. Three Animated Dry Runs — What Is Locked & Why Outputs Differ
 
-Both `produce()` and `consume()` are `synchronized` instance methods, so **the `SharedResource` object (`this`) is what gets locked**. Only **one thread** can hold that monitor lock at a time. When a thread calls `wait()`, it moves into the Wait Set and **releases the `SharedResource` lock** so the other thread can acquire it.
+Both `produce()` and `consume()` are `synchronized` instance methods, so **the `SharedResource` instance (`this`) is what gets locked**. Only **one thread** can hold that monitor lock at a time. Calling `wait()` moves the thread into the Wait Set and **releases the `SharedResource` lock** so the other thread can enter.
 
-Because the OS thread scheduler decides **which thread wins the monitor lock** at startup and after every `notify()`, running the exact same code can produce **different valid outputs**.
+Because the OS scheduler determines **which thread acquires the monitor lock** at startup and after each exit/notification, identical source code produces different valid execution sequences.
 
-### Dry Run 1: Producer Runs First in Batches of 3 (Queue Fills, Then Empties)
+### 2.1 Dry Run 1: Producer Runs First in Batches of 3 (Queue Fills, Then Empties)
+1. Producer acquires the `SharedResource` lock first and produces `1, 2, 3`.
+2. On `produce(4)`, `sharedBuffer.size() == 3` is true, so Producer prints `"Buffer is full, Producer is waiting for consumer"`, calls `wait()`, and releases the lock.
+3. Consumer acquires the lock, consumes `1, 2, 3`, hits `sharedBuffer.isEmpty()`, prints `"Buffer is empty, Consumer is waiting for producer"`, calls `wait()`, and hands the lock back.
+4. Producer produces `4, 5, 6`, after which Consumer consumes `4, 5, 6`.
 
 ![Dry Run 1 Animated: Batch 3-by-3](diagrams/dry_run_1_batch_3_3_animated.svg)
 
-```text
-Produced: 1
-Produced: 2
-Produced: 3
-Buffer is full, Producer is waiting for consumer
-Consumed: 1
-Consumed: 2
-Consumed: 3
-Buffer is empty, Consumer is waiting for producer
-Produced: 4
-Produced: 5
-Produced: 6
-Consumed: 4
-Consumed: 5
-Consumed: 6
-```
-
-### Dry Run 2: Consumer Wins the Lock First at Startup
+### 2.2 Dry Run 2: Consumer Wins the Lock First at Startup
+1. Consumer acquires the `SharedResource` lock before Producer inserts `1`, sees an empty queue (`0/3`), prints `"Buffer is empty, Consumer is waiting for producer"`, and calls `wait()`.
+2. Producer takes the freed lock, produces `1, 2, 3`, hits full capacity, and waits — then Consumer wakes, consumes `1, 2, 3`, waits on empty again, and repeats for `4, 5, 6`.
 
 ![Dry Run 2 Animated: Consumer Wins Lock First](diagrams/dry_run_2_consumer_first_animated.svg)
 
-- If `Consumer-Thread` acquires the `SharedResource` lock before `Producer-Thread` produces item `1`, the queue is empty (`0/3`), so Consumer prints `"Buffer is empty, Consumer is waiting for producer"` and calls `wait()`.
-- Producer then acquires the lock, produces `1, 2, 3`, hits `Buffer is full`, and waits — after which Consumer wakes up and consumes `1, 2, 3`, waits again, and repeats for `4, 5, 6`.
-
-```text
-Buffer is empty, Consumer is waiting for producer
-Produced: 1
-Produced: 2
-Produced: 3
-Buffer is full, Producer is waiting for consumer
-Consumed: 1
-Consumed: 2
-Consumed: 3
-Buffer is empty, Consumer is waiting for producer
-Produced: 4
-Produced: 5
-Produced: 6
-Consumed: 4
-Consumed: 5
-Consumed: 6
-```
-
-### Dry Run 3: Interleaved Lock Racing (Neither Full Nor Empty Wait Triggers)
+### 2.3 Dry Run 3: Interleaved Lock Racing (Neither Full Nor Empty Wait Triggers)
+1. After `produce(1)` exits its `synchronized` method, Producer releases the `SharedResource` lock before starting `produce(2)`.
+2. When Consumer wins the lock right after an item is added, it drains items while the queue stays at size `0`, `1`, or `2` — so neither `wait()` condition ever triggers.
 
 ![Dry Run 3 Animated: Interleaved Lock Race](diagrams/dry_run_3_interleaved_race_animated.svg)
 
-- Every time `Producer` finishes `produce(1)` and exits the `synchronized` method, it releases the `SharedResource` lock.
-- If `Consumer` wins the lock race right after `1` is added, it immediately consumes `1`. Here, the queue stays at size `0`, `1`, or `2` and **never reaches `3` or waits on empty**, so `wait()` is never called at all:
-
-```text
-Produced: 1
-Consumed: 1
-Produced: 2
-Produced: 3
-Consumed: 2
-Produced: 4
-Consumed: 3
-Consumed: 4
-Produced: 5
-Produced: 6
-Consumed: 5
-Consumed: 6
-```
-
-### `wait()` / `notify()` Handoff Summary
+### 2.4 `wait()` / `notify()` Monitor Handoff Summary
 
 ![Producer-Consumer wait()/notify() handoff](diagrams/wait-notify-handoff.svg)
 
@@ -183,30 +138,32 @@ Consumed: 6
 
 ## 3. How the Program Works & Why `synchronized` Is Needed
 
-- The shared buffer has `capacity = 3` (holds at most three items at any moment).
-- Producer produces numbers `1` to `6` and inserts them at the rear of the queue; Consumer polls `6` times from the front.
+### 3.1 Fixed-Capacity Queue Behavior
+1. The shared buffer has `capacity = 3` (at most three integers stored at once).
+2. Producer inserts `1` through `6` at the rear (`add()`); Consumer removes `6` items from the front (`poll()`).
 
 ![Buffer queue with capacity 3](diagrams/buffer-queue.svg)
 
-- Because Producer and Consumer mutate the **same** queue instance, unsynchronized concurrent access causes race conditions and corrupted state.
-- `synchronized` ensures only one thread enters a critical section at a time by acquiring the **monitor lock of the `SharedResource` object**.
+### 3.2 `synchronized` Monitor Lock Guarantee
+1. Because Producer and Consumer mutate the **same** queue instance, unsynchronized access causes race conditions and corrupted structure state.
+2. Declaring `produce()` and `consume()` as `synchronized` enforces mutual exclusion via the **monitor lock on `SharedResource` (`this`)**.
 
 ![Synchronized monitor lock flow between producer and consumer](diagrams/synchronized-lock-flow.svg)
 
-### When Producer Waits
+### 3.3 When Producer Waits
 1. After producing `1`, `2`, and `3`, queue size equals `bufferSize` (`3`).
-2. `while (sharedBuffer.size() == bufferSize)` becomes `true`.
-3. Producer prints `"Buffer is full, Producer is waiting for consumer"` and calls `wait()`, which puts it into the **WAITING** state and **releases the `SharedResource` lock** so Consumer can run.
+2. `while (sharedBuffer.size() == bufferSize)` evaluates to `true`.
+3. Producer prints `"Buffer is full, Producer is waiting for consumer"` and calls `wait()`, entering the **WAITING** state and **releasing the `SharedResource` lock** so Consumer can run.
 
-### When Consumer Waits
-1. After consuming all available items, `sharedBuffer.isEmpty()` becomes `true`.
+### 3.4 When Consumer Waits
+1. After consuming all available elements, `sharedBuffer.isEmpty()` evaluates to `true`.
 2. Consumer prints `"Buffer is empty, Consumer is waiting for producer"` and calls `wait()`, entering the **WAITING** state and **releasing the `SharedResource` lock** so Producer can run.
 
-### High-Level Execution Flow
+### 3.5 High-Level Execution Flow (Animated Dry Run)
 
-![Producer-consumer high-level execution flow](diagrams/execution-flow.svg)
+![Producer-consumer animated high-level execution flow](diagrams/execution-flow.svg)
 
-### Critical Monitor Rule
+### 3.6 Critical Monitor Rule
 
 > `wait()` and `notify()` must be called while holding the **same object's monitor lock** (inside a `synchronized` block or method). Otherwise, Java throws `java.lang.IllegalMonitorStateException`.
 
@@ -214,22 +171,22 @@ Consumed: 6
 
 ## 4. Why `while` Instead of `if`?
 
-After a waiting thread wakes up, **`if` does NOT re-evaluate its condition**. Waking up does **not** guarantee the buffer is still ready — another thread could have changed the buffer before the awakened thread re-acquired the lock.
+When a waiting thread wakes up, **`if` does NOT re-evaluate the guard condition**. Waking up does **not** guarantee the buffer state is still valid—another thread may mutate the queue before the awakened thread re-acquires the lock.
 
-### With `if` (Buggy)
+### 4.1 With `if` (Buggy)
 ```java
 public synchronized int consume() throws InterruptedException {
-    if (sharedBuffer.isEmpty()) { // checked ONLY ONCE
+    if (sharedBuffer.isEmpty()) { // Checked ONLY ONCE before wait()
         wait();
     }
-    int item = sharedBuffer.poll(); // executes immediately after wait() returns!
+    int item = sharedBuffer.poll(); // Executes immediately after wakeup!
     return item;
 }
 ```
-- When `wait()` returns, execution resumes at the **next line** (`sharedBuffer.poll()`), never re-checking whether the buffer is empty.
-- If two consumers `C1` and `C2` were waiting on `Buffer = [10]` and `notifyAll()` wakes both, `C1` consumes `10` first (`Buffer = []`). When `C2` resumes, `poll()` returns `null` (or `remove()` throws `NoSuchElementException`).
+1. After `wait()` returns, execution resumes directly at `sharedBuffer.poll()` without re-testing emptiness.
+2. If two consumers `C1` and `C2` were waiting on `Buffer = [10]` and `notifyAll()` wakes both, `C1` consumes `10` first (`Buffer = []`), leaving `C2` to poll `null` (or throw `NoSuchElementException`).
 
-### With `while` (Correct)
+### 4.2 With `while` (Correct)
 ```java
 while (sharedBuffer.isEmpty()) {
     wait();
@@ -237,27 +194,26 @@ while (sharedBuffer.isEmpty()) {
 int item = sharedBuffer.poll();
 return item;
 ```
-- When `wait()` returns inside a `while` loop, reaching the closing `}` jumps back to re-test `sharedBuffer.isEmpty()`. If `C1` already emptied the buffer, `C2` enters `wait()` again safely.
+1. After `wait()` returns inside `while`, control loops back to re-test `sharedBuffer.isEmpty()`.
+2. If another thread emptied the buffer first, the current thread enters `wait()` again safely.
 
 ![if vs while execution comparison](diagrams/if-vs-while-comparison.svg)
 
 ![while loop jumps back to re-check condition](diagrams/while-loop-jump-back.svg)
 
-> **Interview rule:** Always wrap `wait()` inside `while (condition)`, never `if (condition)`.
+> **Interview Rule:** Always guard `wait()` inside `while (condition)`, never `if (condition)`.
 
 ---
 
 ## 5. Exception Handling & Thread Interruption (`InterruptedException`)
 
-The `try-catch` block is required because `wait()` and `sleep()` throw the **checked exception** `InterruptedException`.
+The `try-catch` block is required because blocking methods (`wait()`, `sleep()`, `join()`) throw the **checked exception** `InterruptedException`.
 
-- `produce()` and `consume()` declare `throws InterruptedException`, so callers must either handle it with `try-catch` or declare it further.
-- Inside a `Runnable` lambda, `public void run()` **cannot** declare checked exceptions (`throws InterruptedException` is illegal), so `try-catch` is mandatory inside the lambda.
-- **Avoid `catch (Exception e)`:** Always catch the specific `InterruptedException` rather than swallowing unrelated exceptions.
+1. `produce()` and `consume()` propagate `throws InterruptedException`.
+2. Inside a `Runnable` lambda, `public void run()` **cannot** declare checked exceptions, so `try-catch (InterruptedException e)` is mandatory there.
+3. Always catch `InterruptedException` explicitly rather than catching broad `Exception`.
 
-### How Interruption Wakes a Waiting Thread
-
-![Interrupting a thread in the waiting state](diagrams/interrupt-waiting-state.svg)
+### 5.1 Interruption Example & Animated Dry Run
 
 ```java
 public class Demo {
@@ -266,31 +222,30 @@ public class Demo {
             try {
                 System.out.println("Sleeping...");
                 Thread.sleep(10000);
-                System.out.println("Completed");
+                System.out.println("Completed"); // Skipped when interrupted
             } catch (InterruptedException e) {
                 System.out.println("Thread Interrupted");
             }
         });
         t.start();
-        t.interrupt(); // wakes sleeping/waiting thread immediately
+        t.interrupt(); // Wakes sleeping/waiting thread immediately
     }
 }
 ```
 
-Output:
-```text
-Sleeping...
-Thread Interrupted
-```
+![Animated Dry Run of Thread Interruption](diagrams/interrupt_dry_run_animated.svg)
 
-### Why Restore the Interrupt Flag?
-When `InterruptedException` is thrown, Java **clears** the thread's interrupt flag. Restoring it via `Thread.currentThread().interrupt();` preserves the signal so upper layers can detect the interruption and shut down cleanly.
+![Interrupting a thread in the waiting state](diagrams/interrupt-waiting-state.svg)
+
+### 5.2 Why Restore the Interrupt Flag?
+When Java throws `InterruptedException`, it **clears** the thread's interrupt status flag (`false`). Restoring it via `Thread.currentThread().interrupt();` ensures higher-level frameworks and callers can still detect the interruption and exit gracefully.
 
 ---
 
 ## 6. Producer-Consumer Variant: Alternating Odd & Even Printer
 
-Two threads (`T1` for odd numbers, `T2` for even numbers) coordinate using `oddTurn`, `wait()`, and `notify()` to print `1` through `10` in strict order:
+### 6.1 Implementation
+Two threads (`T1` for odd integers, `T2` for even integers) share `i` and `oddTurn`, coordinating exclusively via `wait()` and `notify()` on a shared `SharedResource` monitor to print `1` through `10` in strict alternating order:
 
 ```java
 class SharedResource {
@@ -359,47 +314,41 @@ public class Main {
 }
 ```
 
-Output:
-```text
-1 printed by T1
-2 printed by T2
-3 printed by T1
-4 printed by T2
-5 printed by T1
-6 printed by T2
-7 printed by T1
-8 printed by T2
-9 printed by T1
-10 printed by T2
-```
+### 6.2 Animated Dry Run (`T1` & `T2` Alternating Steps 1–10)
+1. Even if `T2` acquires the lock before `T1` at startup, `oddTurn` begins as `true`, so `while (oddTurn)` sends `T2` into `wait()` and releases the monitor lock.
+2. `T1` acquires the lock, prints `1`, increments `i` to `2`, sets `oddTurn = false`, and calls `notify()` to wake `T2`.
+3. Each thread repeats `5` iterations (`count = 0..4`), producing `1` through `10` deterministically, while `t1.join()` and `t2.join()` ensure `main` waits until both finish.
+
+![Animated Dry Run: Alternating Odd and Even Printer](diagrams/odd_even_dry_run_animated.svg)
 
 ---
 
 ## 7. Deprecated Thread Controls, Thread Priority & `join()`
 
-### Why `stop()`, `suspend()`, and `resume()` Are Deprecated
-- **`stop()`:** Terminates the thread abruptly without releasing locks or cleaning up resources.
-- **`suspend()` / `resume()`:** Suspends a thread temporarily **without releasing any held locks**, which easily causes **deadlock** if another thread needs that lock to call `resume()`.
-- Use `wait()` / `notify()` instead: `wait()` **releases all locks** on the monitor before sleeping.
+### 7.1 Why `stop()`, `suspend()`, and `resume()` Are Deprecated
+1. **`stop()`:** Terminates a thread abruptly without releasing locks or leaving shared objects consistent.
+2. **`suspend()` / `resume()`:** Freezes a thread **while keeping its held monitor locks**, easily causing deadlock if the thread calling `resume()` needs one of those locks.
+3. **`wait()` / `notify()`:** The safe standard replacement because `wait()` **releases all monitor locks** before suspending.
 
-### Thread Priority
-- Integer range from **`1` (lowest)** to **`10` (highest)**, set via `setPriority(int priority)`.
-- New threads inherit the priority of their parent thread.
-- Priority is **only a hint** to the OS thread scheduler — execution order is **never guaranteed**. Never rely on thread priority for correctness.
+### 7.2 Thread Priority
+1. Ranges from **`1` (lowest)** to **`10` (highest)** via `setPriority(int priority)`.
+2. Child threads inherit the creator thread's priority by default.
+3. Priority is strictly a **scheduler hint**—execution order is never guaranteed.
 
-### `join()`
-- Calling `t.join()` blocks the current thread until thread `t` finishes execution — useful for coordinating completion before proceeding.
+### 7.3 `join()`
+Calling `t.join()` pauses the current thread until target thread `t` finishes execution.
 
 ---
 
 ## 8. User Threads vs Daemon Threads
 
-Java has two kinds of threads, differing in **when the JVM decides to shut down**:
+### 8.1 Comparison Summary
+Java classifies every thread as either a **User thread** or a **Daemon thread**, which governs **when the JVM terminates**:
 
 ![User Thread vs Daemon Thread Comparison](diagrams/user-vs-daemon-table.svg)
 
-### 1. User Thread
-Performs core application work (`main` thread, request handlers, DB operations, file downloads). Even if `main()` ends, the **JVM waits** until every user thread completes.
+### 8.2 User Thread Program & Animated Dry Run
+A user thread performs core application work (`main` thread, request workers, file/database I/O). Even when `main()` exits early, the **JVM stays alive** until active user threads drop to `0`.
 
 ```java
 public class UserThreadExample {
@@ -418,20 +367,12 @@ public class UserThreadExample {
 }
 ```
 
-Output:
-```text
-Main finished
-1
-2
-3
-4
-5
-```
+![Animated Dry Run: UserThreadExample](diagrams/user_thread_dry_run_animated.svg)
 
 ![User thread timeline: JVM waits for the worker to finish](diagrams/user-thread-timeline.svg)
 
-### 2. Daemon Thread
-A background helper thread (Garbage Collector, JIT compiler, background log flusher, cache cleanup). Create one by calling `t.setDaemon(true)` **before** `t.start()`.
+### 8.3 Daemon Thread Program & Animated Dry Run
+A daemon thread is a background service (GC, JIT, background log/cache sweeper). Call `t.setDaemon(true)` **before** `t.start()`. Once every user thread finishes (`main` exits after 5s), the JVM exits immediately and terminates active daemon threads even if inside `while (true)`.
 
 ```java
 public class DaemonExample {
@@ -444,7 +385,7 @@ public class DaemonExample {
                 catch (InterruptedException e) {}
             }
         });
-        daemon.setDaemon(true); // must be called before start()
+        daemon.setDaemon(true); // Must be set before start()
         daemon.start();
         Thread.sleep(5000);
         System.out.println("Main finished");
@@ -452,35 +393,25 @@ public class DaemonExample {
 }
 ```
 
-Output:
-```text
-Daemon: 1
-Daemon: 2
-Daemon: 3
-Daemon: 4
-Daemon: 5
-Main finished
-```
-
-- Immediately after `"Main finished"`, **no user threads remain**, so the JVM shuts down and terminates all daemon threads even though the `while (true)` loop has not ended.
+![Animated Dry Run: DaemonExample](diagrams/daemon_thread_dry_run_animated.svg)
 
 ![Daemon thread timeline and internal JVM shutdown check](diagrams/daemon-thread-timeline.svg)
 
-### Daemon Rules & Edge Cases
-- **Cannot change daemon status after `start()`:** Calling `t.setDaemon(true)` after `t.start()` throws `java.lang.IllegalThreadStateException`.
-- **Child inheritance:** A thread created by a daemon thread automatically inherits daemon status unless changed before `start()`.
+### 8.4 Daemon Rules & Edge Cases
+1. **Cannot set daemon status after `start()`:** Calling `t.setDaemon(true)` on a started thread throws `java.lang.IllegalThreadStateException`.
+2. **Thread inheritance:** Threads spawned inside a daemon thread automatically inherit daemon status unless explicitly changed before `start()`.
 
 ---
 
 ## 9. Interview Questions
 
-- **Q1. What happens if only daemon threads remain?**
-  The JVM exits immediately and terminates all running daemon threads abruptly.
-- **Q2. Is the `main` thread a daemon thread?**
-  No. The `main` thread is a **user thread**.
-- **Q3. Can a daemon thread prevent JVM shutdown?**
-  No. Daemon threads never keep the JVM alive.
-- **Q4. Why is the Garbage Collector a daemon thread?**
-  Because GC is a background housekeeping service; once all user work finishes, it should not block JVM exit.
-- **Q5. When should you use vs avoid daemon threads?**
-  Use them for **background services** (cache cleanup, periodic monitoring, metrics, heartbeats). Avoid them for critical tasks that **must complete** (saving user data, processing payments), since they can be killed abruptly on exit.
+1. **What happens if only daemon threads remain?**
+   The JVM shuts down immediately and terminates all remaining daemon threads abruptly.
+2. **Is the `main` thread a daemon thread?**
+   No. The `main` thread is always a **user thread**.
+3. **Can a daemon thread keep the JVM alive?**
+   No. Only active non-daemon (user) threads keep the JVM running.
+4. **Why is the Garbage Collector a daemon thread?**
+   GC supports application threads in the background; once all user work completes, GC must never block JVM exit.
+5. **When should you use vs avoid daemon threads?**
+   Use daemon threads for **background housekeeping** (cache cleanup, metrics, heartbeats). Avoid them for critical tasks that **must complete** (saving user transactions, database writes), because they can be stopped mid-execution on shutdown.

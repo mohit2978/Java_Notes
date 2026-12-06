@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="61" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s loop showing steps 1 -> 4 of final sendMoney(), cycling between Friend (0%) and Merchant (2%) */
+      @keyframes modeF { 0%, 47% { opacity: 1; } 50%, 97% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes modeM { 0%, 47% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes s1 { 0%, 10%, 50%, 60% { opacity: 1; } 15%, 45%, 65%, 95% { opacity: 0.35; } 100% { opacity: 1; } }
+      @keyframes s2 { 12%, 22%, 62%, 72% { opacity: 1; } 0%, 10%, 25%, 60%, 75%, 100% { opacity: 0.35; } }
+      @keyframes s3 { 24%, 34%, 74%, 84% { opacity: 1; } 0%, 22%, 37%, 72%, 87%, 100% { opacity: 0.35; } }
+      @keyframes s4 { 36%, 47%, 86%, 97% { opacity: 1; } 0%, 34%, 49%, 84%, 99%, 100% { opacity: 0.35; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .mF { animation: modeF 16s infinite; }
+      .mM { animation: modeM 16s infinite; }
+      .st1 { animation: s1 16s infinite; }
+      .st2 { animation: s2 16s infinite; }
+      .st3 { animation: s3 16s infinite; }
+      .st4 { animation: s4 16s infinite; }
+      .pbar { animation: prog 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="510" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Template Method Pattern (Abstract Class): `PaymentFlow` Dry Run</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="mF hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">Active Subclass: `PaymentFlow obj = new PayToFriend(); obj.sendMoney();`  (0% Fee)</text>
+  <text class="mM hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">Active Subclass: `PaymentFlow obj = new PayToMerchantFlow(); obj.sendMoney();`  (2% Fee)</text>
+
+  <!-- LEFT: ABSTRACT PARENT PaymentFlow -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="380" height="330" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="2" />
+    <rect x="46" y="132" width="348" height="122" rx="8" fill="url(#hatchGold)" stroke="#ffec99" stroke-width="1.5" />
+    <rect x="46" y="266" width="348" height="146" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.4" />
+  </g>
+  <text x="220" y="122" text-anchor="middle" fill="#ffec99" class="hand" font-size="15" font-weight="700">abstract class PaymentFlow</text>
+
+  <text x="60" y="154" fill="#ffec99" class="mono" font-size="12" font-weight="700">public final void sendMoney() {</text>
+  <text x="60" y="172" fill="#adb5bd" class="hand" font-size="11">  // `final`: child CANNOT override step order!</text>
+  <text class="st1 mono" x="72" y="192" fill="#ffffff" font-size="11.5">validateRequest();   // Step 1</text>
+  <text class="st2 mono" x="72" y="210" fill="#ffffff" font-size="11.5">debitAmount();       // Step 2</text>
+  <text class="st3 mono" x="72" y="228" fill="#ffffff" font-size="11.5">calculateFees();     // Step 3</text>
+  <text class="st4 mono" x="72" y="246" fill="#ffffff" font-size="11.5">creditAmount();      // Step 4  }</text>
+
+  <text x="60" y="290" fill="#d0bfff" class="hand" font-size="13" font-weight="700">Abstract Hook Methods (Custom Per Child):</text>
+  <text x="60" y="314" fill="#dee2e6" class="mono" font-size="11.5">public abstract void validateRequest();</text>
+  <text x="60" y="334" fill="#dee2e6" class="mono" font-size="11.5">public abstract void debitAmount();</text>
+  <text x="60" y="354" fill="#dee2e6" class="mono" font-size="11.5">public abstract void calculateFees();</text>
+  <text x="60" y="374" fill="#dee2e6" class="mono" font-size="11.5">public abstract void creditAmount();</text>
+  <text x="220" y="400" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">Same pattern as `DataProcessor.process()` (CSV / JSON)</text>
+
+  <!-- RIGHT: STEP EXECUTION BOARD -->
+  <g filter="url(#sketch)">
+    <rect x="428" y="98" width="462" height="330" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+  </g>
+  <text x="659" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="15" font-weight="700">Fixed Pipeline Execution (Subclass Polymorphism)</text>
+
+  <!-- Step 1 -->
+  <g class="st1">
+    <g filter="url(#sketch)">
+      <rect x="446" y="136" width="426" height="62" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.5" />
+    </g>
+    <text x="462" y="158" fill="#ffec99" class="hand" font-size="13" font-weight="700">Step 1: validateRequest()</text>
+    <text class="mF mono" x="462" y="182" fill="#a5d8ff" font-size="11.5">PayToFriend -&gt; "Validate logic of PayToFriend"</text>
+    <text class="mM mono" x="462" y="182" fill="#b2f2bb" font-size="11.5">PayToMerchant -&gt; "Validate logic of PayToMerchantFlow"</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g class="st2">
+    <g filter="url(#sketch)">
+      <rect x="446" y="208" width="426" height="62" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.5" />
+    </g>
+    <text x="462" y="230" fill="#ffec99" class="hand" font-size="13" font-weight="700">Step 2: debitAmount()</text>
+    <text class="mF mono" x="462" y="254" fill="#a5d8ff" font-size="11.5">PayToFriend -&gt; "Debit Amount logic of PayToFriend"</text>
+    <text class="mM mono" x="462" y="254" fill="#b2f2bb" font-size="11.5">PayToMerchant -&gt; "Debit Amount logic of PayToMerchantFlow"</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g class="st3">
+    <g filter="url(#sketch)">
+      <rect x="446" y="280" width="426" height="62" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.5" />
+    </g>
+    <text x="462" y="302" fill="#ffec99" class="hand" font-size="13" font-weight="700">Step 3: calculateFees()</text>
+    <text class="mF mono" x="462" y="326" fill="#a5d8ff" font-size="11.5">PayToFriend -&gt; "0% fees charged"</text>
+    <text class="mM mono" x="462" y="326" fill="#b2f2bb" font-size="11.5">PayToMerchant -&gt; "2% fees charged"</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g class="st4">
+    <g filter="url(#sketch)">
+      <rect x="446" y="352" width="426" height="62" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.5" />
+    </g>
+    <text x="462" y="374" fill="#ffec99" class="hand" font-size="13" font-weight="700">Step 4: creditAmount()</text>
+    <text class="mF mono" x="462" y="398" fill="#a5d8ff" font-size="11.5">PayToFriend -&gt; "Credit the full amount"</text>
+    <text class="mM mono" x="462" y="398" fill="#b2f2bb" font-size="11.5">PayToMerchant -&gt; "Credit the remaining amount"</text>
+  </g>
+
+  <!-- Progress Bar -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="442" width="860" height="50" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="462" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">16s LOOP:  0-8s: `PayToFriend` (Steps 1-&gt;2-&gt;3-&gt;4, 0% Fee)  &lt;-&gt;  8-16s: `PayToMerchantFlow` (Steps 1-&gt;2-&gt;3-&gt;4, 2% Fee)</text>
+  <rect x="32" y="474" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="474" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

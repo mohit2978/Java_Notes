@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="41" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="500" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Why Abstract Classes Exist: State, Partial Sharing &amp; IS-A vs CAN-DO</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP: 3 Core Reasons -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="58" width="272" height="140" rx="11" fill="#18181b" stroke="#ffa8a8" stroke-width="1.8" />
+    <rect x="324" y="58" width="272" height="140" rx="11" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="618" y="58" width="272" height="140" rx="11" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+  </g>
+
+  <text x="166" y="84" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14.5" font-weight="700">1. Incomplete Concept</text>
+  <text x="166" y="110" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">Generic ideas like Shape, Animal,</text>
+  <text x="166" y="128" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">or HttpRequest make no sense to</text>
+  <text x="166" y="146" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">instantiate directly (`new Shape()`).</text>
+  <text x="166" y="176" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="11.5">abstract class Shape // Blocked new!</text>
+
+  <text x="460" y="84" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">2. Force Implementation</text>
+  <text x="460" y="110" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">`abstract` methods guarantee every</text>
+  <text x="460" y="128" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">concrete subclass (Circle, Rect)</text>
+  <text x="460" y="146" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">supplies its own computation.</text>
+  <text x="460" y="176" text-anchor="middle" fill="#ffec99" class="mono" font-size="11.5">abstract double area();</text>
+
+  <text x="754" y="84" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14.5" font-weight="700">3. Share State &amp; Code</text>
+  <text x="754" y="110" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">Unlike interfaces, abstract classes</text>
+  <text x="754" y="128" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">hold instance fields, constructors,</text>
+  <text x="754" y="146" text-anchor="middle" fill="#dee2e6" class="hand" font-size="12">and shared concrete methods once.</text>
+  <text x="754" y="176" text-anchor="middle" fill="#b2f2bb" class="mono" font-size="11.5">void display() { ... area() }</text>
+
+  <!-- BOTTOM LEFT: IS-A vs CAN-DO -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="214" width="420" height="266" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="48" y="250" width="384" height="100" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.5" />
+    <rect x="48" y="362" width="384" height="104" rx="9" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.5" />
+  </g>
+  <text x="240" y="238" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="15" font-weight="700">IS-A vs CAN-DO Relationship</text>
+
+  <text x="64" y="274" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Abstract Class -&gt; "IS-A" Identity</text>
+  <text x="64" y="298" fill="#ffffff" class="mono" font-size="11.5">abstract class Animal { String name; int age; }</text>
+  <text x="64" y="320" fill="#dee2e6" class="mono" font-size="11.5">class Dog extends Animal // Dog IS-AN Animal</text>
+  <text x="64" y="340" fill="#adb5bd" class="hand" font-size="11">A class can only BE one hierarchy lineage.</text>
+
+  <text x="64" y="386" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">Interface -&gt; "CAN-DO" Capability</text>
+  <text x="64" y="410" fill="#ffffff" class="mono" font-size="11.5">interface Flyable { void fly(); }</text>
+  <text x="64" y="432" fill="#dee2e6" class="mono" font-size="11.5">Bird, Airplane, Superman implements Flyable</text>
+  <text x="64" y="452" fill="#adb5bd" class="hand" font-size="11">Unrelated classes share the same contract cleanly.</text>
+
+  <!-- BOTTOM RIGHT: 4 Things Interface Cannot Do -->
+  <g filter="url(#sketch)">
+    <rect x="468" y="214" width="422" height="266" rx="12" fill="#18181b" stroke="#d0bfff" stroke-width="1.8" />
+    <rect x="486" y="250" width="386" height="216" rx="9" fill="#121212" stroke="#868e96" stroke-width="1.4" />
+  </g>
+  <text x="679" y="238" text-anchor="middle" fill="#d0bfff" class="hand" font-size="15" font-weight="700">4 Capabilities Only Abstract Class Provides</text>
+
+  <text x="502" y="276" fill="#b2f2bb" class="hand" font-size="13" font-weight="700">1. Constructors for Parent Initialization:</text>
+  <text x="514" y="296" fill="#dee2e6" class="mono" font-size="11">Animal(String name, int age) { super(...) }</text>
+
+  <text x="502" y="328" fill="#ffec99" class="hand" font-size="13" font-weight="700">2. Mutable Instance Fields (Per-Object State):</text>
+  <text x="514" y="348" fill="#dee2e6" class="mono" font-size="11">String url; String token;  // not static final!</text>
+
+  <text x="502" y="380" fill="#a5d8ff" class="hand" font-size="13" font-weight="700">3. Stateful Shared Helper Logic (Partial Impl):</text>
+  <text x="514" y="400" fill="#dee2e6" class="mono" font-size="11">addAuthHeader() + abstract sendRequest()</text>
+
+  <text x="502" y="432" fill="#ffa8a8" class="hand" font-size="13" font-weight="700">4. Non-Public Encapsulation:</text>
+  <text x="514" y="452" fill="#dee2e6" class="mono" font-size="11">protected fields &amp; private/protected methods</text>
+</svg>

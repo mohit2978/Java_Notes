@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="27" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s loop comparing Non-Reentrant Deadlock vs ReentrantLock Hold Count + Thread-B blocking:
+         0-35%  : Phase 1 (Non-Reentrant Lock: Thread-1 enters outer() lock=1 -> calls inner() lock() -> DEADLOCKS on itself!)
+         35-70% : Phase 2 (ReentrantLock: Thread-1 enters outer() count=1 -> inner() count=2 -> inner unlock count=1 -> Thread-B stays BLOCKED!)
+         70-100%: Phase 3 (ReentrantLock: Thread-1 outer unlock -> count=0, owner=null -> Thread-B acquires lock!)
+      */
+      @keyframes ph1 { 0%, 33% { opacity: 1; } 35%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes ph2 { 0%, 33% { opacity: 0; } 35%, 68% { opacity: 1; } 70%, 100% { opacity: 0; } }
+      @keyframes ph3 { 0%, 68% { opacity: 0; } 70%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .p1 { animation: ph1 16s infinite; }
+      .p2 { animation: ph2 16s infinite; }
+      .p3 { animation: ph3 16s infinite; }
+      .pbar { animation: prog 16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="490" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated: Non-Reentrant Self-Deadlock vs `ReentrantLock` Hold Count</text>
+  <path filter="url(#sketch)" d="M 95 42 Q 460 48 825 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="p1 hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13.5" font-weight="700">Phase 1 (Non-Reentrant Lock): Thread-A locks in `outer()`, calls `inner()` -&gt; waits for ITSELF -&gt; DEADLOCK!</text>
+  <text class="p2 hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">Phase 2 (`ReentrantLock`): Thread-A re-enters `inner()` (`holdCount = 2`), while Thread-B is BLOCKED!</text>
+  <text class="p3 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">Phase 3 (`unlock()` x2): `holdCount` drops `2 -&gt; 1 -&gt; 0`, `owner = null` -&gt; Thread-B enters safely!</text>
+
+  <!-- LEFT: CALL STACK outer() -> inner() -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="400" height="296" rx="12" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="48" y="132" width="364" height="144" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.3" />
+    <rect x="48" y="288" width="364" height="92" rx="8" fill="#121212" stroke="#ffa8a8" stroke-width="1.4" />
+  </g>
+  <text x="230" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14.5" font-weight="700">Thread-A Execution (`outer()` -&gt; `inner()`)</text>
+
+  <text x="62" y="156" fill="#ffec99" class="mono" font-size="11.5">void outer() {</text>
+  <text x="76" y="176" fill="#ffffff" class="mono" font-size="11.5">lock.lock();      // acquire #1</text>
+  <text x="76" y="196" fill="#a5d8ff" class="mono" font-size="11.5">inner();          // calls lock.lock() (#2)</text>
+  <text x="76" y="216" fill="#ffffff" class="mono" font-size="11.5">lock.unlock();    // release #2</text>
+  <text x="62" y="236" fill="#ffec99" class="mono" font-size="11.5">}</text>
+  <text x="62" y="262" fill="#adb5bd" class="hand" font-size="11.5">Rule: unlock() count MUST match lock() count.</text>
+
+  <text x="230" y="314" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13.5" font-weight="700">Meanwhile: Stranger Thread-B (`lock.lock()`)</text>
+  <text class="p1 mono" x="230" y="344" text-anchor="middle" fill="#868e96" font-size="12">Waiting... (Thread-A frozen forever!)</text>
+  <text class="p2 mono" x="230" y="344" text-anchor="middle" fill="#ffa8a8" font-size="12.5" font-weight="700">BLOCKED! Thread-A owns lock (holdCount &gt; 0)</text>
+  <text class="p3 mono" x="230" y="344" text-anchor="middle" fill="#b2f2bb" font-size="12.5" font-weight="700">ACQUIRED! (holdCount reached 0 -&gt; owner=B)</text>
+
+  <!-- RIGHT: LOCK INTERNALS BOARD -->
+  <g filter="url(#sketch)">
+    <rect x="448" y="98" width="442" height="296" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+  </g>
+  <text x="669" y="122" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">Lock Internals: `owner` &amp; `holdCount`</text>
+
+  <g class="p1">
+    <g filter="url(#sketch)">
+      <rect x="466" y="140" width="406" height="236" rx="10" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+    </g>
+    <text x="669" y="178" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="16" font-weight="700">Non-Reentrant Lock: SELF-DEADLOCK ❌</text>
+    <text x="488" y="216" fill="#dee2e6" class="hand" font-size="12.5">1. `outer()` locks: state = LOCKED</text>
+    <text x="488" y="246" fill="#dee2e6" class="hand" font-size="12.5">2. `inner()` calls `lock.lock()` on same lock</text>
+    <text x="488" y="276" fill="#ffa8a8" class="hand" font-size="12.5" font-weight="700">3. Checks: "Is lock free?" -&gt; NO!</text>
+    <text x="488" y="306" fill="#ffc9c9" class="hand" font-size="12.5">4. Thread-A sleeps waiting for Thread-A to unlock!</text>
+    <text x="669" y="352" text-anchor="middle" fill="#ffa8a8" class="mono" font-size="13" font-weight="700">Never wakes up!</text>
+  </g>
+
+  <g class="p2">
+    <g filter="url(#sketch)">
+      <rect x="466" y="140" width="406" height="236" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    </g>
+    <text x="669" y="178" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="16" font-weight="700">`ReentrantLock`: Re-Entry Allowed ✓</text>
+    <text x="488" y="216" fill="#ffffff" class="mono" font-size="12.5">owner = Thread-A   (Hotel keycard owner!)</text>
+    <text x="488" y="248" fill="#ffec99" class="mono" font-size="12.5">outer() lock()  -&gt; holdCount = 1</text>
+    <text x="488" y="278" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">inner() lock()  -&gt; holdCount = 2 (same owner!)</text>
+    <text x="488" y="308" fill="#dee2e6" class="mono" font-size="12.5">inner() unlock()-&gt; holdCount = 1 (still locked!)</text>
+    <text x="669" y="352" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="12.5">Thread-B still BLOCKED because holdCount = 1 != 0</text>
+  </g>
+
+  <g class="p3">
+    <g filter="url(#sketch)">
+      <rect x="466" y="140" width="406" height="236" rx="10" fill="#121212" stroke="#a5d8ff" stroke-width="1.8" />
+    </g>
+    <text x="669" y="178" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="16" font-weight="700">Symmetric Unlock Frees Lock ✓</text>
+    <text x="488" y="218" fill="#dee2e6" class="mono" font-size="12.5">outer() unlock() -&gt; holdCount drops 1 -&gt; 0</text>
+    <text x="488" y="250" fill="#b2f2bb" class="mono" font-size="12.5" font-weight="700">owner = null,  holdCount = 0  (UNLOCKED!)</text>
+    <text x="488" y="290" fill="#a5d8ff" class="mono" font-size="12.5">Thread-B wakes: owner = Thread-B, count = 1</text>
+    <text x="669" y="346" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5">Same thread re-enters freely; OTHER threads blocked!</text>
+  </g>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="408" width="860" height="64" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="427" fill="#dee2e6" class="hand" font-size="11.5"><tspan fill="#ffec99" font-weight="700">Summary:</tspan> Reentrancy prevents self-deadlock on owner thread (`holdCount`), while guaranteeing mutual exclusion against other threads.</text>
+  <text x="48" y="446" fill="#adb5bd" class="hand" font-size="11">16s LOOP:  0-5.5s Non-Reentrant Deadlock  -&gt;  5.5-11s Reentrant (`count=2`, Thread-B blocked)  -&gt;  11-16s `count=0` Thread-B runs</text>
+  <rect x="32" y="458" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="458" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>

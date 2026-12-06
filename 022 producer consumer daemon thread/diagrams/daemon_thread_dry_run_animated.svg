@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="63" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 14s dry run of DaemonExample:
+         0-72%: main calls daemon.setDaemon(true), daemon.start(), sleeps 5s; daemon runs while(true) printing Daemon: 1..5
+         72-84%: main wakes -> prints "Main finished" and EXITS
+         84-100%: Active User Threads = 0 -> JVM KILLS Daemon immediately despite infinite while(true)!
+      */
+      @keyframes st1 { 0%, 70% { opacity: 1; } 72%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes st2 { 0%, 70% { opacity: 0; } 72%, 83% { opacity: 1; } 85%, 100% { opacity: 0; } }
+      @keyframes st3 { 0%, 83% { opacity: 0; } 85%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+      @keyframes c1 { 0%, 10% { opacity: 0; } 12%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c2 { 0%, 22% { opacity: 0; } 24%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c3 { 0%, 34% { opacity: 0; } 36%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c4 { 0%, 46% { opacity: 0; } 48%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c5 { 0%, 58% { opacity: 0; } 60%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes c6 { 0%, 71% { opacity: 0; } 73%, 98% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .p1 { animation: st1 14s infinite; }
+      .p2 { animation: st2 14s infinite; }
+      .p3 { animation: st3 14s infinite; }
+      .l1 { animation: c1 14s infinite; } .l2 { animation: c2 14s infinite; }
+      .l3 { animation: c3 14s infinite; } .l4 { animation: c4 14s infinite; }
+      .l5 { animation: c5 14s infinite; } .l6 { animation: c6 14s infinite; }
+      .pbar { animation: prog 14s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="460" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated Dry Run: `DaemonExample` (JVM Terminates Daemon on Exit)</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffa8a8" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="p1 hand" x="460" y="75" text-anchor="middle" fill="#a5d8ff" font-size="13.5" font-weight="700">t = 0..5s: `main` sleeps 5s (User Thread active = 1) while `daemon` runs `while (true)` printing 1..5</text>
+  <text class="p2 hand" x="460" y="75" text-anchor="middle" fill="#ffec99" font-size="13.5" font-weight="700">t = 5s: `main` wakes up, prints "Main finished", and EXITS!</text>
+  <text class="p3 hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13.5" font-weight="700">t = 5s+: User Threads = 0! JVM shuts down immediately &amp; KILLS infinite daemon thread!</text>
+
+  <!-- LEFT: THREAD STATES & JVM SHUTDOWN -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="520" height="290" rx="12" fill="#18181b" stroke="#ffa8a8" stroke-width="1.8" />
+    <rect x="48" y="132" width="484" height="66" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.4" />
+    <rect x="48" y="210" width="484" height="72" rx="8" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.5" />
+    <rect x="48" y="294" width="484" height="80" rx="8" fill="url(#hatchCyan)" stroke="#ffec99" stroke-width="1.5" />
+  </g>
+  <text x="290" y="122" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14.5" font-weight="700">User vs Daemon Lifecycle &amp; JVM Exit</text>
+
+  <text x="64" y="158" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">`main` Thread (Only User Thread):</text>
+  <text class="p1 mono" x="64" y="182" fill="#ffffff" font-size="12">Thread.sleep(5000);   // keeps JVM alive for 5s</text>
+  <text class="p2 mono" x="64" y="182" fill="#ffec99" font-size="12">System.out.println("Main finished"); -> exits</text>
+  <text class="p3 mono" x="64" y="182" fill="#868e96" font-size="12">TERMINATED</text>
+
+  <text x="64" y="236" fill="#ffa8a8" class="hand" font-size="13.5" font-weight="700">`daemon` Thread (`setDaemon(true)` before start()):</text>
+  <text class="p1 mono" x="64" y="262" fill="#dee2e6" font-size="12">while (true) -&gt; Daemon: 1, 2, 3, 4, 5...</text>
+  <text class="p2 mono" x="64" y="262" fill="#dee2e6" font-size="12">Still looping inside `while (true)`...</text>
+  <text class="p3 mono" x="64" y="262" fill="#ffa8a8" font-size="12" font-weight="700">KILLED ABRUPTLY BY JVM (finally may NOT run!)</text>
+
+  <text x="290" y="320" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">JVM Active Non-Daemon (User) Thread Counter</text>
+  <text class="p1 mono" x="290" y="350" text-anchor="middle" fill="#b2f2bb" font-size="13" font-weight="700">Active User Threads = 1 (`main`) -&gt; JVM ALIVE</text>
+  <text class="p2 mono" x="290" y="350" text-anchor="middle" fill="#ffec99" font-size="13" font-weight="700">Active User Threads = 0! (`daemon` ignored)</text>
+  <text class="p3 mono" x="290" y="350" text-anchor="middle" fill="#ffa8a8" font-size="13" font-weight="700">User Threads = 0 -&gt; JVM EXITS IMMEDIATELY</text>
+
+  <!-- RIGHT: LIVE CONSOLE -->
+  <g filter="url(#sketch)">
+    <rect x="568" y="98" width="322" height="290" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <line x1="574" y1="130" x2="884" y2="130" stroke="#495057" stroke-width="1.4" />
+  </g>
+  <text x="729" y="120" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">Live Console Output</text>
+
+  <text class="l1 mono" x="594" y="160" fill="#a5d8ff" font-size="13">Daemon: 1   (t=1s)</text>
+  <text class="l2 mono" x="594" y="190" fill="#a5d8ff" font-size="13">Daemon: 2   (t=2s)</text>
+  <text class="l3 mono" x="594" y="220" fill="#a5d8ff" font-size="13">Daemon: 3   (t=3s)</text>
+  <text class="l4 mono" x="594" y="250" fill="#a5d8ff" font-size="13">Daemon: 4   (t=4s)</text>
+  <text class="l5 mono" x="594" y="280" fill="#a5d8ff" font-size="13">Daemon: 5   (t=5s)</text>
+  <text class="l6 mono" x="594" y="314" fill="#ffec99" font-size="13" font-weight="700">Main finished</text>
+  <text class="p3 hand" x="594" y="354" fill="#ffa8a8" font-size="12.5" font-weight="700">Daemon stopped at 5 (JVM exited!)</text>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="402" width="860" height="44" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="421" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">14s LOOP:  Daemon loops 1..5 while main sleeps 5s -&gt; main exits -&gt; 0 User Threads -&gt; JVM terminates Daemon</text>
+  <rect x="32" y="432" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="432" width="0" height="6" rx="3" fill="#ffa8a8" />
+</svg>

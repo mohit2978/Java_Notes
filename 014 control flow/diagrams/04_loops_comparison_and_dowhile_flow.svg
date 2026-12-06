@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="59" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="490" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Iterative Statements: `for`, `while`, `do-while`, and `for-each`</text>
+  <path filter="url(#sketch)" d="M 110 42 Q 460 48 810 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- FOUR CARDS IN 2x2 GRID -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="58" width="420" height="196" rx="12" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="470" y="58" width="420" height="196" rx="12" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="30" y="270" width="420" height="202" rx="12" fill="url(#hatchGold)" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="470" y="270" width="420" height="202" rx="12" fill="url(#hatchRose)" stroke="#d0bfff" stroke-width="1.8" />
+  </g>
+
+  <!-- 1. FOR & NESTED FOR -->
+  <text x="240" y="84" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="15" font-weight="700">1. `for` Loop (Known Iteration Count)</text>
+  <text x="50" y="110" fill="#ffffff" class="mono" font-size="11.5">for (int val = 1; val &lt;= 10; val++) {</text>
+  <text x="66" y="128" fill="#dee2e6" class="mono" font-size="11.5">System.out.println(val);</text>
+  <text x="50" y="146" fill="#ffffff" class="mono" font-size="11.5">}</text>
+  <text x="50" y="176" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">Flow: init (1x) -&gt; [cond? -&gt; body -&gt; update]*</text>
+  <text x="50" y="200" fill="#adb5bd" class="hand" font-size="11.5">Nested `for(x=1..3){ for(y=1..3) }` runs 3 x 3 = 9 times:</text>
+  <text x="50" y="220" fill="#a5d8ff" class="mono" font-size="11">x=1:y=1, x=1:y=2, ..., x=3:y=3</text>
+
+  <!-- 2. WHILE -->
+  <text x="680" y="84" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="15" font-weight="700">2. `while` Loop (Condition-Driven)</text>
+  <text x="490" y="110" fill="#ffffff" class="mono" font-size="11.5">int val = 1;</text>
+  <text x="490" y="130" fill="#ffffff" class="mono" font-size="11.5">while (val &lt;= 5) {</text>
+  <text x="506" y="150" fill="#dee2e6" class="mono" font-size="11.5">System.out.println(val);</text>
+  <text x="506" y="170" fill="#dee2e6" class="mono" font-size="11.5">val++;   // update inside body!</text>
+  <text x="490" y="190" fill="#ffffff" class="mono" font-size="11.5">}</text>
+  <text x="490" y="222" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Entry-Controlled: Check FIRST -&gt; 0 or more runs.</text>
+
+  <!-- 3. DO-WHILE -->
+  <text x="240" y="296" text-anchor="middle" fill="#ffec99" class="hand" font-size="15" font-weight="700">3. `do-while` Loop (At Least Once!)</text>
+  <text x="50" y="324" fill="#ffffff" class="mono" font-size="11.5">int val = 1;</text>
+  <text x="50" y="344" fill="#ffffff" class="mono" font-size="11.5">do {</text>
+  <text x="66" y="364" fill="#dee2e6" class="mono" font-size="11.5">System.out.println(val);</text>
+  <text x="66" y="384" fill="#dee2e6" class="mono" font-size="11.5">val++;</text>
+  <text x="50" y="404" fill="#ffec99" class="mono" font-size="12" font-weight="700">} while (val &lt;= 5);  &lt;-- Semicolon required!</text>
+  <text x="50" y="434" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Exit-Controlled: Runs body ONCE before checking.</text>
+  <text x="50" y="454" fill="#adb5bd" class="hand" font-size="11.5">Use whenever at least 1 pass is mandatory (e.g. menus).</text>
+
+  <!-- 4. FOR-EACH -->
+  <text x="680" y="296" text-anchor="middle" fill="#d0bfff" class="hand" font-size="15" font-weight="700">4. `for-each` Loop (Arrays &amp; Collections)</text>
+  <text x="490" y="328" fill="#ffffff" class="mono" font-size="11.5">int[] valArray = {1, 2, 3, 4, 5};</text>
+  <text x="490" y="356" fill="#d0bfff" class="mono" font-size="12" font-weight="700">for (int val : valArray) {</text>
+  <text x="506" y="378" fill="#dee2e6" class="mono" font-size="11.5">System.out.println(val);</text>
+  <text x="490" y="400" fill="#ffffff" class="mono" font-size="11.5">}</text>
+  <text x="490" y="434" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Clean sequential read with no manual index `i`.</text>
+  <text x="490" y="454" fill="#adb5bd" class="hand" font-size="11.5">Works on any array or Iterable&lt;T&gt; collection.</text>
+</svg>

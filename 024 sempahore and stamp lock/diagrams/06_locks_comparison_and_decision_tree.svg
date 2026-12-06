@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 550" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="61" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="550" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Why Every Lock Exists: Complete Comparison &amp; Selection Decision Guide</text>
+  <path filter="url(#sketch)" d="M 85 42 Q 460 48 835 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP: 5-LOCK COMPARISON TABLE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="276" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="44" y="64" width="832" height="32" rx="6" fill="#121212" stroke="#868e96" stroke-width="1.2" />
+    <line x1="175" y1="64" x2="175" y2="318" stroke="#495057" stroke-width="1.2" />
+    <line x1="395" y1="64" x2="395" y2="318" stroke="#495057" stroke-width="1.2" />
+    <line x1="635" y1="64" x2="635" y2="318" stroke="#495057" stroke-width="1.2" />
+    <line x1="44" y1="138" x2="876" y2="138" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="184" x2="876" y2="184" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="228" x2="876" y2="228" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="274" x2="876" y2="274" stroke="#2b2b30" stroke-width="1" />
+  </g>
+
+  <text x="110" y="85" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5" font-weight="700">Lock Type</text>
+  <text x="285" y="85" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="12.5" font-weight="700">Concurrency / Reentrancy</text>
+  <text x="515" y="85" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="12.5" font-weight="700">Why Needed Over Others</text>
+  <text x="755" y="85" text-anchor="middle" fill="#d0bfff" class="hand" font-size="12.5" font-weight="700">Best Real-World Fit</text>
+
+  <text x="54" y="120" fill="#dee2e6" class="mono" font-size="11.5" font-weight="700">synchronized</text>
+  <text x="186" y="120" fill="#dee2e6" class="hand" font-size="11">1 thread/obj | Reentrant ✓</text>
+  <text x="406" y="120" fill="#dee2e6" class="hand" font-size="11">Zero boilerplate, JVM-managed</text>
+  <text x="646" y="120" fill="#adb5bd" class="hand" font-size="11">Simple single-object sections</text>
+
+  <text x="54" y="164" fill="#a5d8ff" class="mono" font-size="11.5" font-weight="700">ReentrantLock</text>
+  <text x="186" y="164" fill="#dee2e6" class="hand" font-size="11">1 thread max | Reentrant ✓</text>
+  <text x="406" y="164" fill="#dee2e6" class="hand" font-size="11">tryLock, timeout, fair, Condition</text>
+  <text x="646" y="164" fill="#adb5bd" class="hand" font-size="11">Bank transfers, cross-obj locks</text>
+
+  <text x="54" y="210" fill="#b2f2bb" class="mono" font-size="11.5" font-weight="700">ReadWriteLock</text>
+  <text x="186" y="210" fill="#dee2e6" class="hand" font-size="11">N reads OR 1W | Reentrant ✓</text>
+  <text x="406" y="210" fill="#dee2e6" class="hand" font-size="11">Parallel safe reads vs mutex</text>
+  <text x="646" y="210" fill="#adb5bd" class="hand" font-size="11">Read-heavy, rare writes, reentrant</text>
+
+  <text x="54" y="254" fill="#ffec99" class="mono" font-size="11.5" font-weight="700">StampedLock</text>
+  <text x="186" y="254" fill="#ffa8a8" class="hand" font-size="11">0-lock read | NOT Reentrant ✕</text>
+  <text x="406" y="254" fill="#ffec99" class="hand" font-size="11">No reader counter, zero writer starvation</text>
+  <text x="646" y="254" fill="#adb5bd" class="hand" font-size="11">Ultra-fast caches, geometric points</text>
+
+  <text x="54" y="300" fill="#d0bfff" class="mono" font-size="11.5" font-weight="700">Semaphore(N)</text>
+  <text x="186" y="300" fill="#dee2e6" class="hand" font-size="11">Up to N threads | Permits</text>
+  <text x="406" y="300" fill="#b2f2bb" class="hand" font-size="11">Allows N &gt; 1 writers/pool users</text>
+  <text x="646" y="300" fill="#adb5bd" class="hand" font-size="11">DB pools (5 conns), rate limiters</text>
+
+  <!-- BOTTOM: DECISION FLOWCHART -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="344" width="860" height="190" rx="12" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="48" y="382" width="400" height="136" rx="9" fill="#121212" stroke="#ffec99" stroke-width="1.4" />
+    <rect x="468" y="382" width="404" height="136" rx="9" fill="#121212" stroke="#b2f2bb" stroke-width="1.4" />
+  </g>
+  <text x="460" y="368" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="15" font-weight="700">Quick Selection Decision Guide</text>
+
+  <text x="248" y="406" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">1. Exclusive / Bounded Concurrency</text>
+  <text x="64" y="432" fill="#dee2e6" class="hand" font-size="12">- Simple, single-object CS? -&gt; <tspan fill="#ffffff" class="mono">synchronized</tspan></text>
+  <text x="64" y="458" fill="#dee2e6" class="hand" font-size="12">- Need `tryLock` / timeout / fairness / multi-Condition?</text>
+  <text x="80" y="476" fill="#a5d8ff" class="mono" font-size="12">  -&gt; ReentrantLock</text>
+  <text x="64" y="502" fill="#dee2e6" class="hand" font-size="12">- Need up to <tspan fill="#d0bfff" font-weight="700">N</tspan> simultaneous users? -&gt; <tspan fill="#d0bfff" class="mono">Semaphore(N)</tspan></text>
+
+  <text x="670" y="406" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">2. Read-Heavy Workloads</text>
+  <text x="484" y="434" fill="#dee2e6" class="hand" font-size="12">- Need reentrancy, lock downgrade, or Condition?</text>
+  <text x="500" y="452" fill="#b2f2bb" class="mono" font-size="12">  -&gt; ReentrantReadWriteLock</text>
+  <text x="484" y="480" fill="#dee2e6" class="hand" font-size="12">- Reads &gt;&gt; writes, non-reentrant, lock-free read speed?</text>
+  <text x="500" y="500" fill="#ffec99" class="mono" font-size="12">  -&gt; StampedLock (tryOptimisticRead)</text>
+</svg>

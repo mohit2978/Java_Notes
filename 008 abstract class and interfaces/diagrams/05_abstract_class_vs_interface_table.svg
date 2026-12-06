@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="53" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="540" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Abstract Class vs Interface: Complete Comparison &amp; Decision Guide</text>
+  <path filter="url(#sketch)" d="M 105 42 Q 460 48 815 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- COMPARISON TABLE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="56" width="860" height="330" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="44" y="68" width="832" height="34" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.3" />
+    <line x1="215" y1="68" x2="215" y2="378" stroke="#495057" stroke-width="1.2" />
+    <line x1="550" y1="68" x2="550" y2="378" stroke="#495057" stroke-width="1.2" />
+    <line x1="44" y1="142" x2="876" y2="142" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="184" x2="876" y2="184" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="224" x2="876" y2="224" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="264" x2="876" y2="264" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="304" x2="876" y2="304" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="342" x2="876" y2="342" stroke="#2b2b30" stroke-width="1" />
+  </g>
+
+  <text x="128" y="90" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">Feature</text>
+  <text x="382" y="90" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Abstract Class</text>
+  <text x="713" y="90" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">Interface</text>
+
+  <text x="54" y="120" fill="#ffec99" class="hand" font-size="12" font-weight="700">1. Methods</text>
+  <text x="226" y="120" fill="#dee2e6" class="hand" font-size="11.5">Both abstract and concrete methods</text>
+  <text x="562" y="116" fill="#dee2e6" class="hand" font-size="11">Abstract methods (Java 8+: default, static;</text>
+  <text x="562" y="132" fill="#adb5bd" class="hand" font-size="11">Java 9+: private helper methods)</text>
+
+  <text x="54" y="166" fill="#ffec99" class="hand" font-size="12" font-weight="700">2. Inheritance Clause</text>
+  <text x="226" y="166" fill="#dee2e6" class="hand" font-size="11.5">Can `extends` 1 class + `implements` interfaces</text>
+  <text x="562" y="166" fill="#dee2e6" class="hand" font-size="11.5">Can `extends` interfaces ONLY (never implements)</text>
+
+  <text x="54" y="208" fill="#ffec99" class="hand" font-size="12" font-weight="700">3. Variables / State</text>
+  <text x="226" y="208" fill="#dee2e6" class="hand" font-size="11.5">Any type (instance, static, mutable, final)</text>
+  <text x="562" y="208" fill="#dee2e6" class="hand" font-size="11.5">Implicitly `public static final` constants ONLY</text>
+
+  <text x="54" y="248" fill="#ffec99" class="hand" font-size="12" font-weight="700">4. Access Modifiers</text>
+  <text x="226" y="248" fill="#dee2e6" class="hand" font-size="11.5">Any (public, protected, default, private)</text>
+  <text x="562" y="248" fill="#dee2e6" class="hand" font-size="11.5">Implicitly `public` (abstract methods and fields)</text>
+
+  <text x="54" y="288" fill="#ffec99" class="hand" font-size="12" font-weight="700">5. Multiple Inheritance</text>
+  <text x="226" y="288" fill="#ffa8a8" class="hand" font-size="11.5">NOT supported (extends 1 parent class max)</text>
+  <text x="562" y="288" fill="#b2f2bb" class="hand" font-size="11.5">SUPPORTED (implements many interfaces)</text>
+
+  <text x="54" y="326" fill="#ffec99" class="hand" font-size="12" font-weight="700">6. Child Keyword</text>
+  <text x="226" y="326" fill="#a5d8ff" class="mono" font-size="11.5">class Dog extends Animal</text>
+  <text x="562" y="326" fill="#b2f2bb" class="mono" font-size="11.5">class Bird implements Flyable</text>
+
+  <text x="54" y="364" fill="#ffec99" class="hand" font-size="12" font-weight="700">7. Constructors</text>
+  <text x="226" y="364" fill="#b2f2bb" class="hand" font-size="11.5">YES (invoked via super())</text>
+  <text x="562" y="364" fill="#ffa8a8" class="hand" font-size="11.5">NO constructors allowed</text>
+
+  <!-- DECISION GUIDE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="400" width="860" height="124" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="48" y="438" width="400" height="72" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.6" />
+    <rect x="472" y="438" width="400" height="72" rx="9" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+  </g>
+  <text x="460" y="424" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">Quick Selection Rule (Also: Abstract class can implement an interface; reverse is false)</text>
+
+  <text x="248" y="464" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="13.5" font-weight="700">Choose ABSTRACT CLASS when...</text>
+  <text x="248" y="486" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Related classes share state, constructors, partial code,</text>
+  <text x="248" y="502" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">or fixed Template Method skeleton ("IS-A").</text>
+
+  <text x="672" y="464" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">Choose INTERFACE when...</text>
+  <text x="672" y="486" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Unrelated classes share capability ("CAN-DO"), multiple</text>
+  <text x="672" y="502" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">contracts needed, or 100% pure abstraction is desired.</text>
+</svg>

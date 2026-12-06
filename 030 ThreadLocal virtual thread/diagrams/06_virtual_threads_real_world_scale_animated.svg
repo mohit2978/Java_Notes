@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="61" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 16s toggle between Native Thread Pool Bottlenecks (0-8s) and Virtual Thread Production Scale (8-16s) */
+      @keyframes phOld { 0%, 48% { opacity: 1; } 50%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes phNew { 0%, 48% { opacity: 0; } 50%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog  { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .old  { animation: phOld 16s infinite; }
+      .vnew { animation: phNew 16s infinite; }
+      .pbar { animation: prog  16s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="520" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Animated: Production Real-World Scale — Platform Pool vs Virtual Threads</text>
+  <path filter="url(#sketch)" d="M 75 42 Q 460 48 845 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- BANNER -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="54" width="860" height="32" rx="8" fill="#18181b" stroke="#868e96" stroke-width="1.5" />
+  </g>
+  <text class="old hand" x="460" y="75" text-anchor="middle" fill="#ffa8a8" font-size="13.5" font-weight="700">Before (Native Thread Pools): Queued requests, 1MB/stack RAM bloat, batch delays &amp; CompletableFuture complexity!</text>
+  <text class="vnew hand" x="460" y="75" text-anchor="middle" fill="#b2f2bb" font-size="13.5" font-weight="700">After (`newVirtualThreadPerTaskExecutor` / Spring Boot 3.2+): Simple blocking syntax + massive parallel I/O scale!</text>
+
+  <!-- 4x2 REAL WORLD CARDS -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="98" width="420" height="172" rx="11" fill="#18181b" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="470" y="98" width="420" height="172" rx="11" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="30" y="282" width="420" height="172" rx="11" fill="#18181b" stroke="#b2f2bb" stroke-width="1.8" />
+    <rect x="470" y="282" width="420" height="172" rx="11" fill="#18181b" stroke="#d0bfff" stroke-width="1.8" />
+  </g>
+
+  <!-- Card 1: Web & Spring Boot -->
+  <text x="240" y="122" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">1. Web APIs &amp; Spring Boot 3.2+</text>
+  <g class="old">
+    <text x="48" y="152" fill="#ffa8a8" class="hand" font-size="12">- Tomcat 200-thread pool holds 200MB RAM blocked on DB.</text>
+    <text x="48" y="176" fill="#ffa8a8" class="hand" font-size="12">- 1000 users -&gt; 800 requests queued -&gt; high latency / 503.</text>
+    <text x="48" y="200" fill="#dee2e6" class="hand" font-size="12">- Scaling with WebFlux forces R2DBC reactive rewrite.</text>
+    <text x="48" y="232" fill="#adb5bd" class="mono" font-size="11">tomcat.threads.max=1000 -&gt; 1GB stack + OS thrash</text>
+  </g>
+  <g class="vnew">
+    <text x="48" y="152" fill="#b2f2bb" class="mono" font-size="11.5" font-weight="700">spring.threads.virtual.enabled=true</text>
+    <text x="48" y="178" fill="#b2f2bb" class="hand" font-size="12">- 10,000 requests -&gt; 10,000 lightweight VTs (no queue!).</text>
+    <text x="48" y="202" fill="#dee2e6" class="hand" font-size="12">- Keep simple `@RestController` + blocking JDBC code.</text>
+    <text x="48" y="232" fill="#ffec99" class="hand" font-size="11.5">OS threads never idle while VTs wait on DB.</text>
+  </g>
+
+  <!-- Card 2: BFF Microservices -->
+  <text x="680" y="122" text-anchor="middle" fill="#ffec99" class="hand" font-size="14" font-weight="700">2. BFF &amp; Microservice Aggregation</text>
+  <g class="old">
+    <text x="488" y="152" fill="#ffa8a8" class="hand" font-size="12">- Sequential: 200ms + 150ms + 100ms = 450ms (10 APIs ~900ms).</text>
+    <text x="488" y="176" fill="#ffa8a8" class="hand" font-size="12">- Parallel `CompletableFuture`: callback complexity,</text>
+    <text x="498" y="196" fill="#dee2e6" class="hand" font-size="11.5">wrapped `CompletionException`, lost stack traces.</text>
+    <text x="488" y="232" fill="#adb5bd" class="hand" font-size="11.5">- 3,000 raw `new Thread()` = OS collapse.</text>
+  </g>
+  <g class="vnew">
+    <text x="488" y="152" fill="#b2f2bb" class="mono" font-size="11">vte.submit(() -&gt; callService()); ... future.get();</text>
+    <text x="488" y="178" fill="#b2f2bb" class="hand" font-size="12">- Parallel execution (~max 200ms) with simple try-catch!</text>
+    <text x="488" y="202" fill="#dee2e6" class="hand" font-size="12">- Clean synchronous stack traces for debugging.</text>
+    <text x="488" y="232" fill="#ffec99" class="hand" font-size="11.5">Total time = max(call times), not sum!</text>
+  </g>
+
+  <!-- Card 3: DB & File Batch -->
+  <text x="240" y="306" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">3. DB Queries (10K) &amp; File I/O (50K)</text>
+  <g class="old">
+    <text x="48" y="336" fill="#ffa8a8" class="hand" font-size="12">- 10,000 DB queries / 200 pool = 50 batches x 200ms = 10s!</text>
+    <text x="48" y="360" fill="#ffa8a8" class="hand" font-size="12">- 50,000 files / 500 pool = 100 batches x 10ms = 1,000ms.</text>
+    <text x="48" y="384" fill="#dee2e6" class="hand" font-size="12">- ETL 1M records (150ms I/O / 151ms): 99.3% thread idle!</text>
+    <text x="48" y="416" fill="#adb5bd" class="hand" font-size="11.5">50,000 OS threads would consume ~50GB RAM!</text>
+  </g>
+  <g class="vnew">
+    <text x="48" y="336" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">- All 10K DB queries / 50K reads run in parallel!</text>
+    <text x="48" y="360" fill="#b2f2bb" class="mono" font-size="11.5">10K DB ~200ms  |  50K Files ~10ms  |  ETL 1M ~151ms</text>
+    <text x="48" y="384" fill="#dee2e6" class="hand" font-size="12">- Every I/O pause frees the OS thread for other VTs.</text>
+    <text x="48" y="416" fill="#ffec99" class="hand" font-size="11.5">No async/callback boilerplate needed.</text>
+  </g>
+
+  <!-- Card 4: Chat / 100K Persistent Connections -->
+  <text x="680" y="306" text-anchor="middle" fill="#d0bfff" class="hand" font-size="14" font-weight="700">4. Chat Servers (100K Persistent Conns)</text>
+  <g class="old">
+    <text x="488" y="336" fill="#ffa8a8" class="hand" font-size="12">- 100,000 OS threads x 1MB stack = ~100GB RAM crash!</text>
+    <text x="488" y="360" fill="#ffa8a8" class="hand" font-size="12">- 10K pool leaves 90K connections queued &amp; delayed.</text>
+    <text x="488" y="384" fill="#dee2e6" class="hand" font-size="12">- Raw NIO `Selector` loops are complex &amp; hard to debug.</text>
+  </g>
+  <g class="vnew">
+    <text x="488" y="336" fill="#b2f2bb" class="hand" font-size="12" font-weight="700">- 100,000 parked VTs = ~few hundred MB heap total!</text>
+    <text x="488" y="360" fill="#b2f2bb" class="hand" font-size="12">- Zero OS threads consumed while idle waiting for chat.</text>
+    <text x="488" y="384" fill="#dee2e6" class="hand" font-size="12">- Simple `connection.receiveMessage()` blocking loop.</text>
+  </g>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="466" width="860" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="484" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">16s LOOP:  0-8s: Native Thread Pool Limits  &lt;-&gt;  8-16s: Virtual Thread Production Throughput</text>
+  <rect x="32" y="494" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="494" width="0" height="6" rx="3" fill="#b2f2bb" />
+</svg>

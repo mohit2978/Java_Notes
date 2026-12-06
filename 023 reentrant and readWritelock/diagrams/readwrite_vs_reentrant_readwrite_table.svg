@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 550" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="67" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="920" height="550" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Simple (Non-Reentrant) ReadWriteLock vs Java `ReentrantReadWriteLock`</text>
+  <path filter="url(#sketch)" d="M 85 42 Q 460 48 835 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP: 6-ROW COMPARISON TABLE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="56" width="860" height="278" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="44" y="68" width="832" height="34" rx="7" fill="#121212" stroke="#868e96" stroke-width="1.3" />
+    <line x1="215" y1="68" x2="215" y2="322" stroke="#495057" stroke-width="1.2" />
+    <line x1="538" y1="68" x2="538" y2="322" stroke="#495057" stroke-width="1.2" />
+    <line x1="44" y1="142" x2="876" y2="142" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="184" x2="876" y2="184" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="226" x2="876" y2="226" stroke="#2b2b30" stroke-width="1" />
+    <line x1="44" y1="268" x2="876" y2="268" stroke="#2b2b30" stroke-width="1" />
+  </g>
+
+  <text x="129" y="90" text-anchor="middle" fill="#ffec99" class="hand" font-size="13.5" font-weight="700">Dimension</text>
+  <text x="376" y="90" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="13.5" font-weight="700">Simple ReadWriteLock (Basic / Interface)</text>
+  <text x="707" y="90" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="13.5" font-weight="700">`ReentrantReadWriteLock` (Standard Impl)</text>
+
+  <text x="54" y="122" fill="#ffec99" class="hand" font-size="12" font-weight="700">1. Java API Role</text>
+  <text x="226" y="122" fill="#dee2e6" class="hand" font-size="11.5">`ReadWriteLock` is ONLY an interface (2 methods)</text>
+  <text x="550" y="122" fill="#dee2e6" class="hand" font-size="11.5">Concrete implementation in `java.util.concurrent.locks`</text>
+
+  <text x="54" y="166" fill="#ffec99" class="hand" font-size="12" font-weight="700">2. Reader Re-Entry</text>
+  <text x="226" y="166" fill="#ffa8a8" class="hand" font-size="11.5">Blocks/deadlocks if a waiting writer exists!</text>
+  <text x="550" y="166" fill="#b2f2bb" class="hand" font-size="11.5">Allowed! Tracks per-thread `HoldCounter` (`readHoldCount`)</text>
+
+  <text x="54" y="208" fill="#ffec99" class="hand" font-size="12" font-weight="700">3. Writer Re-Entry</text>
+  <text x="226" y="208" fill="#ffa8a8" class="hand" font-size="11.5">Self-deadlocks if writer calls writeLock() again</text>
+  <text x="550" y="208" fill="#b2f2bb" class="hand" font-size="11.5">Allowed! Increments `writeHoldCount` (owner thread)</text>
+
+  <text x="54" y="250" fill="#ffec99" class="hand" font-size="12" font-weight="700">4. Lock Downgrade</text>
+  <text x="226" y="250" fill="#ffa8a8" class="hand" font-size="11.5">WriteLock -&gt; ReadLock blocks in naive impl</text>
+  <text x="550" y="250" fill="#b2f2bb" class="hand" font-size="11.5">SUPPORTED! Acquire readLock() while holding writeLock()</text>
+
+  <text x="54" y="294" fill="#ffec99" class="hand" font-size="12" font-weight="700">5. Fairness &amp; Stats</text>
+  <text x="226" y="294" fill="#dee2e6" class="hand" font-size="11.5">No fairness policy; risk of writer starvation</text>
+  <text x="550" y="294" fill="#dee2e6" class="hand" font-size="11.5">Optional `fair = true` mode + `getWriteHoldCount()`</text>
+
+  <!-- BOTTOM: UPGRADE VS DOWNGRADE & RULES SUMMARY -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="348" width="420" height="186" rx="12" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+    <rect x="470" y="348" width="420" height="186" rx="12" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+  </g>
+
+  <text x="240" y="374" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14.5" font-weight="700">Forbidden: Write Inside ReadLock OR Upgrade</text>
+  <text x="48" y="402" fill="#dee2e6" class="mono" font-size="11.5">lock.readLock().lock();</text>
+  <text x="48" y="424" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">lock.writeLock().lock(); // DEADLOCK FOREVER!</text>
+  <text x="48" y="454" fill="#ffc9c9" class="hand" font-size="11.5">- Upgrade (`Read` -&gt; `Write`) NOT supported in Java!</text>
+  <text x="48" y="476" fill="#ffc9c9" class="hand" font-size="11.5">  Thread waits for ITSELF to release readLock().</text>
+  <text x="48" y="504" fill="#ffec99" class="hand" font-size="11.5">- Mutating fields under `readLock()` -&gt; Race Condition!</text>
+
+  <text x="680" y="374" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14.5" font-weight="700">Supported: Lock Downgrading (`Write` -&gt; `Read`)</text>
+  <text x="490" y="402" fill="#dee2e6" class="mono" font-size="11.5">lock.writeLock().lock();</text>
+  <text x="490" y="424" fill="#b2f2bb" class="mono" font-size="11.5">data = update();</text>
+  <text x="490" y="446" fill="#ffec99" class="mono" font-size="11.5" font-weight="700">lock.readLock().lock();   // Downgrade BEFORE</text>
+  <text x="490" y="468" fill="#a5d8ff" class="mono" font-size="11.5" font-weight="700">lock.writeLock().unlock(); // releasing writeLock!</text>
+  <text x="490" y="502" fill="#dee2e6" class="hand" font-size="11.5">Prevents waiting writers from mutating before we read.</text>
+</svg>

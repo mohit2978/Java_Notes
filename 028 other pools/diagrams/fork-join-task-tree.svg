@@ -1,41 +1,109 @@
-<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-  <rect x="1" y="1" width="698" height="298" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
-
-  <rect x="270" y="20" width="160" height="44" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="350" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Task</text>
-
-  <rect x="40" y="120" width="120" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="100" y="148" text-anchor="middle" font-size="12" fill="#1e3a8a">Sub-Task 1</text>
-  <rect x="195" y="120" width="120" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="255" y="148" text-anchor="middle" font-size="12" fill="#1e3a8a">Sub-Task 2</text>
-  <rect x="385" y="120" width="120" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="445" y="148" text-anchor="middle" font-size="12" fill="#1e3a8a">Sub-Task 3</text>
-  <rect x="540" y="120" width="120" height="46" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="600" y="148" text-anchor="middle" font-size="12" fill="#1e3a8a">Sub-Task 4</text>
-
-  <path d="M300 64 L100 120" stroke="#64748b" stroke-width="1.5" marker-end="url(#f1)"/>
-  <path d="M330 64 L255 120" stroke="#64748b" stroke-width="1.5" marker-end="url(#f1)"/>
-  <path d="M370 64 L445 120" stroke="#64748b" stroke-width="1.5" marker-end="url(#f1)"/>
-  <path d="M400 64 L600 120" stroke="#64748b" stroke-width="1.5" marker-end="url(#f1)"/>
-  <text x="175" y="90" font-size="11" fill="#64748b">fork()</text>
-  <text x="290" y="90" font-size="11" fill="#64748b">fork()</text>
-  <text x="395" y="90" font-size="11" fill="#64748b">fork()</text>
-  <text x="480" y="90" font-size="11" fill="#64748b">fork()</text>
-
-  <rect x="270" y="236" width="160" height="44" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="350" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">Task (result)</text>
-
-  <path d="M100 166 L300 236" stroke="#16a34a" stroke-width="1.5" marker-end="url(#f2)"/>
-  <path d="M255 166 L330 236" stroke="#16a34a" stroke-width="1.5" marker-end="url(#f2)"/>
-  <path d="M445 166 L375 236" stroke="#16a34a" stroke-width="1.5" marker-end="url(#f2)"/>
-  <path d="M600 166 L410 236" stroke="#16a34a" stroke-width="1.5" marker-end="url(#f2)"/>
-  <text x="150" y="210" font-size="11" fill="#166534">join()</text>
-  <text x="290" y="215" font-size="11" fill="#166534">join()</text>
-  <text x="400" y="215" font-size="11" fill="#166534">join()</text>
-  <text x="470" y="210" font-size="11" fill="#166534">join()</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="100%" height="100%">
   <defs>
-    <marker id="f1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#64748b"/></marker>
-    <marker id="f2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#16a34a"/></marker>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#a5d8ff" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b2f2bb" />
+    </marker>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 12s animation: root Task -> fork() subtasks -> join() combined result */
+      @keyframes st1 { 0%, 32% { opacity: 1; } 34%, 99% { opacity: 0.45; } 100% { opacity: 1; } }
+      @keyframes st2 { 0%, 32% { opacity: 0.45; } 34%, 66% { opacity: 1; } 68%, 100% { opacity: 0.45; } }
+      @keyframes st3 { 0%, 66% { opacity: 0.45; } 68%, 99% { opacity: 1; } 100% { opacity: 0.45; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 816px; } }
+
+      .p1 { animation: st1 12s infinite; }
+      .p2 { animation: st2 12s infinite; }
+      .p3 { animation: st3 12s infinite; }
+      .pbar { animation: prog 12s linear infinite; }
+    </style>
   </defs>
+
+  <rect width="880" height="420" fill="#121212" rx="14" />
+  <text x="440" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">Fork / Join Task Tree (`RecursiveTask` / `RecursiveAction`)</text>
+  <path filter="url(#sketch)" d="M 135 42 Q 440 48 745 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- ROOT TASK -->
+  <g class="p1">
+    <g filter="url(#sketch)">
+      <rect x="315" y="60" width="250" height="48" rx="10" fill="url(#hatchGold)" stroke="#ffec99" stroke-width="2" />
+    </g>
+    <text x="440" y="88" text-anchor="middle" fill="#ffec99" class="hand" font-size="15.5" font-weight="700">Root Task (e.g., Sum 0..100)</text>
+  </g>
+
+  <!-- FORK ARROWS + SUBTASKS -->
+  <g class="p2">
+    <g filter="url(#sketch)">
+      <path d="M 355 108 L 125 170" fill="none" stroke="#a5d8ff" stroke-width="2" marker-end="url(#arrowCyan)" />
+      <path d="M 405 108 L 325 170" fill="none" stroke="#a5d8ff" stroke-width="2" marker-end="url(#arrowCyan)" />
+      <path d="M 475 108 L 555 170" fill="none" stroke="#a5d8ff" stroke-width="2" marker-end="url(#arrowCyan)" />
+      <path d="M 525 108 L 755 170" fill="none" stroke="#a5d8ff" stroke-width="2" marker-end="url(#arrowCyan)" />
+
+      <rect x="45" y="176" width="160" height="54" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+      <rect x="245" y="176" width="160" height="54" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+      <rect x="475" y="176" width="160" height="54" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+      <rect x="675" y="176" width="160" height="54" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+    </g>
+
+    <text x="195" y="138" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">fork()</text>
+    <text x="330" y="138" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">fork()</text>
+    <text x="510" y="138" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">fork()</text>
+    <text x="645" y="138" fill="#a5d8ff" class="mono" font-size="12" font-weight="700">fork()</text>
+
+    <text x="125" y="201" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Sub-Task 1</text>
+    <text x="125" y="220" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">parallel thread</text>
+
+    <text x="325" y="201" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Sub-Task 2</text>
+    <text x="325" y="220" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">parallel thread</text>
+
+    <text x="555" y="201" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Sub-Task 3</text>
+    <text x="555" y="220" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">parallel thread</text>
+
+    <text x="755" y="201" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Sub-Task 4</text>
+    <text x="755" y="220" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">parallel thread</text>
+  </g>
+
+  <!-- JOIN ARROWS + RESULT -->
+  <g class="p3">
+    <g filter="url(#sketch)">
+      <path d="M 125 230 L 355 296" fill="none" stroke="#b2f2bb" stroke-width="2" marker-end="url(#arrowGreen)" />
+      <path d="M 325 230 L 405 296" fill="none" stroke="#b2f2bb" stroke-width="2" marker-end="url(#arrowGreen)" />
+      <path d="M 555 230 L 475 296" fill="none" stroke="#b2f2bb" stroke-width="2" marker-end="url(#arrowGreen)" />
+      <path d="M 755 230 L 525 296" fill="none" stroke="#b2f2bb" stroke-width="2" marker-end="url(#arrowGreen)" />
+
+      <rect x="295" y="300" width="290" height="48" rx="10" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="2" />
+    </g>
+
+    <text x="195" y="274" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">join()</text>
+    <text x="330" y="274" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">join()</text>
+    <text x="510" y="274" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">join()</text>
+    <text x="645" y="274" fill="#b2f2bb" class="mono" font-size="12" font-weight="700">join()</text>
+
+    <text x="440" y="329" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="15.5" font-weight="700">Combined Task Result (e.g., 5050)</text>
+  </g>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="364" width="820" height="42" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="382" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">12s LOOP:  1. Split Root Task -&gt; 2. `fork()` Subtasks into Deques -&gt; 3. `join()` &amp; Merge Results (Divide &amp; Conquer)</text>
+  <rect x="32" y="392" width="816" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="392" width="0" height="6" rx="3" fill="#ffec99" />
 </svg>

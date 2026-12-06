@@ -1,223 +1,106 @@
-# Abstract class
+# Abstract Classes & Interfaces in Java
 
-### Imagine This Situation
+## 1. What Is an Interface?
 
-You are building a game with different shapes — Circle, Rectangle, Triangle. Every shape must have an `area()` method but the **calculation is different** for each.
+An **interface** is a contract that allows two systems to interact with each other without either system needing to know the internal implementation details of the other. In short, it achieves **abstraction**.
 
----
+* **Example:** If `System 1` needs to work with `System 2`, `System 2` exposes an interface. When `System 1` invokes `obj.fly()`, `System 1` relies solely on the contract and never needs to know how `fly()` is implemented inside `System 2`.
 
-### Attempt 1 — Just a Regular Class
+![Interface System Abstraction and Declaration Syntax](diagrams/01_interface_system_abstraction_and_syntax.svg)
+
+### Anatomy of an Interface Declaration
+
+Every interface definition consists of five parts:
+
+1. **Access Modifiers:** Top-level interfaces can only be `public` or package-private (default). They **cannot** be `protected` or `private`.
+2. **The `interface` Keyword.**
+3. **Interface Name** (by convention `PascalCase`, e.g., `Bird`).
+4. **Comma-Separated `extends` Clause (Optional):** An interface can extend one or more parent interfaces (`interface NonFlyingBirds extends Bird, LivingThings`). An interface can **only** `extends` other interfaces—never classes.
+5. **Interface Body** `{ ... }`.
 
 ```java
-class Shape {
-    double area() {
-        return 0;  // what do we even return here??
-    }
+public interface Bird {
+    public void fly();
+}
+
+interface NonFlyingBirds extends Bird, LivingThings {
+    public void walk();
+    public void breathe();
 }
 ```
 
-**Problems:**
-- `area()` has no meaningful body for a generic "Shape"
-- Someone can create `new Shape()` which makes no sense
-- Nothing **forces** subclasses to override `area()`
-
 ---
 
-### Attempt 2 — Abstract Class Solves It
+## 2. Why Do We Need Interfaces?
+
+### 1. 100% Abstraction (Contract Without Implementation)
+
+Interfaces define **what** a class must do without dictating **how** to do it. Each implementing class provides its own concrete execution details:
 
 ```java
-abstract class Shape {
-    abstract double area();   // no body, MUST be overridden
-
-    void display() {          // common method, all shapes share this
-        System.out.println("Area is: " + area());
-    }
+public interface Bird {
+    public void fly(); // Pure contract: no implementation body
 }
-```
 
-```java
-class Circle extends Shape {
-    double radius;
-    Circle(double r) { this.radius = r; }
-
+public class Eagle implements Bird {
     @Override
-    double area() { return Math.PI * radius * radius; }  // forced to implement
+    public void fly() {
+        System.out.println("Eagle fly");
+    }
 }
+```
 
-class Rectangle extends Shape {
-    double l, b;
-    Rectangle(double l, double b) { this.l = l; this.b = b; }
+### 2. Runtime Polymorphism
 
+Multiple classes can implement the same interface with different behaviors. Through a single interface reference type, the JVM dynamically dispatches the concrete method at runtime:
+
+```java
+public class Hen implements Bird {
     @Override
-    double area() { return l * b; }  // forced to implement
-}
-```
-
-```java
-Shape s1 = new Circle(5);
-Shape s2 = new Rectangle(4, 6);
-
-s1.display();   // Area is: 78.53
-s2.display();   // Area is: 24.0
-
-Shape s = new Shape();  // ERROR! cannot instantiate abstract class
-```
-
----
-
-### Why Not Just Use Interface?
-
-```java
-interface Shape {
-    double area();
-}
-```
-
-Interface works but **what if some methods are common** to all shapes?
-
-```java
-abstract class Shape {
-    abstract double area();      // different for each shape — no body
-
-    void display() {             // SAME for all shapes — has body
-        System.out.println("Area: " + area());
+    public void fly() {
+        System.out.println("Hen fly");
     }
+}
 
-    void describe() {            // SAME for all shapes — has body
-        System.out.println("I am a shape");
+public class Main {
+    public static void main(String[] args) {
+        Bird obj1 = new Eagle();
+        Bird obj2 = new Hen();
+
+        obj1.fly(); // Dynamically invokes Eagle.fly() -> "Eagle fly"
+        obj2.fly(); // Dynamically invokes Hen.fly()   -> "Hen fly"
     }
 }
 ```
 
-With interface you'd have to **repeat** `display()` and `describe()` in every class. Abstract class lets you **share common code** while still **forcing** subclasses to implement specific methods.
+### 3. Multiple Inheritance (Solving the Diamond Problem)
 
----
+Java forbids a class from extending multiple parent classes because of the **Diamond Problem**: if `class A` and `class B` both inherit from `Animal` and both define `void sound()` (or `void m1()`), then `class C extends A, B` creates compiler ambiguity over which `m1()` implementation to invoke.
 
-### The 3 Reasons You Need Abstract Class
+Interfaces eliminate this ambiguity because abstract interface declarations carry no conflicting method implementations—the implementing class `C` provides a single explicit body:
 
-```
-1. INCOMPLETE CONCEPT
-   Some classes represent ideas that are incomplete on their own
-   "Shape", "Animal", "Vehicle" — making an object of these makes no sense
-
-2. FORCE IMPLEMENTATION
-   abstract method forces every subclass to provide their own version
-   compiler throws error if they don't
-
-3. SHARE COMMON CODE
-   unlike interface, abstract class can have real method bodies
-   shared logic lives in one place
-```
-
----
-
-### Interface vs Abstract Class
-
-| | Interface | Abstract Class |
-|---|---|---|
-| Method body | ❌ (default only) | ✅ |
-| Constructor | ❌ | ✅ |
-| Variables | only `static final` | any type |
-| Multiple inherit | ✅ | ❌ |
-| Use when | pure contract | partial implementation |
-
----
-
-### In One Line
-
-> Abstract class is needed when a concept is **real enough to be a parent** but **too incomplete to be an object**.
-
-##  Why need interface then??
-
-
-Perfect question! Let me build the need step by step.
-
----
-
-### Problem 1 — Java has NO Multiple Inheritance
+![Animated Runtime Polymorphism and Solving the Diamond Problem](diagrams/02_polymorphism_and_diamond_problem_animated.svg)
 
 ```java
-abstract class Flyable {
-    abstract void fly();
+public interface A {
+    void m1();
 }
 
-abstract class Swimmable {
-    abstract void swim();
+public interface B {
+    void m1();
 }
 
-// COMPILER ERROR! Java doesn't allow this
-class Duck extends Flyable, Swimmable {  // ❌ cannot extend two classes
-}
-```
-
-Java said **NO** to multiple inheritance because of the **Diamond Problem**.
-
----
-
-### Diamond Problem — Why Java Blocked It
-
-```
-        Animal
-       /      \
-     Dog      Cat
-       \      /
-        ???
-```
-
-```java
-abstract class Animal {
-    void sound() { System.out.println("..."); }
-}
-
-class Dog extends Animal {
-    void sound() { System.out.println("Bark"); }
-}
-
-class Cat extends Animal {
-    void sound() { System.out.println("Meow"); }
-}
-
-// which sound() does this inherit?? Dog's or Cat's??
-class DogCat extends Dog, Cat {  // ❌ Java blocks this
+public class C implements A, B {
+    @Override
+    public void m1() {
+        System.out.println("Resolved cleanly by C");
+    }
 }
 ```
 
-Java blocks it because it doesn't know **which method to pick**. Ambiguity!
+### 4. Shared Behavior Across Unrelated Classes
 
----
-
-### Interface Solves This
-
-```java
-interface Flyable {
-    void fly();       // no body, no ambiguity
-}
-
-interface Swimmable {
-    void swim();      // no body, no ambiguity
-}
-
-// ✅ perfectly fine!
-class Duck implements Flyable, Swimmable {
-    public void fly()  { System.out.println("Duck flying"); }
-    public void swim() { System.out.println("Duck swimming"); }
-}
-```
-
-No ambiguity because **interface has no body** — Duck provides everything itself.
-
----
-
-### Problem 2 — Unrelated Classes Need Same Contract
-
-```java
-// These are completely unrelated classes
-class Bird { }
-class Airplane { }
-class Superman { }
-```
-
-They share **nothing in common** — can't put them under one abstract class. But they all can fly!
+Unrelated classes that do not belong to a common parent hierarchy can still share a uniform capability contract:
 
 ```java
 interface Flyable {
@@ -229,264 +112,340 @@ class Airplane implements Flyable { public void fly() { System.out.println("Airp
 class Superman implements Flyable { public void fly() { System.out.println("Superman flies"); } }
 ```
 
-Now you can do:
+All three can then be handled polymorphically via `List<Flyable>` even though `Bird`, `Airplane`, and `Superman` share no class lineage.
+
+### 5. Pure Contract Without State Baggage
+
+Unlike abstract classes, an interface forces zero inherited instance fields or unrelated helper methods onto implementers—it defines strictly the required contract.
+
+---
+
+## 3. Interface Rules: Methods, Constants, Access & Nested Interfaces
+
+![Interface Internals: Methods, Constants, Implementation & Nested Interfaces](diagrams/03_interface_rules_methods_fields_nested.svg)
+
+### Methods Inside an Interface
+
+* All standard method declarations inside an interface are implicitly **`public` and `abstract`**, whether written explicitly or omitted (`void m1();` is identical to `public abstract void m1();`).
+* Interface methods **cannot be declared `final`**, because implementers are required to override them and `final` forbids overriding.
+* *(Java 8+ added `default` and `static` methods with bodies for backward compatibility; Java 9 added `private` helper methods inside interfaces.)*
+
+### Fields Inside an Interface
+
+* All variables declared inside an interface are implicitly **`public static final` constants** (`int MAX_HEIGHT = 2000;` becomes `public static final int MAX_HEIGHT = 2000;`).
+* Interface fields cannot be `private` or `protected`, must be initialized at declaration, and cannot be reassigned afterward.
+
+### Overriding Access Modifiers & Implementation Rules
+
+* **Visibility Strictness Ladder** (most restrictive to most accessible):
+  `private` (class only) $\to$ `default` / package-private (same package) $\to$ `protected` (same package + subclasses everywhere) $\to$ `public` (everywhere).
+* An overriding method **cannot reduce visibility** (cannot use a stricter access specifier). Because interface methods are always `public`, implementing classes **must** declare those overridden methods `public`.
+* A **concrete** class implementing an interface must implement **every** unimplemented method in that interface hierarchy.
+* An **`abstract`** class implementing an interface is allowed to implement only **partial** methods and leave the rest for its concrete subclass:
 
 ```java
-Flyable f1 = new Bird();
-Flyable f2 = new Airplane();
-Flyable f3 = new Superman();
+public interface A {
+    void m1();
+    void m2();
+}
 
-// treat all the same way!
-for (Flyable f : List.of(f1, f2, f3)) {
-    f.fly();
+public abstract class B implements A {
+    @Override
+    public void m1() {
+        System.out.println("Hi");
+    }
+
+    public abstract void m3();
+}
+
+public class C extends B {
+    @Override
+    public void m2() { } // Remaining method from interface A
+
+    @Override
+    public void m3() { } // Abstract method from parent class B
 }
 ```
 
-Abstract class **can't** do this for unrelated classes — they'd have to share the same parent which makes no sense.
+* Note: An **abstract class can implement an interface**, whereas an **interface cannot extend or implement a class**.
 
----
+### Nested Interfaces
 
-### Problem 3 — Pure Contract, No Baggage
+An interface can be declared inside another interface or inside a class to group logically related contracts:
 
-Abstract class always carries **state and implementation** whether you want it or not:
-
-```java
-abstract class Flyable {
-    int speed;          // why does a contract need state?
-    String color;       // unwanted baggage!
-
-    void breathe() { }  // unrelated behavior forced on subclass
-}
-```
-
-Interface is a **pure contract** — just the rules, nothing extra:
+1. **Nested inside an interface:** Must be `public` (implicitly `public` if omitted).
+2. **Nested inside a class:** May use **any** access modifier (`public`, `protected`, package-private, or `private`).
+3. **Independent implementation:** Implementing the outer interface does **not** require implementing the inner interface (and vice versa), though a class may choose to implement both.
 
 ```java
-interface Flyable {
-    void fly();   // just the contract, nothing else
-}
-```
+// 1. Nested interface inside an interface
+public interface Bird {
+    void canFly();
 
----
-
-### The Real World Distinction
-
-```
-Abstract Class  →  "IS A" relationship
-Interface       →  "CAN DO" relationship
-```
-
-```java
-// IS A → abstract class
-abstract class Animal { }
-class Dog extends Animal { }     // Dog IS AN Animal ✅
-
-// CAN DO → interface
-interface Flyable { }
-class Bird implements Flyable { } // Bird CAN FLY ✅
-class Plane implements Flyable { } // Plane CAN FLY ✅
-// Bird and Plane are NOT the same thing, but both CAN FLY
-```
-
----
-
-### Summary
-
-| Situation | Use |
-|---|---|
-| Multiple inheritance needed | Interface ✅ |
-| Unrelated classes, same behavior | Interface ✅ |
-| Pure contract, no implementation | Interface ✅ |
-| Shared code + force implementation | Abstract Class ✅ |
-| "IS A" relationship | Abstract Class ✅ |
-| "CAN DO" relationship | Interface ✅ |
-
----
-
-### In One Line
-
-> Abstract class defines **what you are**. Interface defines **what you can do**. And since a class can only BE one thing but DO many things — you need both.
-
-## What is use of abstract class??
-
-Haha fair challenge! Let me defend abstract class properly.
-
----
-
-### Interface Can't Do These Things
-
----
-
-### 1. Constructors — Interface has NONE
-
-```java
-abstract class Animal {
-    String name;
-    int age;
-
-    Animal(String name, int age) {   // ✅ constructor in abstract class
-        this.name = name;
-        this.age = age;
+    public interface NonFlyingBird {
+        void canRun();
     }
 }
 
-class Dog extends Animal {
-    Dog(String name, int age) {
-        super(name, age);   // reusing parent constructor, no repetition
-    }
+public class Eagle implements Bird {
+    @Override
+    public void canFly() { }
 }
+
+public class Ostrich implements Bird.NonFlyingBird {
+    @Override
+    public void canRun() { }
+}
+
+// Implementing both outer and nested interfaces independently:
+public class SomeBird implements Bird, Bird.NonFlyingBird {
+    @Override
+    public void canFly() { }
+
+    @Override
+    public void canRun() { }
+}
+
+// Usage in main():
+Bird.NonFlyingBird obj = new Ostrich();
+obj.canRun();
 ```
 
-With interface:
 ```java
-interface Animal {
-    // no constructor possible ❌
-    // every class must initialize name, age themselves
-    // code repeated in EVERY implementing class
+// 2. Nested interface inside a class (supports protected / private / default / public)
+public class BirdHolder {
+    protected interface NonFlyingBird {
+        void canRun();
+    }
+}
+
+public class Penguin implements BirdHolder.NonFlyingBird {
+    @Override
+    public void canRun() { }
 }
 ```
 
 ---
 
-### 2. Instance Variables — Interface only allows `static final`
+## 4. Abstract Classes: Purpose & Capabilities
+
+> An **abstract class** is used when a concept is **real enough to serve as a common parent** (sharing state, constructors, and partial logic), yet **too incomplete to be instantiated directly** (`new Shape()` makes no sense).
+
+![Why Abstract Classes Exist: State, Partial Sharing & IS-A vs CAN-DO](diagrams/04_abstract_class_concepts_and_http_example.svg)
+
+### Why Regular Classes Fall Short
 
 ```java
-abstract class Animal {
-    String name;      // ✅ normal variable
-    int age;          // ✅ normal variable
-    String color;     // ✅ normal variable
+abstract class Shape {
+    abstract double area(); // No default body; subclasses are forced to implement
+
+    void display() {        // Shared logic written once for all subclasses
+        System.out.println("Area is: " + area());
+    }
 }
 
-interface Animal {
-    String name = "unknown";  // ❌ automatically static final
-                              // shared across ALL classes, can't be changed
+class Circle extends Shape {
+    double radius;
+    Circle(double r) { this.radius = r; }
+
+    @Override
+    double area() { return Math.PI * radius * radius; }
+}
+
+class Rectangle extends Shape {
+    double l, b;
+    Rectangle(double l, double b) { this.l = l; this.b = b; }
+
+    @Override
+    double area() { return l * b; }
 }
 ```
 
-Every object needs its **own** name and age — interface simply can't do this.
+Calling `new Shape()` fails at compile time, while `Shape s1 = new Circle(5); s1.display();` reuses `display()` cleanly.
+
+### Four Capabilities Interfaces Cannot Provide
+
+1. **Constructors for Common State Initialization:**
+   ```java
+   abstract class Animal {
+       String name;
+       int age;
+
+       Animal(String name, int age) {
+           this.name = name;
+           this.age = age;
+       }
+   }
+
+   class Dog extends Animal {
+       Dog(String name, int age) {
+           super(name, age); // Reuses parent initialization cleanly
+       }
+   }
+   ```
+   Interfaces cannot have constructors.
+
+2. **Mutable Instance Variables (Per-Object State):**
+   Each `Animal` or `HttpRequest` instance holds its own mutable `name`, `age`, `url`, or `token`. Interface fields are always `static final` constants shared globally across all implementations.
+
+3. **Partial Implementation with Stateful Shared Helpers:**
+   ```java
+   abstract class HttpRequest {
+       String url;
+       String token;
+
+       HttpRequest(String url, String token) {
+           this.url = url;
+           this.token = token;
+       }
+
+       void addAuthHeader() { System.out.println("Adding token: " + token); }
+       void logRequest()    { System.out.println("Calling: " + url); }
+
+       abstract void sendRequest(); // Varies per HTTP verb
+   }
+
+   class GetRequest extends HttpRequest {
+       GetRequest(String url, String token) { super(url, token); }
+       @Override void sendRequest() { System.out.println("GET " + url); }
+   }
+
+   class PostRequest extends HttpRequest {
+       PostRequest(String url, String token) { super(url, token); }
+       @Override void sendRequest() { System.out.println("POST " + url); }
+   }
+   ```
+
+4. **Non-Public Access Control (`protected`, package-private, `private`):**
+   Abstract classes can hide internal fields and helper methods using `protected` or `private`, whereas standard interface abstract methods are always `public`.
+
+### The Real-World Distinction: `IS-A` vs `CAN-DO`
+
+* **Abstract Class (`IS-A`):** Defines what an object **is** (`Dog extends Animal` — `Dog` *is an* `Animal`).
+* **Interface (`CAN-DO`):** Defines what an object **can do** (`Bird implements Flyable`, `Plane implements Flyable`). Since a class can only extend one parent identity yet implement many capabilities, both tools complement each other.
 
 ---
 
-### 3. Partial Implementation — Share SOME code, force REST
+## 5. Abstract Class vs Interface Comparison
 
-```java
-abstract class HttpRequest {
-    String url;
-    String token;
-
-    HttpRequest(String url, String token) {
-        this.url = url;
-        this.token = token;
-    }
-
-    // COMMON — same for all, implemented here
-    void addAuthHeader() {
-        System.out.println("Adding token: " + token);
-    }
-
-    void logRequest() {
-        System.out.println("Calling: " + url);
-    }
-
-    // DIFFERENT — each subclass decides this
-    abstract void sendRequest();
-}
-
-class GetRequest extends HttpRequest {
-    GetRequest(String url, String token) { super(url, token); }
-
-    void sendRequest() { System.out.println("GET " + url); }  // forced to implement
-}
-
-class PostRequest extends HttpRequest {
-    PostRequest(String url, String token) { super(url, token); }
-
-    void sendRequest() { System.out.println("POST " + url); }  // forced to implement
-}
-```
-
-`addAuthHeader()` and `logRequest()` written **once**, shared by all. Interface can't hold this shared stateful logic.
+![Abstract Class vs Interface Comparison and Decision Guide](diagrams/05_abstract_class_vs_interface_table.svg)
 
 ---
 
-### 4. Access Modifiers — Interface is always public
+## 6. Case Study: Template Method Design Pattern (Behavioral)
+
+In behavioral design patterns, objects collaborate cleanly while keeping responsibilities well distributed. The **Template Method Pattern** is the textbook showcase for using an **abstract class** instead of an interface:
+
+* **Goal:** Require all subclasses to execute a **fixed sequence of steps**, while allowing each subclass to supply its **own custom logic** for individual steps.
+* **Why an abstract class is required:** An abstract parent holds a `final` template method (concrete skeleton that child classes cannot override or reorder) alongside `abstract` hook methods (customized by each subclass). This requires partial implementation rather than 100% pure abstraction.
+
+![Animated Template Method Pattern: PaymentFlow Dry Run](diagrams/06_template_method_pattern_animated.svg)
+
+### Real-World Example: `PaymentFlow`
 
 ```java
-abstract class Animal {
-    protected String secret;          // ✅ protected
-    private void internalHelper() { } // ✅ private method
-    abstract void sound();            // ✅ can be any modifier
+public abstract class PaymentFlow {
+
+    public abstract void validateRequest();
+    public abstract void debitAmount();
+    public abstract void calculateFees();
+    public abstract void creditAmount();
+
+    // Template Method: `final` guarantees subclasses follow the exact step order
+    public final void sendMoney() {
+        validateRequest(); // Step 1
+        debitAmount();     // Step 2
+        calculateFees();   // Step 3
+        creditAmount();    // Step 4
+    }
 }
 
-interface Animal {
-    void sound();   // always public ❌ can't restrict access
+public class PayToFriend extends PaymentFlow {
+    @Override
+    public void validateRequest() {
+        System.out.println("Validate logic of PayToFriend");
+    }
+
+    @Override
+    public void debitAmount() {
+        System.out.println("Debit the Amount logic of PayToFriend");
+    }
+
+    @Override
+    public void calculateFees() {
+        System.out.println("0% fees charged");
+    }
+
+    @Override
+    public void creditAmount() {
+        System.out.println("Credit the full amount");
+    }
+}
+
+public class PayToMerchantFlow extends PaymentFlow {
+    @Override
+    public void validateRequest() {
+        System.out.println("Validate logic of PayToMerchantFlow");
+    }
+
+    @Override
+    public void debitAmount() {
+        System.out.println("Debit the Amount logic of PayToMerchantFlow");
+    }
+
+    @Override
+    public void calculateFees() {
+        System.out.println("2% fees charged");
+    }
+
+    @Override
+    public void creditAmount() {
+        System.out.println("Credit the remaining amount");
+    }
+}
+
+public class Client {
+    public static void main(String[] args) {
+        PaymentFlow obj = new PayToFriend();
+        obj.sendMoney();
+    }
 }
 ```
 
----
-
-### When Abstract Class is the RIGHT choice
-
-```
-Template Method Pattern — most classic use case
-```
+### Data Pipeline Example: `DataProcessor`
 
 ```java
 abstract class DataProcessor {
 
-    // TEMPLATE — defines the skeleton, order is fixed
+    // Template method: order is fixed
     final void process() {
-        readData();       // step 1
-        processData();    // step 2 — subclass decides this
-        saveData();       // step 3
+        readData();
+        processData(); // Subclass supplies custom parsing logic
+        saveData();
     }
 
-    void readData() { System.out.println("Reading data..."); }   // common
-    void saveData() { System.out.println("Saving data...");  }   // common
+    void readData() { System.out.println("Reading data..."); }
+    void saveData() { System.out.println("Saving data..."); }
 
-    abstract void processData();   // subclass must define this
+    abstract void processData();
 }
 
 class CSVProcessor extends DataProcessor {
-    void processData() { System.out.println("Processing CSV..."); }
+    @Override void processData() { System.out.println("Processing CSV..."); }
 }
 
 class JSONProcessor extends DataProcessor {
-    void processData() { System.out.println("Processing JSON..."); }
+    @Override void processData() { System.out.println("Processing JSON..."); }
 }
 ```
 
-```java
-DataProcessor p1 = new CSVProcessor();
-p1.process();
-// Reading data...
-// Processing CSV...
-// Saving data...
-```
-
-Interface could never do this — it can't hold the stateful ordered skeleton.
-
- ![alt text](<006template momento interpretor_240926_093420_260423_140407_0.png>) ![alt text](<006template momento interpretor_240926_093420_260423_140407_1.png>)
-
- ![alt text](<006template momento interpretor_240926_093420_260423_140407_2.png>)
----
-
-### Summary
-
-| Feature | Abstract Class | Interface |
-|---|---|---|
-| Constructor | ✅ | ❌ |
-| Instance variables | ✅ | ❌ only static final |
-| Private methods | ✅ | ❌ |
-| Partial implementation | ✅ | ❌ |
-| Multiple inheritance | ❌ | ✅ |
-| Unrelated classes | ❌ | ✅ |
+Calling `new CSVProcessor().process()` prints:
+1. `Reading data...`
+2. `Processing CSV...`
+3. `Saving data...`
 
 ---
 
-### One Line
+### Key Takeaway
 
-> Use **interface** when unrelated classes share a behavior. Use **abstract class** when related classes share **code, state, and structure**.
-
-
-![alt text](<008interface basics_240516_233050_250714_011529_1.jpg>) ![alt text](<008interface basics_240516_233050_250714_011529_2.jpg>) ![alt text](<008interface basics_240516_233050_250714_011529_3.jpg>) ![alt text](<008interface basics_240516_233050_250714_011529_4.jpg>) ![alt text](<008interface basics_240516_233050_250714_011529_5.jpg>) ![alt text](<008interface basics_240516_233050_250714_011529_6.jpg>)
+> Use an **interface** when unrelated classes share a **capability (`CAN-DO`)**, require multiple inheritance, or need a 100% pure contract. Use an **abstract class** when related classes share **state, constructors, common helper methods, or a fixed Template Method execution skeleton (`IS-A`)**.

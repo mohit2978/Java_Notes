@@ -1,44 +1,89 @@
-<svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-  <rect x="1" y="1" width="678" height="218" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="23" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchPurple" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#d0bfff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGreen" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b2f2bb" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#a5d8ff" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#b2f2bb" />
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#d0bfff" />
+    </marker>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    </style>
+  </defs>
 
-  <text x="90" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Submission Queue</text>
-  <g>
-    <rect x="30" y="40" width="120" height="30" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.5"/>
-    <line x1="60" y1="40" x2="60" y2="70" stroke="#a21caf" stroke-width="1"/>
-    <line x1="90" y1="40" x2="90" y2="70" stroke="#a21caf" stroke-width="1"/>
-    <line x1="120" y1="40" x2="120" y2="70" stroke="#a21caf" stroke-width="1"/>
-    <text x="135" y="60" text-anchor="middle" font-size="11" fill="#701a75">Task3</text>
+  <rect width="880" height="340" fill="#121212" rx="14" />
+  <text x="440" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">WorkStealing / `ForkJoinPool` Architecture: Submission Queue &amp; Thread Deques</text>
+  <path filter="url(#sketch)" d="M 85 42 Q 440 48 795 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- LEFT: SUBMISSION QUEUE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="70" width="235" height="202" rx="12" fill="#18181b" stroke="#d0bfff" stroke-width="1.8" />
+    <rect x="48" y="132" width="198" height="46" rx="7" fill="url(#hatchPurple)" stroke="#d0bfff" stroke-width="1.6" />
+    <line x1="98" y1="132" x2="98" y2="178" stroke="#d0bfff" stroke-width="1.2" />
+    <line x1="148" y1="132" x2="148" y2="178" stroke="#d0bfff" stroke-width="1.2" />
+    <line x1="198" y1="132" x2="198" y2="178" stroke="#d0bfff" stroke-width="1.2" />
+    <path d="M 265 155 L 320 155" fill="none" stroke="#d0bfff" stroke-width="2.2" marker-end="url(#arrowPurple)" />
   </g>
-  <text x="90" y="90" text-anchor="middle" font-size="10.5" fill="#64748b">tasks land here when all threads are busy</text>
+  <text x="147" y="96" text-anchor="middle" fill="#d0bfff" class="hand" font-size="14.5" font-weight="700">Shared Submission Queue</text>
+  <text x="147" y="114" text-anchor="middle" fill="#adb5bd" class="hand" font-size="11">pool.submit() places tasks here</text>
+  <text x="222" y="160" text-anchor="middle" fill="#ffffff" class="mono" font-size="12" font-weight="700">Task3</text>
+  <text x="147" y="206" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">Tasks wait here whenever all</text>
+  <text x="147" y="224" text-anchor="middle" fill="#dee2e6" class="hand" font-size="11.5">worker threads are busy.</text>
 
-  <rect x="260" y="30" width="140" height="120" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="330" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Thread Pool</text>
-  <rect x="278" y="50" width="104" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="330" y="70" text-anchor="middle" font-size="12" fill="#1e3a8a">Thread T1</text>
-  <rect x="278" y="100" width="104" height="30" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="330" y="120" text-anchor="middle" font-size="12" fill="#14532d">Thread T2</text>
-
-  <path d="M382 65 H420" stroke="#2563eb" stroke-width="1.5" marker-end="url(#w1)"/>
-  <path d="M382 115 H420" stroke="#16a34a" stroke-width="1.5" marker-end="url(#w1)"/>
-
-  <g>
-    <rect x="420" y="50" width="120" height="30" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-    <line x1="450" y1="50" x2="450" y2="80" stroke="#2563eb" stroke-width="1"/>
-    <line x1="480" y1="50" x2="480" y2="80" stroke="#2563eb" stroke-width="1"/>
-    <line x1="510" y1="50" x2="510" y2="80" stroke="#2563eb" stroke-width="1"/>
+  <!-- MIDDLE: THREAD POOL -->
+  <g filter="url(#sketch)">
+    <rect x="328" y="70" width="195" height="202" rx="12" fill="#18181b" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="348" y="106" width="155" height="58" rx="9" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="348" y="190" width="155" height="58" rx="9" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.8" />
+    <path d="M 523 135 L 580 135" fill="none" stroke="#a5d8ff" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+    <path d="M 523 219 L 580 219" fill="none" stroke="#b2f2bb" stroke-width="2.2" marker-end="url(#arrowGreen)" />
   </g>
-  <text x="480" y="95" text-anchor="middle" font-size="10.5" fill="#1e3a8a">T1's work-stealing deque</text>
+  <text x="425" y="94" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">Thread Pool</text>
+  <text x="425" y="132" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Thread T1</text>
+  <text x="425" y="150" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">runs Task1</text>
 
-  <g>
-    <rect x="420" y="100" width="120" height="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-    <line x1="450" y1="100" x2="450" y2="130" stroke="#16a34a" stroke-width="1"/>
-    <line x1="480" y1="100" x2="480" y2="130" stroke="#16a34a" stroke-width="1"/>
-    <line x1="510" y1="100" x2="510" y2="130" stroke="#16a34a" stroke-width="1"/>
-    <text x="435" y="120" text-anchor="middle" font-size="10" fill="#14532d">ST2</text>
+  <text x="425" y="216" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="14" font-weight="700">Thread T2</text>
+  <text x="425" y="234" text-anchor="middle" fill="#dee2e6" class="mono" font-size="11">runs Task2 (forks ST1/ST2)</text>
+
+  <!-- RIGHT: PER-THREAD WORK-STEALING DEQUES -->
+  <g filter="url(#sketch)">
+    <rect x="588" y="70" width="262" height="202" rx="12" fill="#18181b" stroke="#868e96" stroke-width="1.8" />
+    <!-- T1 Deque -->
+    <rect x="610" y="112" width="218" height="44" rx="7" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.6" />
+    <line x1="664" y1="112" x2="664" y2="156" stroke="#a5d8ff" stroke-width="1.1" />
+    <line x1="718" y1="112" x2="718" y2="156" stroke="#a5d8ff" stroke-width="1.1" />
+    <line x1="772" y1="112" x2="772" y2="156" stroke="#a5d8ff" stroke-width="1.1" />
+    <!-- T2 Deque -->
+    <rect x="610" y="196" width="218" height="44" rx="7" fill="url(#hatchGreen)" stroke="#b2f2bb" stroke-width="1.6" />
+    <line x1="664" y1="196" x2="664" y2="240" stroke="#b2f2bb" stroke-width="1.1" />
+    <line x1="718" y1="196" x2="718" y2="240" stroke="#b2f2bb" stroke-width="1.1" />
+    <line x1="772" y1="196" x2="772" y2="240" stroke="#b2f2bb" stroke-width="1.1" />
   </g>
-  <text x="480" y="145" text-anchor="middle" font-size="10.5" fill="#14532d">T2's work-stealing deque</text>
+  <text x="719" y="96" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14" font-weight="700">Work-Stealing Deques (`fork()`)</text>
+  <text x="719" y="172" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="11.5">T1's Work-Stealing Deque (Empty)</text>
+  <text x="637" y="223" text-anchor="middle" fill="#ffffff" class="mono" font-size="12.5" font-weight="700">ST2</text>
+  <text x="719" y="256" text-anchor="middle" fill="#b2f2bb" class="hand" font-size="11.5">T2's Work-Stealing Deque (holds ST2)</text>
 
-  <text x="330" y="190" text-anchor="middle" font-size="11.5" fill="#334155">Each thread has its own deque; the pool shares one Submission Queue.</text>
-
-  <defs><marker id="w1" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#334155"/></marker></defs>
+  <!-- FOOTER RULE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="286" width="820" height="38" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.4" />
+  </g>
+  <text x="440" y="310" text-anchor="middle" fill="#ffec99" class="hand" font-size="12.5">One shared Submission Queue (`submit()`) + Each thread owns a double-ended Work-Stealing Deque (`fork()`).</text>
 </svg>

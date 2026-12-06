@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="100%" height="100%">
+  <defs>
+    <filter id="sketch" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="17" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+    </filter>
+    <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#a5d8ff" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffec99" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <pattern id="hatchRose" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffa8a8" stroke-width="1.2" stroke-opacity="0.16" />
+    </pattern>
+    <style>
+      .hand { font-family: 'Virgil', 'Segoe Print', 'Comic Sans MS', cursive, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+
+      /* 18s cycle showing Scenarios 1, 2, and 3:
+         0-33%  : Scenario 1 — submit() AFTER shutdown() throws RejectedExecutionException!
+         33-66% : Scenario 2 — shutdown() unblocks main immediately; 5s submitted task still finishes!
+         66-100%: Scenario 3 — awaitTermination(3s) blocks main for 3s -> returns false (6s task still active)!
+      */
+      @keyframes sc1 { 0%, 32% { opacity: 1; } 34%, 99% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes sc2 { 0%, 32% { opacity: 0; } 34%, 65% { opacity: 1; } 67%, 100% { opacity: 0; } }
+      @keyframes sc3 { 0%, 65% { opacity: 0; } 67%, 99% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes prog { 0% { width: 0px; } 100% { width: 856px; } }
+
+      .s1 { animation: sc1 18s infinite; }
+      .s2 { animation: sc2 18s infinite; }
+      .s3 { animation: sc3 18s infinite; }
+      .pbar { animation: prog 18s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="920" height="520" fill="#121212" rx="14" />
+  <text x="460" y="34" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="20" font-weight="700">`shutdown()` vs `awaitTermination()` vs `shutdownNow()` (Animated Scenarios)</text>
+  <path filter="url(#sketch)" d="M 80 42 Q 460 48 840 41" fill="none" stroke="#ffec99" stroke-width="2" stroke-linecap="round" />
+
+  <!-- TOP: 3 METHODS COMPARISON CARDS -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="56" width="272" height="162" rx="11" fill="url(#hatchCyan)" stroke="#a5d8ff" stroke-width="1.8" />
+    <rect x="324" y="56" width="272" height="162" rx="11" fill="url(#hatchGold)" stroke="#ffec99" stroke-width="1.8" />
+    <rect x="618" y="56" width="272" height="162" rx="11" fill="url(#hatchRose)" stroke="#ffa8a8" stroke-width="1.8" />
+  </g>
+
+  <text x="166" y="82" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14.5" font-weight="700">1. `shutdown()`</text>
+  <text x="46" y="108" fill="#dee2e6" class="hand" font-size="11.5">- Orderly shutdown (no force).</text>
+  <text x="46" y="130" fill="#ffa8a8" class="hand" font-size="11.5">- Rejects NEW `submit()` tasks.</text>
+  <text x="46" y="152" fill="#b2f2bb" class="hand" font-size="11.5">- Existing &amp; queued tasks finish.</text>
+  <text x="46" y="174" fill="#ffec99" class="hand" font-size="11.5">- Does NOT block calling thread.</text>
+  <text x="46" y="198" fill="#adb5bd" class="mono" font-size="11">Returns: void</text>
+
+  <text x="460" y="82" text-anchor="middle" fill="#ffec99" class="hand" font-size="14.5" font-weight="700">2. `awaitTermination(t, u)`</text>
+  <text x="340" y="108" fill="#dee2e6" class="hand" font-size="11.5">- Optional; called AFTER shutdown.</text>
+  <text x="340" y="130" fill="#ffec99" class="hand" font-size="11.5">- BLOCKS caller up to timeout `t`.</text>
+  <text x="340" y="152" fill="#b2f2bb" class="hand" font-size="11.5">- Returns `true` if terminated inside `t`.</text>
+  <text x="340" y="174" fill="#ffa8a8" class="hand" font-size="11.5">- Returns `false` if still running at `t`.</text>
+  <text x="340" y="198" fill="#adb5bd" class="mono" font-size="11">Returns: boolean</text>
+
+  <text x="754" y="82" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14.5" font-weight="700">3. `shutdownNow()`</text>
+  <text x="634" y="108" fill="#dee2e6" class="hand" font-size="11.5">- Best-effort immediate stop.</text>
+  <text x="634" y="130" fill="#ffa8a8" class="hand" font-size="11.5">- Interrupts actively running tasks.</text>
+  <text x="634" y="152" fill="#ffa8a8" class="hand" font-size="11.5">- Halts all queued waiting tasks.</text>
+  <text x="634" y="174" fill="#ffec99" class="hand" font-size="11.5">- Unstarted tasks never complete.</text>
+  <text x="634" y="198" fill="#adb5bd" class="mono" font-size="11">Returns: List&lt;Runnable&gt;</text>
+
+  <!-- BOTTOM: ANIMATED SCENARIO TRACE -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="232" width="860" height="220" rx="12" fill="#18181b" stroke="#dee2e6" stroke-width="1.8" />
+    <rect x="46" y="264" width="430" height="172" rx="8" fill="#121212" stroke="#868e96" stroke-width="1.3" />
+    <rect x="492" y="264" width="380" height="172" rx="8" fill="#121212" stroke="#a5d8ff" stroke-width="1.3" />
+  </g>
+  <text x="460" y="254" text-anchor="middle" fill="#f8f9fa" class="hand" font-size="14.5" font-weight="700">Animated Execution Trace Across Scenarios 1, 2 &amp; 3</text>
+
+  <!-- Scenario 1 -->
+  <g class="s1">
+    <text x="261" y="290" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">Scenario 1: Submit After `shutdown()`</text>
+    <text x="62" y="320" fill="#a5d8ff" class="mono" font-size="11.5">poolObj.submit(task1);     // Accepted ✓</text>
+    <text x="62" y="346" fill="#ffec99" class="mono" font-size="11.5">poolObj.shutdown();        // State -&gt; SHUTDOWN</text>
+    <text x="62" y="372" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">poolObj.submit(task2);     // REJECTED ✕</text>
+
+    <text x="682" y="290" text-anchor="middle" fill="#ffa8a8" class="hand" font-size="14" font-weight="700">Result: Runtime Exception</text>
+    <text x="510" y="324" fill="#ffa8a8" class="mono" font-size="11">Exception in thread "main":</text>
+    <text x="510" y="348" fill="#ffc9c9" class="mono" font-size="11">RejectedExecutionException</text>
+    <text x="510" y="382" fill="#dee2e6" class="hand" font-size="12">New submissions blocked once shutdown() starts.</text>
+  </g>
+
+  <!-- Scenario 2 -->
+  <g class="s2">
+    <text x="261" y="290" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Scenario 2: `shutdown()` Is Non-Blocking</text>
+    <text x="62" y="320" fill="#b2f2bb" class="mono" font-size="11.5">pool.submit(() -&gt; { sleep(5000); sout("new task"); });</text>
+    <text x="62" y="346" fill="#ffec99" class="mono" font-size="11.5">pool.shutdown();   // Does NOT wait 5s!</text>
+    <text x="62" y="372" fill="#a5d8ff" class="mono" font-size="11.5">sout("Main thread unblocked and finished");</text>
+
+    <text x="682" y="290" text-anchor="middle" fill="#a5d8ff" class="hand" font-size="14" font-weight="700">Console Output Timeline</text>
+    <text x="510" y="324" fill="#a5d8ff" class="mono" font-size="11.5">t=0s: Main thread unblocked &amp; finished</text>
+    <text x="510" y="352" fill="#b2f2bb" class="mono" font-size="11.5">t=5s: new task  (worker finishes unharmed!)</text>
+    <text x="510" y="386" fill="#dee2e6" class="hand" font-size="11.5">shutdown() never interrupts already submitted tasks.</text>
+  </g>
+
+  <!-- Scenario 3 -->
+  <g class="s3">
+    <text x="261" y="290" text-anchor="middle" fill="#ffec99" class="hand" font-size="14" font-weight="700">Scenario 3: `awaitTermination(3, SECONDS)`</text>
+    <text x="62" y="320" fill="#b2f2bb" class="mono" font-size="11.5">pool.submit(() -&gt; { sleep(6000); sout("new task"); });</text>
+    <text x="62" y="346" fill="#ffec99" class="mono" font-size="11.5">pool.shutdown();</text>
+    <text x="62" y="372" fill="#ffec99" class="mono" font-size="11.5" font-weight="700">boolean done = pool.awaitTermination(3, SECONDS);</text>
+
+    <text x="682" y="290" text-anchor="middle" fill="#ffec99" class="hand" font-size="14" font-weight="700">Console Output Timeline</text>
+    <text x="510" y="324" fill="#ffec99" class="mono" font-size="11.5">t=0..3s: Main BLOCKS waiting (task needs 6s)</text>
+    <text x="510" y="352" fill="#ffa8a8" class="mono" font-size="11.5" font-weight="700">t=3s: isExecutorTerminated: false</text>
+    <text x="510" y="382" fill="#b2f2bb" class="mono" font-size="11.5">t=6s: new task  (task still runs to completion)</text>
+  </g>
+
+  <!-- PROGRESS BAR -->
+  <g filter="url(#sketch)">
+    <rect x="30" y="464" width="860" height="44" rx="8" fill="#18181b" stroke="#495057" stroke-width="1.5" />
+  </g>
+  <text x="48" y="483" fill="#adb5bd" class="hand" font-size="11.5" font-weight="700">18s LOOP:  0-6s: Scenario 1 (Rejected)  -&gt;  6-12s: Scenario 2 (shutdown non-blocking)  -&gt;  12-18s: Scenario 3 (awaitTermination)</text>
+  <rect x="32" y="494" width="856" height="6" rx="3" fill="#2b2b30" />
+  <rect class="pbar" x="32" y="494" width="0" height="6" rx="3" fill="#ffec99" />
+</svg>
