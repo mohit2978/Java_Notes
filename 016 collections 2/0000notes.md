@@ -11,6 +11,7 @@
 5. [The `equals()` / `hashCode()` contract](#5-the-equals--hashcode-contract)
 6. [`LinkedHashMap` & LRU cache](#6-linkedhashmap--lru-cache)
 7. [`TreeMap`, `SortedMap`, `NavigableMap`](#7-treemap-sortedmap-navigablemap)
+   - [7.3 `HashMap` vs `LinkedHashMap` vs `TreeMap` (animated dry run)](#73-hashmap-vs-linkedhashmap-vs-treemap-animated-dry-run)
 8. [Other maps: `Hashtable`, `EnumMap`, `IdentityHashMap`, `WeakHashMap`](#8-other-maps)
 9. [`ConcurrentHashMap` & thread safety](#9-concurrenthashmap--thread-safety)
 10. [`Set` & `HashSet` internals](#10-set--hashset-internals)
@@ -543,6 +544,10 @@ access order:  [1, 21, 141, 25, 23]
 
 > `HashMap` printed 25 before 141 because `25 & 15 = 9` and `141 & 15 = 13`: it simply walks buckets 0 to 15.
 
+**Access order, animated** (the real output is in section 7.3's demo: `[kiwi, banana, peach, mango, apple]`, and after `put("grape")` with capacity 5, `kiwi` is evicted):
+
+![LinkedHashMap access order and LRU eviction, animated](linkedhashmap_access_order_animated.svg)
+
 ### 6.1 LRU cache in 10 lines (very common interview task)
 
 ![LRU cache](lru_cache.svg)
@@ -722,6 +727,151 @@ TreeMap rejects null keys
 ```
 
 Other classic `TreeMap` uses: event timelines (`floorKey(timestamp)`), interval booking (check `floorEntry`/`ceilingEntry` for overlap), leaderboards, IP-range lookup.
+
+### 7.3 `HashMap` vs `LinkedHashMap` vs `TreeMap` (animated dry run)
+
+All three implement `Map` and accept the same `put`/`get` calls. What differs is **how they store entries**, and therefore **the order you get back**, **how fast they are**, and **what the key must provide**.
+
+#### Dry run: the same 5 puts into all three
+
+`put("mango")`, `put("apple")`, `put("kiwi")`, `put("banana")`, `put("peach")`. The bucket indices and tree shapes below come from the real JDK objects (read with reflection), not from a guess.
+
+![Same 5 puts into HashMap, LinkedHashMap and TreeMap, animated](three_maps_insert_animated.svg)
+
+| key | `hashCode()` | bucket `(h ^ h>>>16) & 15` | where it lands in the TreeMap |
+|---|---|---|---|
+| mango | 103662530 | 15 | first key → black root |
+| apple | 93029210 | 1 | `apple < mango` → left child, red |
+| kiwi | 3292336 | 2 | `< mango`, `> apple` → right of apple. **Red under red**, so a **rotation** makes kiwi the root (apple and mango become its children) |
+| banana | -1396355227 | 0 | `< kiwi`, `> apple` → right of apple. Red under red with a **red uncle** (mango), so **recolor**: apple and mango turn black |
+| peach | 106539633 | 8 | `> kiwi`, `> mango` → right of mango, red. Nothing to fix |
+
+* **HashMap**: each key goes to `table[index]`. Iteration **scans the buckets 0 → 15**, so the order is whatever the hashes give: `banana, apple, kiwi, peach, mango`. Add more keys and it can change completely after a resize.
+* **LinkedHashMap**: exactly the same buckets, **plus** every entry gets `before`/`after` pointers forming a doubly linked list in insertion order. Iteration walks that list: `mango, apple, kiwi, banana, peach`.
+* **TreeMap**: no array and no hashing. Each key walks down from the root using `compareTo` and is placed as a leaf, then the red-black rules (rotate/recolor) keep the tree balanced. Iteration is an **in-order walk** (left → node → right), so it is always sorted: `apple, banana, kiwi, mango, peach`.
+
+#### Dry run: `get("banana")`
+
+![get() in HashMap, LinkedHashMap and TreeMap, animated](three_maps_get_animated.svg)
+
+* HashMap and LinkedHashMap: hash → bucket 0 → `equals()` → found. **One bucket, regardless of size: O(1) on average.** LinkedHashMap does **not** use its list for lookups; the list only matters for iteration order.
+* TreeMap: `banana < kiwi` → left, `banana > apple` → right, `banana == banana`. That's **3 comparisons, and about 20 with 1,000,000 keys: O(log n)**.
+
+#### Real run
+
+```java
+import java.util.*;
+
+public class ThreeMapsDemo {
+    public static void main(String[] args) {
+        String[] keys = {"mango", "apple", "kiwi", "banana", "peach"};
+        Map<String, Integer> hash = new HashMap<>();
+        Map<String, Integer> linked = new LinkedHashMap<>();
+        TreeMap<String, Integer> tree = new TreeMap<>();
+        for (String k : keys) {
+            hash.put(k, k.length());
+            linked.put(k, k.length());
+            tree.put(k, k.length());
+        }
+        System.out.println("inserted      : " + String.join(", ", keys));
+        System.out.println("HashMap       : " + hash.keySet() + "   <- bucket order");
+        System.out.println("LinkedHashMap : " + linked.keySet() + "   <- insertion order");
+        System.out.println("TreeMap       : " + tree.keySet() + "   <- sorted order");
+
+        // re-putting an existing key does not change insertion order
+        linked.put("mango", 99);
+        System.out.println("LinkedHashMap after put(mango, 99): " + linked.keySet());
+
+        // access order: get() moves the entry to the end
+        Map<String, Integer> access = new LinkedHashMap<>(16, 0.75f, true);
+        for (String k : keys) access.put(k, 1);
+        access.get("mango");
+        access.get("apple");
+        System.out.println("access-order LinkedHashMap after get(mango), get(apple): " + access.keySet());
+
+        // LRU cache: capacity 5, evict the eldest (head) on overflow
+        Map<String, Integer> lru = new LinkedHashMap<>(16, 0.75f, true) {
+            @Override protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) { return size() > 5; }
+        };
+        for (String k : keys) lru.put(k, 1);
+        lru.get("mango");
+        lru.get("apple");
+        lru.put("grape", 1);
+        System.out.println("LRU(5) after get(mango), get(apple), put(grape): " + lru.keySet());
+
+        // TreeMap navigation that the other two cannot do
+        System.out.println("firstKey=" + tree.firstKey() + ", lastKey=" + tree.lastKey()
+                + ", ceilingKey(c)=" + tree.ceilingKey("c") + ", headMap(kiwi)=" + tree.headMap("kiwi").keySet());
+
+        // custom order: a Comparator decides
+        TreeMap<String, Integer> byLength = new TreeMap<>(Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder()));
+        byLength.putAll(hash);
+        System.out.println("TreeMap by length, then reverse: " + byLength.keySet());
+
+        // null keys
+        hash.put(null, 0);
+        linked.put(null, 0);
+        System.out.println("HashMap null key ok: " + hash.containsKey(null) + ", LinkedHashMap null key ok: " + linked.containsKey(null));
+        try {
+            tree.put(null, 0);
+        } catch (NullPointerException e) {
+            System.out.println("TreeMap.put(null) -> NullPointerException (compareTo on null)");
+        }
+
+        // a TreeMap uses compareTo, not equals: "Apple" and "apple" are one key here
+        TreeMap<String, Integer> ci = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        ci.put("apple", 1);
+        ci.put("Apple", 2);
+        System.out.println("case-insensitive TreeMap: " + ci + "  size=" + ci.size());
+    }
+}
+```
+
+Output:
+
+```
+inserted      : mango, apple, kiwi, banana, peach
+HashMap       : [banana, apple, kiwi, peach, mango]   <- bucket order
+LinkedHashMap : [mango, apple, kiwi, banana, peach]   <- insertion order
+TreeMap       : [apple, banana, kiwi, mango, peach]   <- sorted order
+LinkedHashMap after put(mango, 99): [mango, apple, kiwi, banana, peach]
+access-order LinkedHashMap after get(mango), get(apple): [kiwi, banana, peach, mango, apple]
+LRU(5) after get(mango), get(apple), put(grape): [banana, peach, mango, apple, grape]
+firstKey=apple, lastKey=peach, ceilingKey(c)=kiwi, headMap(kiwi)=[apple, banana]
+TreeMap by length, then reverse: [kiwi, peach, mango, apple, banana]
+HashMap null key ok: true, LinkedHashMap null key ok: true
+TreeMap.put(null) -> NullPointerException (compareTo on null)
+case-insensitive TreeMap: {apple=2}  size=1
+```
+
+Things to notice:
+* `put(mango, 99)` on an existing key **keeps mango's original position** in an insertion-order LinkedHashMap. Only access order moves entries.
+* The case-insensitive TreeMap kept **one** entry: TreeMap decides "same key" with `compareTo(...) == 0`, **not** `equals`. The key keeps the first spelling (`apple`), and the value was replaced by 2.
+* With a `Comparator`, TreeMap can sort by anything. Here it sorts by length, then reverse alphabetically.
+
+**Rough speed** (1M random `Integer` keys, put + get + iterate, after warm-up; your numbers will differ, but the ranking won't):
+
+```
+HashMap        393 ms
+LinkedHashMap  585 ms
+TreeMap       2628 ms
+```
+
+#### Summary
+
+![HashMap vs LinkedHashMap vs TreeMap comparison](three_maps_comparison.svg)
+
+**How to choose:**
+* You only need fast lookups → **HashMap** (the default choice).
+* You need a predictable order (insertion order, JSON-like output, "first seen"), or an LRU cache → **LinkedHashMap**.
+* You need sorted keys, ranges (`subMap`, `headMap`), or nearest-key lookups (`floorKey`, `ceilingKey`) → **TreeMap**.
+* You need thread safety → `ConcurrentHashMap` (hash, unordered) or `ConcurrentSkipListMap` (sorted). None of these three are thread-safe.
+
+**Interview one-liners:**
+* *"Why is HashMap iteration order unpredictable?"* It follows bucket indices, which depend on the hashes and the table size. A resize reshuffles them.
+* *"Does LinkedHashMap lookup use the linked list?"* No. Lookup is the same hashing as HashMap; the list exists only for iteration order and LRU.
+* *"Why does TreeMap reject a null key?"* It has to call `compareTo` on the key (a `Comparator` that handles null would allow it).
+* *"Which one uses `hashCode`?"* HashMap and LinkedHashMap. TreeMap never calls `hashCode`. It needs `Comparable` or a `Comparator`, and that comparison should agree with `equals`.
 
 ---
 
