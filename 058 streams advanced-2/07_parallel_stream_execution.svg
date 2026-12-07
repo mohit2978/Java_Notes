@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 15px; fill: #f8fafc; letter-spacing: 0.5px; }
+      .card-title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 13px; }
+      .body-text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .mono { font-family: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace; font-size: 10px; }
+      .mono-bold { font-family: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace; font-size: 11px; font-weight: 700; }
+      .mono-lg { font-family: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace; font-size: 12px; font-weight: 700; }
+    </style>
+
+    <linearGradient id="psBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="psCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="psGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <filter id="psShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+    <marker id="psArrCyan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#38bdf8" />
+    </marker>
+    <marker id="psArrGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="620" rx="16" fill="url(#psBg)" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Header -->
+  <rect x="230" y="16" width="500" height="38" rx="19" fill="#1e293b" stroke="#475569" stroke-width="1" />
+  <text x="480" y="35" text-anchor="middle" dominant-baseline="central" class="title">
+    Java Parallel Stream Execution &amp; ForkJoinPool Flow
+  </text>
+
+  <!-- Top Diagram: Split-Process-Combine -->
+  <g transform="translate(30, 70)" filter="url(#psShadow)">
+    <rect width="900" height="260" rx="12" fill="url(#psCard)" stroke="#0284c7" stroke-width="1.2" />
+    <text x="25" y="24" dominant-baseline="central" fill="#38bdf8" class="card-title">
+      1. Divide and Conquer Architecture: ForkJoinPool.commonPool()
+    </text>
+
+    <!-- Source Data Box -->
+    <g transform="translate(325, 42)">
+      <rect width="250" height="34" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="125" y="17" text-anchor="middle" dominant-baseline="central" fill="#fff" class="mono-lg">Source: [1, 2, 3, 4, 5, 6, 7, 8]</text>
+    </g>
+
+    <!-- Split Arrows -->
+    <path d="M 370 78 L 140 106" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#psArrCyan)" />
+    <path d="M 420 78 L 330 106" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#psArrCyan)" />
+    <path d="M 480 78 L 570 106" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#psArrCyan)" />
+    <path d="M 530 78 L 760 106" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#psArrCyan)" />
+
+    <!-- 4 Worker Threads -->
+    <g transform="translate(35, 110)">
+      
+      <!-- Thread 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="190" height="60" rx="8" fill="#0f172a" stroke="#334155" />
+        <text x="95" y="18" text-anchor="middle" dominant-baseline="central" fill="#38bdf8" class="mono-bold">Worker-1: [1, 2]</text>
+        <text x="95" y="42" text-anchor="middle" dominant-baseline="central" fill="#a7f3d0" class="mono-bold">Partial Sum = 3</text>
+      </g>
+
+      <!-- Thread 2 -->
+      <g transform="translate(210, 0)">
+        <rect width="190" height="60" rx="8" fill="#0f172a" stroke="#334155" />
+        <text x="95" y="18" text-anchor="middle" dominant-baseline="central" fill="#38bdf8" class="mono-bold">Worker-2: [3, 4]</text>
+        <text x="95" y="42" text-anchor="middle" dominant-baseline="central" fill="#a7f3d0" class="mono-bold">Partial Sum = 7</text>
+      </g>
+
+      <!-- Thread 3 -->
+      <g transform="translate(420, 0)">
+        <rect width="190" height="60" rx="8" fill="#0f172a" stroke="#334155" />
+        <text x="95" y="18" text-anchor="middle" dominant-baseline="central" fill="#38bdf8" class="mono-bold">Worker-3: [5, 6]</text>
+        <text x="95" y="42" text-anchor="middle" dominant-baseline="central" fill="#a7f3d0" class="mono-bold">Partial Sum = 11</text>
+      </g>
+
+      <!-- Thread 4 -->
+      <g transform="translate(630, 0)">
+        <rect width="190" height="60" rx="8" fill="#0f172a" stroke="#334155" />
+        <text x="95" y="18" text-anchor="middle" dominant-baseline="central" fill="#38bdf8" class="mono-bold">Worker-4: [7, 8]</text>
+        <text x="95" y="42" text-anchor="middle" dominant-baseline="central" fill="#a7f3d0" class="mono-bold">Partial Sum = 15</text>
+      </g>
+    </g>
+
+    <!-- Combine Arrows -->
+    <path d="M 130 175 L 360 205" stroke="#34d399" stroke-width="1.5" marker-end="url(#psArrGreen)" />
+    <path d="M 330 175 L 420 205" stroke="#34d399" stroke-width="1.5" marker-end="url(#psArrGreen)" />
+    <path d="M 545 175 L 480 205" stroke="#34d399" stroke-width="1.5" marker-end="url(#psArrGreen)" />
+    <path d="M 755 175 L 540 205" stroke="#34d399" stroke-width="1.5" marker-end="url(#psArrGreen)" />
+
+    <!-- Combine Result Box -->
+    <g transform="translate(325, 208)">
+      <rect width="250" height="36" rx="6" fill="url(#psGreen)" stroke="#34d399" />
+      <text x="125" y="18" text-anchor="middle" dominant-baseline="central" fill="#ffffff" class="mono-lg">
+        Combiner Result: 36
+      </text>
+    </g>
+  </g>
+
+  <!-- Bottom Best Practices & Thread Safety Reference -->
+  <g transform="translate(30, 345)" filter="url(#psShadow)">
+    <rect width="900" height="250" rx="12" fill="url(#psCard)" stroke="#475569" stroke-width="1" />
+    
+    <!-- Left column: When to use -->
+    <g transform="translate(20, 20)">
+      <rect width="415" height="210" rx="8" fill="#0f172a" stroke="#334155" />
+      <text x="16" y="24" dominant-baseline="central" fill="#34d399" class="card-title">
+        ✅ When to Use Parallel Streams:
+      </text>
+      <text x="16" y="50" dominant-baseline="central" class="body-text">
+        • Large datasets (<tspan fill="#34d399" font-weight="600">&gt; 10,000</tspan> elements).
+      </text>
+      <text x="16" y="70" dominant-baseline="central" class="body-text">
+        • Heavy CPU-bound / computational tasks.
+      </text>
+      <text x="16" y="90" dominant-baseline="central" class="body-text">
+        • Pure stateless operations (zero shared mutable state).
+      </text>
+
+      <text x="16" y="122" dominant-baseline="central" fill="#f43f5e" class="card-title">
+        ❌ When to Avoid:
+      </text>
+      <text x="16" y="146" dominant-baseline="central" class="body-text">
+        • I/O bound operations (blocking network/DB calls).
+      </text>
+      <text x="16" y="166" dominant-baseline="central" class="body-text">
+        • Small collections (thread management overhead &gt; gains).
+      </text>
+      <text x="16" y="186" dominant-baseline="central" class="body-text">
+        • When strict encounter order is mandatory without overhead.
+      </text>
+    </g>
+
+    <!-- Right column: Thread Safety Pitfall -->
+    <g transform="translate(455, 20)">
+      <rect width="425" height="210" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2" />
+      <text x="16" y="22" dominant-baseline="central" fill="#f43f5e" class="card-title">
+        ⚠️ Critical Thread Safety Pitfall:
+      </text>
+      
+      <!-- Wrong Snippet -->
+      <g transform="translate(15, 36)">
+        <rect width="395" height="62" rx="5" fill="#2d151e" stroke="#f43f5e" />
+        <text x="12" y="14" dominant-baseline="central" fill="#fca5a5" class="mono">// ❌ WRONG: Shared mutable ArrayList has race conditions!</text>
+        <text x="12" y="30" dominant-baseline="central" fill="#f87171" class="mono">List&lt;Integer&gt; res = new ArrayList&lt;&gt;();</text>
+        <text x="12" y="46" dominant-baseline="central" fill="#f87171" class="mono">list.parallelStream().forEach(res::add); // Data loss!</text>
+      </g>
+
+      <!-- Correct Snippet -->
+      <g transform="translate(15, 108)">
+        <rect width="395" height="62" rx="5" fill="#064e3b" stroke="#34d399" />
+        <text x="12" y="14" dominant-baseline="central" fill="#6ee7b7" class="mono">// ✅ CORRECT: collect() is intrinsically thread-safe</text>
+        <text x="12" y="30" dominant-baseline="central" fill="#a7f3d0" class="mono">List&lt;Integer&gt; res = list.parallelStream()</text>
+        <text x="12" y="46" dominant-baseline="central" fill="#a7f3d0" class="mono">    .collect(Collectors.toList());</text>
+      </g>
+
+      <text x="16" y="194" dominant-baseline="central" fill="#94a3b8" class="body-text" font-size="10px">
+        💡 Rule: Always use Collectors or pure reducers with parallel streams.
+      </text>
+    </g>
+  </g>
+</svg>

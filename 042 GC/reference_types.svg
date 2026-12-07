@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 450" width="1180" height="450"><rect width="1180" height="450" rx="16" fill="#121212"/><text x="30" y="42.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="24" fill="#e3e3e8" text-anchor="start" font-weight="bold" xml:space="preserve">Strong, soft, weak, phantom references</text>
+<text x="30" y="68.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">From strongest (never collected) to weakest</text>
+<polygon points="40.8,100.6 299.3,99.6 300.2,350.0 39.8,349.0" fill="#69db7c" opacity="0.16"/>
+<path d="M38.8,99.5 Q145.4,101.8 302.8,99.6" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.4,100.1 Q169.0,100.5 299.7,100.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M299.2,100.4 Q300.4,238.7 300.3,349.4" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M299.8,99.4 Q298.7,245.5 300.3,350.1" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M300.7,350.9 Q182.5,350.3 37.5,349.1" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.3,350.4 Q186.4,351.0 39.6,350.5" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M40.1,352.3 Q39.7,247.8 39.7,99.1" fill="none" stroke="#69db7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.4,350.8 Q38.8,242.7 39.8,99.2" fill="none" stroke="#69db7c" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="170" y="135.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="20" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Strong</text>
+<text x="170" y="175.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">Object o = new Object();</text>
+<text x="170" y="230.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">never collected while</text>
+<text x="170" y="248.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">reachable</text>
+<polygon points="321.6,100.6 582.5,100.7 581.6,349.8 322.9,349.2" fill="#74c0fc" opacity="0.16"/>
+<path d="M320.1,99.6 Q462.4,99.5 582.8,99.8" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M321.4,100.7 Q457.9,101.5 581.2,99.7" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M582.5,99.2 Q583.8,238.7 581.9,351.3" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M581.6,100.5 Q581.8,236.8 582.5,349.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M583.5,350.4 Q443.2,348.1 322.1,349.9" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M582.4,349.4 Q462.5,349.6 322.6,349.8" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M322.8,350.6 Q323.7,205.7 322.8,98.7" fill="none" stroke="#74c0fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322.7,349.2 Q320.2,215.8 322.6,100.5" fill="none" stroke="#74c0fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="452" y="135.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="20" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Soft</text>
+<text x="452" y="175.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">SoftReference&lt;T&gt;</text>
+<text x="452" y="230.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">cleared when memory is</text>
+<text x="452" y="248.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">tight, before OOM</text>
+<text x="452" y="266.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">(memory-sensitive caches)</text>
+<polygon points="604.3,99.5 864.6,100.6 864.7,349.4 603.0,350.4" fill="#ffa94d" opacity="0.16"/>
+<path d="M603.7,100.2 Q724.3,100.6 864.4,100.8" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M603.8,99.9 Q728.9,100.6 864.7,99.7" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M863.5,98.0 Q862.5,210.4 863.8,351.2" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M863.6,100.1 Q863.3,231.8 863.8,350.0" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M865.1,350.1 Q708.0,349.1 603.2,350.6" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M864.2,349.5 Q749.5,350.7 604.9,350.9" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M604.7,352.2 Q602.1,208.8 604.9,99.0" fill="none" stroke="#ffa94d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M604.7,349.6 Q605.5,207.0 603.5,100.1" fill="none" stroke="#ffa94d" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="734" y="135.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="20" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Weak</text>
+<text x="734" y="175.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">WeakReference&lt;T&gt;</text>
+<text x="734" y="230.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">cleared at the next GC</text>
+<text x="734" y="248.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">(WeakHashMap,</text>
+<text x="734" y="266.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">canonical maps)</text>
+<polygon points="885.3,99.7 1145.7,100.0 1146.4,349.5 885.9,349.3" fill="#b197fc" opacity="0.16"/>
+<path d="M886.4,99.1 Q1039.6,101.4 1147.2,99.6" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M885.5,99.4 Q1000.5,99.2 1146.4,100.3" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1146.7,98.9 Q1144.9,243.2 1145.4,351.9" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1145.9,99.6 Q1147.1,228.5 1145.5,349.2" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M1149.0,349.1 Q1032.7,350.1 884.3,350.4" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1145.6,350.0 Q991.0,349.6 885.1,350.0" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<path d="M886.6,351.5 Q886.9,243.5 885.4,98.2" fill="none" stroke="#b197fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M885.9,349.7 Q886.5,229.4 886.6,100.9" fill="none" stroke="#b197fc" stroke-width="0.9900000000000001" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+<text x="1016" y="135.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="20" fill="#e3e3e8" text-anchor="middle" font-weight="bold" xml:space="preserve">Phantom</text>
+<text x="1016" y="175.0" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, 'Courier New', monospace" font-size="12" fill="#ffd43b" text-anchor="middle" font-weight="normal" xml:space="preserve" style="font-variant-ligatures:none">PhantomReference&lt;T&gt;</text>
+<text x="1016" y="230.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">get() is always null;</text>
+<text x="1016" y="248.2" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">enqueued after collection</text>
+<text x="1016" y="266.4" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="14" fill="#e3e3e8" text-anchor="middle" font-weight="normal" xml:space="preserve">(cleanup, Cleaner API)</text>
+<path d="M80.0,395.0 Q589.8,395.3 1100.0,395.0" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1100.4,394.8 Q1094.8,392.4 1088.1,390.1" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1100.9,394.7 Q1094.4,397.8 1089.8,399.6" fill="none" stroke="#9a9aa6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="425.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="start" font-weight="normal" xml:space="preserve">stronger: kept longer</text>
+<text x="1100" y="425.0" font-family="Virgil, 'Segoe Print', 'Comic Sans MS', 'Comic Neue', 'Bradley Hand', cursive" font-size="13" fill="#9a9aa6" text-anchor="end" font-weight="normal" xml:space="preserve">weaker: collected sooner</text></svg>

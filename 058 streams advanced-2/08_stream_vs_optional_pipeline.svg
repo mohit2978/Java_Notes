@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 15px; fill: #f8fafc; letter-spacing: 0.5px; }
+      .card-title { font-family: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace; font-weight: 700; font-size: 12px; fill: #ffffff; }
+      .card-subtitle { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 600; font-size: 11.5px; }
+      .body-text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-size: 11px; fill: #cbd5e1; }
+      .mono { font-family: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace; font-size: 10px; }
+      .mono-bold { font-family: 'Consolas', 'Cascadia Code', 'Fira Code', 'Courier New', monospace; font-size: 11px; font-weight: 700; }
+    </style>
+
+    <linearGradient id="soBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="soCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="soStream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="soOpt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <filter id="soShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+    <marker id="soArrCyan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#38bdf8" />
+    </marker>
+    <marker id="soArrGreen" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="620" rx="16" fill="url(#soBg)" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Header -->
+  <rect x="230" y="16" width="500" height="38" rx="19" fill="#1e293b" stroke="#475569" stroke-width="1" />
+  <text x="480" y="35" text-anchor="middle" dominant-baseline="central" class="title">
+    Java Stream vs Optional — Architecture &amp; Mechanics
+  </text>
+
+  <!-- Top Side-by-Side Architectural Comparison -->
+  <g transform="translate(30, 70)">
+    
+    <!-- Left: Stream -->
+    <g transform="translate(0, 0)" filter="url(#soShadow)">
+      <rect width="435" height="260" rx="12" fill="url(#soCard)" stroke="#0284c7" stroke-width="1.2" />
+      
+      <!-- Badge & Subtitle -->
+      <rect x="20" y="18" width="115" height="26" rx="6" fill="#0284c7" />
+      <text x="77" y="31" text-anchor="middle" dominant-baseline="central" class="card-title">Stream&lt;T&gt;</text>
+      <text x="145" y="31" dominant-baseline="central" fill="#38bdf8" class="card-subtitle">0, 1, or Many Elements (0..N)</text>
+
+      <!-- Bullet Points -->
+      <text x="20" y="66" dominant-baseline="central" class="body-text">
+        • Designed for <tspan fill="#38bdf8" font-weight="700">bulk sequence data processing</tspan>.
+      </text>
+      <text x="20" y="86" dominant-baseline="central" class="body-text">
+        • Lazy pipeline evaluation; terminal op executes chain.
+      </text>
+      <text x="20" y="106" dominant-baseline="central" class="body-text">
+        • <tspan fill="#f43f5e" font-weight="700">Single use only!</tspan> Reusing throws <tspan fill="#f43f5e" font-weight="600">IllegalStateException</tspan>.
+      </text>
+
+      <!-- Visual Stream Flow -->
+      <g transform="translate(20, 122)">
+        <rect width="395" height="120" rx="8" fill="#0f172a" stroke="#334155" />
+        
+        <!-- Flow blocks -->
+        <g transform="translate(20, 20)">
+          <rect x="0" y="0" width="80" height="26" rx="4" fill="#334155" />
+          <text x="40" y="13" text-anchor="middle" dominant-baseline="central" fill="#fff" class="mono">[E1, E2, E3]</text>
+          
+          <path d="M 85 13 L 120 13" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#soArrCyan)" />
+          
+          <rect x="125" y="0" width="95" height="26" rx="4" fill="url(#soStream)" stroke="#38bdf8" />
+          <text x="172" y="13" text-anchor="middle" dominant-baseline="central" fill="#fff" class="mono">filter() ➔ map()</text>
+          
+          <path d="M 225 13 L 260 13" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#soArrCyan)" />
+          
+          <rect x="265" y="0" width="85" height="26" rx="4" fill="#064e3b" stroke="#34d399" />
+          <text x="307" y="13" text-anchor="middle" dominant-baseline="central" fill="#a7f3d0" class="mono-bold">collect()</text>
+        </g>
+        
+        <text x="20" y="75" dominant-baseline="central" fill="#94a3b8" class="body-text" font-size="10.5px">
+          Terminal Operations: <tspan fill="#38bdf8" font-weight="600">collect(), count(), findFirst(), anyMatch()</tspan>
+        </text>
+      </g>
+    </g>
+
+    <!-- Right: Optional -->
+    <g transform="translate(465, 0)" filter="url(#soShadow)">
+      <rect width="435" height="260" rx="12" fill="url(#soCard)" stroke="#10b981" stroke-width="1.2" />
+      
+      <!-- Badge & Subtitle -->
+      <rect x="20" y="18" width="125" height="26" rx="6" fill="#10b981" />
+      <text x="82" y="31" text-anchor="middle" dominant-baseline="central" class="card-title">Optional&lt;T&gt;</text>
+      <text x="155" y="31" dominant-baseline="central" fill="#34d399" class="card-subtitle">0 or 1 Element Container (0..1)</text>
+
+      <!-- Bullet Points -->
+      <text x="20" y="66" dominant-baseline="central" class="body-text">
+        • Designed to <tspan fill="#34d399" font-weight="700">eliminate NullPointerExceptions</tspan> cleanly.
+      </text>
+      <text x="20" y="86" dominant-baseline="central" class="body-text">
+        • Encapsulates present value or empty sentinel.
+      </text>
+      <text x="20" y="106" dominant-baseline="central" class="body-text">
+        • <tspan fill="#34d399" font-weight="700">Reusable wrapper</tspan> (immutable value holder).
+      </text>
+
+      <!-- Visual Optional Flow -->
+      <g transform="translate(20, 122)">
+        <rect width="395" height="120" rx="8" fill="#0f172a" stroke="#334155" />
+        
+        <!-- Flow blocks -->
+        <g transform="translate(20, 20)">
+          <rect x="0" y="0" width="80" height="26" rx="4" fill="#334155" />
+          <text x="40" y="13" text-anchor="middle" dominant-baseline="central" fill="#fff" class="mono">Value / null</text>
+          
+          <path d="M 85 13 L 120 13" stroke="#34d399" stroke-width="1.5" marker-end="url(#soArrGreen)" />
+          
+          <rect x="125" y="0" width="95" height="26" rx="4" fill="url(#soOpt)" stroke="#34d399" />
+          <text x="172" y="13" text-anchor="middle" dominant-baseline="central" fill="#fff" class="mono">filter() ➔ map()</text>
+          
+          <path d="M 225 13 L 260 13" stroke="#34d399" stroke-width="1.5" marker-end="url(#soArrGreen)" />
+          
+          <rect x="265" y="0" width="95" height="26" rx="4" fill="#064e3b" stroke="#34d399" />
+          <text x="312" y="13" text-anchor="middle" dominant-baseline="central" fill="#a7f3d0" class="mono-bold">orElseGet()</text>
+        </g>
+        
+        <text x="20" y="75" dominant-baseline="central" fill="#94a3b8" class="body-text" font-size="10.5px">
+          Unwrapping Methods: <tspan fill="#34d399" font-weight="600">orElse(), orElseGet(), orElseThrow(), ifPresent()</tspan>
+        </text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom Deep Dive: orElse vs orElseGet -->
+  <g transform="translate(30, 345)" filter="url(#soShadow)">
+    <rect width="900" height="250" rx="12" fill="url(#soCard)" stroke="#475569" stroke-width="1" />
+    <text x="25" y="24" dominant-baseline="central" fill="#fbbf24" class="card-subtitle" font-size="13px" font-weight="700">
+      💡 Essential Interview Distinction: orElse() vs orElseGet()
+    </text>
+
+    <!-- orElse Card -->
+    <g transform="translate(20, 42)">
+      <rect width="415" height="190" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2" />
+      <text x="16" y="20" dominant-baseline="central" fill="#f43f5e" class="mono-bold" font-size="11.5px">opt.orElse(computeDefault())</text>
+      <text x="16" y="38" dominant-baseline="central" fill="#fda4af" class="body-text" font-weight="700">
+        EAGER EVALUATION (Always runs!)
+      </text>
+      <text x="16" y="58" dominant-baseline="central" class="body-text">
+        • Parameter argument is evaluated <tspan fill="#f43f5e" font-weight="700">BEFORE</tspan> method call.
+      </text>
+      <text x="16" y="76" dominant-baseline="central" class="body-text">
+        • Even if Optional contains a value, <tspan fill="#fbbf24" font-weight="600">computeDefault()</tspan> runs!
+      </text>
+      <text x="16" y="94" dominant-baseline="central" fill="#fda4af" class="body-text">
+        ⚠️ Risk: Wasted DB queries, logging, or API calls.
+      </text>
+      
+      <!-- Snippet -->
+      <g transform="translate(15, 115)">
+        <rect width="385" height="58" rx="5" fill="#2d151e" />
+        <text x="12" y="16" dominant-baseline="central" fill="#f87171" class="mono">Optional.of("user").orElse(queryDatabase());</text>
+        <text x="12" y="36" dominant-baseline="central" fill="#fda4af" class="mono">// queryDatabase() is executed anyway!</text>
+      </g>
+    </g>
+
+    <!-- orElseGet Card -->
+    <g transform="translate(455, 42)">
+      <rect width="425" height="190" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.2" />
+      <text x="16" y="20" dominant-baseline="central" fill="#34d399" class="mono-bold" font-size="11.5px">opt.orElseGet(() -&gt; computeDefault())</text>
+      <text x="16" y="38" dominant-baseline="central" fill="#a7f3d0" class="body-text" font-weight="700">
+        LAZY EVALUATION (Runs only when empty)
+      </text>
+      <text x="16" y="58" dominant-baseline="central" class="body-text">
+        • Accepts a <tspan fill="#34d399" font-weight="600">Supplier&lt;T&gt;</tspan> functional interface.
+      </text>
+      <text x="16" y="76" dominant-baseline="central" class="body-text">
+        • Supplier is invoked <tspan fill="#34d399" font-weight="700">ONLY IF</tspan> the Optional is empty.
+      </text>
+      <text x="16" y="94" dominant-baseline="central" fill="#a7f3d0" class="body-text">
+        ✅ Best Practice: Zero wasted CPU / DB overhead.
+      </text>
+      
+      <!-- Snippet -->
+      <g transform="translate(15, 115)">
+        <rect width="395" height="58" rx="5" fill="#064e3b" />
+        <text x="12" y="16" dominant-baseline="central" fill="#6ee7b7" class="mono">Optional.of("user").orElseGet(this::queryDB);</text>
+        <text x="12" y="36" dominant-baseline="central" fill="#a7f3d0" class="mono">// queryDB() is NEVER called!</text>
+      </g>
+    </g>
+  </g>
+</svg>
