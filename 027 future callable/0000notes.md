@@ -11,7 +11,7 @@
 5. [`FutureTask` internals](#5-futuretask-internals)
 6. [Cancelling, timeouts and failures](#6-cancelling-timeouts-and-failures)
 7. [`invokeAll` & `invokeAny`](#7-invokeall--invokeany)
-8. [Limits of `Future`](#8-limits-of-future)
+8. [Limits of `Future` (+ animated Future vs CompletableFuture)](#8-limits-of-future)
 9. [`CompletableFuture` basics](#9-completablefuture-basics)
 10. [`thenApply`, `thenAccept`, `thenRun`](#10-thenapply-thenaccept-thenrun)
 11. [Which thread runs a stage? (`xxx` vs `xxxAsync`)](#11-which-thread-runs-a-stage)
@@ -262,6 +262,10 @@ f3.get() = [200]
 
 ![FutureTask states](futuretask_states.svg)
 
+The same state machine, animated with the 4 outcomes from section 6 (success, exception, `cancel(false)`, `cancel(true)`):
+
+![FutureTask states, animated](futuretask_states_animated.svg)
+
 You can use `FutureTask` without a pool:
 
 ```java
@@ -284,6 +288,10 @@ public class FutureTaskDemo {
 ## 6. Cancelling, Timeouts and Failures
 
 ![get with timeout](future_get_timeout.svg)
+
+**Animated dry run of the program below**: the main lane, the worker lane, and the Future's own state:
+
+![Future get with timeout, animated](future_get_timeout_animated.svg)
 
 ```java
 import java.util.concurrent.ExecutorService;
@@ -437,6 +445,83 @@ public class InvokeAllAnyDemo {
 
 `CompletableFuture` (Java 8) fixes all of these.
 
+### 8.1 Side by side: `Future` vs `CompletableFuture` on 3 dependent steps
+
+![Future vs CompletableFuture, animated](future_vs_completablefuture_animated.svg)
+
+```java
+import java.util.concurrent.*;
+
+public class FutureVsCompletableFuture {
+    static long start;
+    static void log(String msg) {
+        System.out.printf("t=%.1fs [%-15s] %s%n", (System.currentTimeMillis() - start) / 1000.0, Thread.currentThread().getName(), msg);
+    }
+    static void sleep(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
+
+    static String getUser()               { sleep(1000); return "alice"; }      // 3 dependent steps
+    static String getOrders(String user)  { sleep(1000); return user + ":3 orders"; }
+    static String buildReport(String o)   { sleep(500);  return "report(" + o + ")"; }
+
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+
+        System.out.println("--- Future: the caller must get() between steps");
+        start = System.currentTimeMillis();
+        Future<String> f1 = pool.submit(FutureVsCompletableFuture::getUser);
+        String user = f1.get();                                   // main blocks
+        log("got " + user);
+        Future<String> f2 = pool.submit(() -> getOrders(user));
+        String orders = f2.get();                                 // main blocks again
+        log("got " + orders);
+        Future<String> f3 = pool.submit(() -> buildReport(orders));
+        log("result " + f3.get());
+        log("main was blocked the whole time");
+
+        System.out.println("--- CompletableFuture: describe the chain, the caller is free");
+        start = System.currentTimeMillis();
+        CompletableFuture<String> report = CompletableFuture
+                .supplyAsync(FutureVsCompletableFuture::getUser, pool)
+                .thenApply(u -> { log("got " + u); return getOrders(u); })
+                .thenApply(o -> { log("got " + o); return buildReport(o); });
+        log("chain built, main is free");
+        sleep(300);
+        log("main did other work");
+        log("result " + report.join());
+        pool.shutdown();
+    }
+}
+```
+
+**Output** (timings can vary by about 0.1 s)
+```text
+--- Future: the caller must get() between steps
+t=1.0s [main           ] got alice
+t=2.1s [main           ] got alice:3 orders
+t=2.6s [main           ] result report(alice:3 orders)
+t=2.6s [main           ] main was blocked the whole time
+--- CompletableFuture: describe the chain, the caller is free
+t=0.0s [main           ] chain built, main is free
+t=0.3s [main           ] main did other work
+t=1.0s [pool-1-thread-2] got alice
+t=2.0s [pool-1-thread-2] got alice:3 orders
+t=2.5s [main           ] result report(alice:3 orders)
+```
+
+What the timestamps show:
+* **With `Future`**, every step needs the previous result, so **main has to `get()` (block), read the value, and `submit` the next step**. Main is a messenger that is parked for 2.6 s and can do nothing else. All of "got alice …" is printed by `main`.
+* **With `CompletableFuture`**, main **describes** the whole chain and returns at t=0.0. Each `thenApply` runs **on the worker that finished the previous step** (`pool-1-thread-2` printed "got alice"). Main is free until it actually needs the answer (`join()`).
+* The total time is about the same (the work itself takes 2.5 s). The win is **no thread is wasted waiting** between steps, and in a server that means more requests handled with the same threads.
+
+| | `Future` | `CompletableFuture` |
+| :--- | :--- | :--- |
+| get the result | `get()` only (blocks) | `join()`/`get()` **or** callbacks (`thenApply`, `thenAccept`) |
+| chain dependent steps | block, then submit the next | `thenApply` / `thenCompose` |
+| combine | by hand | `thenCombine`, `allOf`, `anyOf` |
+| errors | `ExecutionException` at `get()` | `exceptionally`, `handle`, `whenComplete` in the chain |
+| complete it yourself | no | `complete(v)`, `completeExceptionally(ex)` |
+| cancel interrupts the task | `cancel(true)` can interrupt | `cancel` does **not** interrupt the running task |
+
 ---
 
 ## 9. `CompletableFuture` Basics
@@ -537,6 +622,49 @@ all stages completed
 ## 11. Which Thread Runs a Stage?
 
 ![Which thread runs a stage](thenapply_threads.svg)
+
+**Animated:** a value flowing through 5 stages, and the thread that runs each one:
+
+![CompletableFuture pipeline threads, animated](cf_pipeline_threads_animated.svg)
+
+```java
+import java.util.concurrent.*;
+
+public class PipelineThreads {
+    static String t() { return Thread.currentThread().getName(); }
+
+    public static void main(String[] args) {
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        CompletableFuture<Void> chain = CompletableFuture
+                .supplyAsync(() -> { sleep(200); System.out.println("supplyAsync    on " + t() + " -> \"Concept and \""); return "Concept and "; }, pool)
+                .thenApply(s -> { System.out.println("thenApply      on " + t() + " -> \"" + s + "Coding\""); return s + "Coding"; })
+                .thenApply(s -> { System.out.println("thenApply      on " + t() + " -> " + s.length()); return s.length(); })
+                .thenAccept(n -> System.out.println("thenAccept     on " + t() + " prints length = " + n))
+                .thenRun(() -> System.out.println("thenRun        on " + t() + " all stages completed"));
+        System.out.println("main attached all stages and is free (" + t() + ")");
+        chain.join();
+
+        CompletableFuture<String> done = CompletableFuture.completedFuture("x");
+        done.thenApply(v -> { System.out.println("thenApply on an ALREADY completed future runs on " + t()); return v; });
+        pool.shutdown();
+    }
+
+    static void sleep(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
+}
+```
+
+**Output**
+```text
+main attached all stages and is free (main)
+supplyAsync    on pool-1-thread-1 -> "Concept and "
+thenApply      on pool-1-thread-1 -> "Concept and Coding"
+thenApply      on pool-1-thread-1 -> 18
+thenAccept     on pool-1-thread-1 prints length = 18
+thenRun        on pool-1-thread-1 all stages completed
+thenApply on an ALREADY completed future runs on main
+```
+
+Because the supplier sleeps for 200 ms, main attaches every stage **before** the first one completes, so all of them run on `pool-1-thread-1`, the thread that completed the supplier. Without the sleep, the supplier can finish before main attaches `thenApply`, and then `thenApply` runs on `main` (last line). This is why the thread of a non-async stage is **not something to rely on**.
 
 Every chaining method comes in three flavours: `thenApply(fn)`, `thenApplyAsync(fn)`, `thenApplyAsync(fn, executor)` (likewise `thenAccept`, `thenCompose`, `thenCombine`, `handle`, `whenComplete`, …).
 
@@ -698,6 +826,8 @@ Related: `thenAcceptBoth(other, (a, b) -> ...)` (consume both, no result), `runA
 
 ![allOf vs anyOf](allof_anyof.svg)
 
+![thenCombine, anyOf and allOf, animated](cf_thencombine_allof_anyof_animated.svg)
+
 * `CompletableFuture.allOf(cf1, cf2, ...)` returns `CompletableFuture<Void>` that completes when **all** complete (exceptionally if any fails). Collect the values with `join()` afterwards; they are already done, so `join()` doesn't wait.
 * `CompletableFuture.anyOf(cf1, cf2, ...)` returns `CompletableFuture<Object>` with the result of the **first to complete**, success or failure.
 
@@ -738,6 +868,8 @@ public class AllOfAnyOfDemo {
 ## 14. Exception Handling
 
 ![Exceptions in a CompletableFuture chain](completablefuture_exceptions.svg)
+
+![Exception flow in a CompletableFuture chain, animated](cf_exception_flow_animated.svg)
 
 When a stage throws, the `CompletableFuture` completes **exceptionally**. Every later normal stage (`thenApply`, `thenAccept`, …) is **skipped** and the exception travels down until a handler deals with it.
 
