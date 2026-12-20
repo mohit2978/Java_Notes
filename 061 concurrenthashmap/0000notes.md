@@ -5,6 +5,7 @@
 > 🖼️ **Diagrams** live in [`images/`](images/). Each one is an `.svg` (embedded below) plus an editable `.excalidraw` source you can open at [excalidraw.com](https://excalidraw.com) or in the VS Code Excalidraw extension.
 
 ## 📑 Table of Contents
+   - [⭐ What to say in the interview](#what-to-say-in-the-interview)
    - [📝 ConcurrentHashMap in Java](#-concurrenthashmap-in-java)
       - [1. What is ConcurrentHashMap?](#1-what-is-concurrenthashmap)
       - [2. How it works? (Internal Mechanism)](#2-how-it-works-internal-mechanism)
@@ -48,6 +49,119 @@
 
 ---
 
+
+## What to say in the interview
+
+**Question: "What is `ConcurrentHashMap`, and how is it different from `HashMap` and a synchronized `HashMap`?"**
+
+### The 30-second answer
+
+> "`ConcurrentHashMap` is a thread-safe hash map built for many threads using it at once.
+>
+> A plain **`HashMap`** has no locking, so concurrent writes can lose entries or corrupt it.
+>
+> **`Collections.synchronizedMap`** fixes that with **one lock for the whole map**. It is safe, but only one thread can use the map at a time, and even reads wait.
+>
+> **`ConcurrentHashMap`** locks only the **one bucket** being written, and **reads take no lock**. So threads working on different buckets don't block each other. It also lets me change the map while iterating, gives me atomic methods like `merge` and `computeIfAbsent`, and doesn't allow nulls."
+
+Stop there and let the interviewer pick what to dig into.
+
+### The comparison to remember
+
+| | `HashMap` | `synchronizedMap(new HashMap<>())` | `ConcurrentHashMap` |
+|---|---|---|---|
+| Thread-safe? | no | yes | yes |
+| What a write locks | nothing | the **whole map** | **one bucket** (an empty bucket uses CAS, no lock) |
+| Does `get()` lock? | no | **yes**, the same lock | **no** (volatile read) |
+| Two threads, different keys | unsafe | one waits for the other | usually run in parallel |
+| Change the map while iterating | `ConcurrentModificationException` | `ConcurrentModificationException` | allowed (weakly consistent) |
+| Iterating while others write | unsafe | you must wrap the loop in `synchronized (map)` | safe, no extra lock |
+| `merge`, `computeIfAbsent` atomic? | no | yes, holding the whole map | yes, holding one bucket |
+| `null` key / value | one null key, many null values | same as the map inside it | neither (`NullPointerException`) |
+| Use it when | one thread, or a local variable | low contention, or you need nulls or a wrapped `LinkedHashMap`/`TreeMap` | many threads share the map |
+
+![One map lock vs one lock per bin, animated](images/chm_vs_synchronizedmap_lock_animated.svg)
+
+### Proof you can run
+
+```java
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class ThreeMapsInterview {
+    public static void main(String[] args) throws InterruptedException {
+        test("HashMap          ", new HashMap<>());
+        test("synchronizedMap  ", Collections.synchronizedMap(new HashMap<>()));
+        test("ConcurrentHashMap", new ConcurrentHashMap<>());
+    }
+
+    static void test(String name, Map<Integer, Integer> map) throws InterruptedException {
+        // 1. 4 threads insert 50,000 different keys each -> 200,000 expected
+        Thread[] threads = new Thread[4];
+        for (int t = 0; t < 4; t++) {
+            int base = t * 50_000;
+            threads[t] = new Thread(() -> { for (int i = 0; i < 50_000; i++) map.put(base + i, i); });
+            threads[t].start();
+        }
+        for (Thread t : threads) t.join();
+        int size = map.size();
+
+        // 2. change the map while looping over it
+        String loop = "ok";
+        try {
+            for (Integer k : map.keySet()) map.remove(k + 1);
+        } catch (ConcurrentModificationException e) { loop = "ConcurrentModificationException"; }
+
+        // 3. null key
+        String nullKey = "allowed";
+        try { map.put(null, 1); } catch (NullPointerException e) { nullKey = "NullPointerException"; }
+
+        System.out.println(name + " size=" + size + "  modify-in-loop=" + loop + "  null key=" + nullKey);
+    }
+}
+```
+
+Output (the `HashMap` size changes on every run):
+
+```
+HashMap           size=149050  modify-in-loop=ConcurrentModificationException  null key=allowed
+synchronizedMap   size=200000  modify-in-loop=ConcurrentModificationException  null key=allowed
+ConcurrentHashMap size=200000  modify-in-loop=ok  null key=NullPointerException
+```
+
+200,000 different keys were inserted. `HashMap` silently lost about 50,000 of them, with no exception.
+
+### Likely follow-ups
+
+**"How does it work internally?"**
+"Since Java 8 it is an array of buckets, like `HashMap`. To insert into an empty bucket it uses CAS, with no lock. If the bucket already has nodes, it does `synchronized` on the first node, so only that bucket is locked. Reads use volatile access. Java 7 was different: it split the map into 16 segments, each with its own lock."
+
+**"If `synchronizedMap` is also thread-safe, why not just use it?"**
+"Every call takes the same lock, so threads queue up even when they only read. Iterating also needs a manual `synchronized (map)` block around the whole loop, which blocks everyone else until it ends."
+
+**"Is this code safe with a `ConcurrentHashMap`?"** `map.put(k, map.get(k) + 1)`
+"No. Each call is safe, but the two together are not atomic, so another thread can update the value in between and one update is lost. I'd use `map.merge(k, 1, Integer::sum)`."
+
+**"Why doesn't it allow null?"**
+"Because `get()` returning null would be ambiguous: key missing, or value null? In a `HashMap` I can check with `containsKey`, but here another thread could change the map between the two calls."
+
+**"Does its iterator throw `ConcurrentModificationException`?"**
+"No. It is weakly consistent: it never throws, but it may or may not show changes made after the iteration started."
+
+**"Is `size()` exact?"**
+"Not while other threads are writing. It's an estimate at that moment."
+
+### Mistakes to avoid
+
+| Don't say | Say instead |
+|---|---|
+| "It locks segments" | That was Java 7. Since Java 8 it locks a single bucket |
+| "It never locks" | Reads never lock. Writes to a non-empty bucket do |
+| "Different keys never block each other" | Different **buckets** don't. Two keys in the same bucket do |
+| "Using it makes my code thread-safe" | Only single calls are atomic. Use `merge`/`compute` for read-then-write |
+| "`HashMap` throws an exception when threads clash" | It usually fails **silently** with lost data. The exception is only best effort, during iteration |
+
+---
 
 ## 📝 `ConcurrentHashMap` in Java
 
@@ -699,7 +813,7 @@ m.computeIfAbsent("a", k -> m.computeIfAbsent("a", k2 -> 1) + 1);
 | **Performance** | Poor / unsafe in multi-threaded environment. | High concurrency and better performance. |
 | **Iterator** | Fail-Fast (throws `ConcurrentModificationException`). | Weakly Consistent (never throws `ConcurrentModificationException`). |
 | **Modification during Iteration** | Not allowed (throws exception). | Allowed; iterator reflects some updated data. |
-| **Implementation** | Single bucket lock / no locking. | Segmented locking (pre-Java 8) / CAS + `synchronized` (Java 8+). |
+| **Implementation** | Array of buckets, no locking at all. | Segmented locking (pre-Java 8) / CAS + `synchronized` (Java 8+). |
 | **Best for** | Single-threaded or non-concurrent use cases. | Highly concurrent applications. |
 
 ---
