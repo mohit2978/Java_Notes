@@ -226,3 +226,130 @@ class Solution {
     }
 }
 ```
+
+---
+
+## Count FAILED Attempts per Job ID (Streams)
+
+Given job attempts, return the number of `FAILED` attempts for each job ID.
+
+- Ignore `SUCCESS` and `PENDING`.
+- Keep the IDs in the order in which they **first appear among FAILED attempts**.
+- Return an **empty map** for `null` or empty input.
+- **Do not mutate** the input.
+- Assume every element, ID and status is non-null.
+
+```java
+import java.util.*;
+
+enum Status { SUCCESS, FAILED, PENDING }
+
+class Attempt {
+    private final String jobId;
+    private final Status status;
+
+    Attempt(String jobId, Status status) {
+        this.jobId = jobId;
+        this.status = status;
+    }
+
+    String getJobId() { return jobId; }
+    Status getStatus() { return status; }
+}
+```
+
+### Example
+```text
+Input:
+[0] A FAILED    [1] B SUCCESS   [2] C FAILED    [3] A FAILED
+[4] B FAILED    [5] C PENDING   [6] A SUCCESS   [7] C FAILED
+
+Output: {A=2, C=2, B=1}
+```
+`B` appears at index 1, but that attempt is a `SUCCESS`. B's **first FAILED** attempt is at index 4, after C's (index 2), so B comes **after** C.
+
+### Solution
+
+```java
+import java.util.*;
+import java.util.stream.Collectors;
+
+class AttemptCounter {
+
+    Map<String, Integer> countFailedAttempts(List<Attempt> attempts) {
+        if (attempts == null || attempts.isEmpty()) {
+            return new LinkedHashMap<>();                        // empty map, never null
+        }
+        return attempts.stream()                                 // reads the list, never changes it
+                .filter(a -> a.getStatus() == Status.FAILED)     // drop SUCCESS and PENDING
+                .collect(Collectors.groupingBy(
+                        Attempt::getJobId,                       // key: the job id
+                        LinkedHashMap::new,                      // keeps first-FAILED order
+                        Collectors.summingInt(a -> 1)));         // value: count as Integer
+    }
+}
+```
+
+### Dry run
+
+![countFailedAttempts stream dry run, animated](failed_attempts_dry_run_animated.svg)
+
+| Index | Attempt | `filter` | Map after this element |
+|---|---|---|---|
+| 0 | A FAILED | pass | `{A=1}`, A is the first key |
+| 1 | B SUCCESS | dropped | `{A=1}`, B is **not** added |
+| 2 | C FAILED | pass | `{A=1, C=1}` |
+| 3 | A FAILED | pass | `{A=2, C=1}`, the existing key is incremented |
+| 4 | B FAILED | pass | `{A=2, C=1, B=1}`, B's first failure, so it goes last |
+| 5 | C PENDING | dropped | unchanged |
+| 6 | A SUCCESS | dropped | unchanged |
+| 7 | C FAILED | pass | `{A=2, C=2, B=1}` |
+
+### Why each piece is there
+
+![Anatomy of the groupingBy collector, animated](failed_attempts_collector_animated.svg)
+
+| Requirement | How the code meets it |
+|---|---|
+| ignore SUCCESS and PENDING | `filter(a -> a.getStatus() == Status.FAILED)`. Enums are singletons, so `==` is the right comparison |
+| count per job ID | `groupingBy(Attempt::getJobId, …)` puts every attempt with the same ID in one group |
+| `Map<String, Integer>` | `summingInt(a -> 1)` gives an `Integer`. `Collectors.counting()` would give a `Long`, which doesn't match the return type |
+| order of first FAILED appearance | `LinkedHashMap::new`. Keys keep their insertion order, and a key is inserted only when its first FAILED attempt reaches the collector, because the filter runs first. The default `groupingBy` map is a `HashMap`, which has **no order guarantee** |
+| empty map for null/empty | the guard clause. `attempts.stream()` on `null` would throw `NullPointerException` |
+| don't mutate the input | a stream only **reads** its source; the result is a brand-new map |
+
+### Real run (with a test harness)
+
+```text
+example        : {A=2, C=2, B=1}
+null input     : {}
+empty input    : {}
+no FAILED      : {}
+input unchanged: true
+value type     : Integer
+LinkedHashMap  : [zeta, alpha, mike, bravo, yankee, charlie]
+plain HashMap  : [bravo, zeta, yankee, mike, alpha, charlie]
+```
+
+The last two lines insert 6 failing IDs in the order `zeta, alpha, mike, bravo, yankee, charlie`. Only `LinkedHashMap` keeps that order.
+
+### Alternative: `toMap` with a merge function
+
+```java
+return attempts.stream()
+        .filter(a -> a.getStatus() == Status.FAILED)
+        .collect(Collectors.toMap(
+                Attempt::getJobId,       // key
+                a -> 1,                  // value for the first occurrence
+                Integer::sum,            // key already present: old + 1
+                LinkedHashMap::new));    // map type (keeps first-seen order)
+```
+
+Also gives `{A=2, C=2, B=1}`. You need all 4 arguments: the 2-argument `toMap(keyFn, valueFn)` throws `IllegalStateException: Duplicate key A (attempted merging values 1 and 1)`, and the 3-argument version returns a `HashMap` that loses the order.
+
+### Interview follow-ups
+
+- **Why not `Collectors.counting()`?** It returns `Long`, so the result would be `Map<String, Long>`. To use it, wrap it: `collectingAndThen(counting(), Long::intValue)`.
+- **Why `LinkedHashMap` and not `TreeMap`?** `TreeMap` sorts by key (A, B, C), but the task asks for first-appearance order (A, C, B).
+- **Complexity?** O(n) time: one pass, with O(1) average per map update. O(k) extra space for k distinct failing IDs.
+- **Could you use `parallelStream()`?** `groupingBy` still respects encounter order on an ordered list, so the result would be correct. But for small inputs the parallel overhead isn't worth it. `groupingByConcurrent` is unordered, so it would **break** the ordering requirement.
